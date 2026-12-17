@@ -1,0 +1,53 @@
+name: Voice over Fish Audio
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: Folder video di video/
+        default: kerupuk_terakhir
+      seed:
+        description: Daftar seed, dipisah spasi (tiap seed memberi suara berbeda)
+        default: "1 2 3"
+
+permissions:
+  contents: write
+
+jobs:
+  fish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kosongkan ruang disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pasang Fish Speech (CPU)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq portaudio19-dev libsox-dev ffmpeg
+          git clone --depth 1 https://github.com/fishaudio/fish-speech /tmp/fish-speech
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu -e "/tmp/fish-speech[cpu]"
+          pip install -U "huggingface_hub[cli]"
+          cd /tmp/fish-speech && hf download fishaudio/s2-pro --local-dir checkpoints/s2-pro
+          du -sh checkpoints/s2-pro; free -h; nproc
+      - name: Buat voice over
+        env:
+          VIDEO: ${{ github.event.inputs.video }}
+          SEED: ${{ github.event.inputs.seed }}
+        run: bash scripts/vo_fish.sh "$VIDEO" /tmp/fish-speech "$SEED"
+      - name: Simpan hasil ke cabang hasil-suara
+        if: always()
+        run: |
+          mkdir -p /tmp/hasil && cp -r build/. /tmp/hasil/ 2>/dev/null || true
+          rm -rf build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q origin hasil-suara; then git checkout -q -B hasil-suara FETCH_HEAD; else git checkout -q --orphan hasil-suara && git rm -rf -q .; fi
+          cp -r /tmp/hasil/. .
+          git add -A
+          git commit -q -m "Hasil voice over Fish Audio dari ${GITHUB_SHA::7}" || echo "tidak ada yang baru"
+          git push -q origin hasil-suara
