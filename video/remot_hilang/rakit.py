@@ -20,6 +20,7 @@ AKAR = Path(__file__).resolve().parents[2]
 FONT = AKAR / "font" / "Oswald-Bold.woff"
 PUTIH = (255, 255, 255)
 GELAP = (18, 12, 8)
+BATAS_LEBAR = 0.76  # batas aman kiri-kanan
 
 # siapa yang bicara di kalimat berkutip (waktu mulai kalimat -> tokoh)
 PEMBICARA = {25.19: "ARGA", 32.20: "ARGA", 34.27: "KAK NAYLA", 45.23: "BUNDA", 52.96: "ABAH"}
@@ -51,7 +52,7 @@ def _potong(teks):
     # potongan satu kata pendek di akhir digabung ke sebelumnya kalau masih muat
     rapi = []
     for h in hasil:
-        if rapi and len(h.split()) == 1 and len(rapi[-1]) + len(h) < 22 and len(rapi[-1].split()) < 4:
+        if rapi and len(h.split()) == 1 and len(rapi[-1]) + len(h) < 22 and len(rapi[-1].split()) < 3:
             rapi[-1] = rapi[-1] + " " + h
         else:
             rapi.append(h)
@@ -80,32 +81,38 @@ JADWAL = _jadwal()
 
 
 def tulis_subtitle(im, teks, siapa=None):
+    """Tulis satu potongan subtitle. Huruf dijaga di dalam batas aman (lebar maks 76%, tengah persis
+    menurut kotak huruf yang sebenarnya, bukan lebar ketikan), permintaan Xb 17 Des."""
     w, h = im.size
     warna, warna_label, huruf_label = WARNA[siapa]
-    f = ImageFont.truetype(str(FONT), int(w * 0.085))
+    cx, cy = w / 2, h * 0.66
+    ukuran = int(w * 0.068)
+    f = ImageFont.truetype(str(FONT), ukuran)
     d = ImageDraw.Draw(im)
-    while d.textlength(teks, font=f) > w * 0.9:
+    tepi = max(1, int(ukuran * 0.04))
+    while True:
+        kotak = d.textbbox((cx, cy), teks, font=f, anchor="mm", stroke_width=tepi)
+        if kotak[2] - kotak[0] <= w * BATAS_LEBAR or f.size <= 10:
+            break
         f = ImageFont.truetype(str(FONT), f.size - 2)
-    lb = d.textlength(teks, font=f)
-    x, y = (w - lb) / 2, int(h * 0.68)
-    tepi = max(1, int(f.size * 0.04))
     # bayangan gelap lembut
     bayang = Image.new("L", im.size, 0)
-    ImageDraw.Draw(bayang).text((x, y + f.size * 0.06), teks, font=f, fill=190,
+    ImageDraw.Draw(bayang).text((cx, cy + f.size * 0.06), teks, font=f, fill=190, anchor="mm",
                                stroke_width=max(2, int(f.size * 0.09)), stroke_fill=190)
     bayang = bayang.filter(ImageFilter.GaussianBlur(max(2, f.size * 0.07)))
     im.paste(Image.new("RGB", im.size, GELAP), (0, 0), bayang)
     d = ImageDraw.Draw(im)
     if siapa:
         fl = ImageFont.truetype(str(FONT), int(f.size * 0.5))
-        ll = d.textlength(siapa, font=fl)
-        px, py = fl.size * 0.6, fl.size * 0.22
-        lx0 = (w - ll) / 2 - px
-        ly0 = y - fl.size - py * 2 + f.size * 0.02
-        d.rounded_rectangle((lx0, ly0, lx0 + ll + 2 * px, ly0 + fl.size + 2 * py), radius=int(fl.size * 0.35),
-                            fill=warna_label)
-        d.text(((w - ll) / 2, ly0 + py - fl.size * 0.12), siapa, font=fl, fill=huruf_label)
-    d.text((x, y), teks, font=f, fill=warna, stroke_width=tepi, stroke_fill=GELAP)
+        lk = d.textbbox((0, 0), siapa, font=fl, anchor="mm")
+        lw, lh = lk[2] - lk[0], lk[3] - lk[1]
+        px, py = fl.size * 0.55, fl.size * 0.3
+        atas = kotak[1]
+        ly = atas - py - lh / 2 - f.size * 0.18
+        d.rounded_rectangle((cx - lw / 2 - px, ly - lh / 2 - py, cx + lw / 2 + px, ly + lh / 2 + py),
+                            radius=int(fl.size * 0.35), fill=warna_label)
+        d.text((cx, ly), siapa, font=fl, fill=huruf_label, anchor="mm")
+    d.text((cx, cy), teks, font=f, fill=warna, anchor="mm", stroke_width=tepi, stroke_fill=GELAP)
     return im
 
 
