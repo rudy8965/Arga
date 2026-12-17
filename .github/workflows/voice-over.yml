@@ -14,7 +14,7 @@ on:
       - ".github/workflows/voice-over.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   voice-over:
@@ -45,3 +45,14 @@ jobs:
         with:
           name: voice-over
           path: build/*/vo/
+      - name: Simpan hasil ke cabang hasil-suara
+        run: |
+          mkdir -p /tmp/hasil && cp -r build/. /tmp/hasil/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan hasil-suara
+          git rm -rf -q .
+          cp -r /tmp/hasil/. .
+          git add -A
+          git commit -q -m "Hasil voice over dari ${GITHUB_SHA::7}"
+          git push -q -f origin hasil-suara

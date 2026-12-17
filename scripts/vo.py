@@ -82,7 +82,7 @@ def main():
     keluar = Path(a.keluar) if a.keluar else AKAR / "build" / a.video / "vo"
     baris = baca_naskah(a.video)
     if a.mesin == "supertonic":
-        info = pakai_supertonic(baris, a.suara or ["F1", "F2", "F3", "F4", "F5"], keluar, a.kecepatan, a.langkah)
+        info = pakai_supertonic(baris, a.suara or ["F1", "F2", "F3", "F4", "F5", "M1", "M2", "M3", "M4", "M5"], keluar, a.kecepatan, a.langkah)
     else:
         info = pakai_edge(baris, a.suara or ["id-ID-GadisNeural", "id-ID-ArdiNeural"], keluar, a.kecepatan)
     lama = keluar / "durasi.json"
