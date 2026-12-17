@@ -1,0 +1,43 @@
+name: Voice over
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Nama folder video di video/"
+        required: true
+        default: kerupuk_terakhir
+  push:
+    paths:
+      - "video/*/naskah.txt"
+      - "scripts/vo.py"
+      - ".github/workflows/voice-over.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  voice-over:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pasang alat
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install edge-tts==7.4.2
+      - name: Buat voice over
+        env:
+          VIDEO: ${{ github.event.inputs.video }}
+        run: |
+          if [ -z "$VIDEO" ]; then
+            for f in video/*/naskah.txt; do python scripts/vo.py "$(basename "$(dirname "$f")")"; done
+          else
+            python scripts/vo.py "$VIDEO"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-over
+          path: build/*/vo/

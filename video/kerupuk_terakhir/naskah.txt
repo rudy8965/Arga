@@ -1,0 +1,5 @@
+# Naskah voice over, satu baris per shot (urutan sama dengan SUBTITLE di adegan.py).
+Kerupuk di toples tinggal satu.
+Arga sudah mengincarnya sejak pulang sekolah.
+Sayangnya, Kak Nayla juga.
+Dan malam itu, tidak ada yang mau mengalah.
