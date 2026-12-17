@@ -17,7 +17,8 @@ from . import tekstur_keluarga as TK
 from . import wajah_cerah as WC
 
 # Arga kelas 3 SMA (17-18 tahun, kata Xb 17 Des): lebih tinggi dari Kak Nayla, sedikit di bawah Abah.
-SKALA = {"abah": 1.34, "bunda": 1.28, "nayla": 1.2, "arga": 1.22}
+# Kak Nayla setara Arga (kata Xb 17 Des): tinggi dan tingkat usia sama.
+SKALA = {"abah": 1.34, "bunda": 1.28, "nayla": 1.22, "arga": 1.22}
 
 KULIT = {"arga": "#eda24e", "bunda": "#f0ad66", "abah": "#dc9048", "nayla": "#efa85c"}
 
@@ -29,8 +30,9 @@ WAJAH = {
               "bulu_mata": True, "y_mulut": 0.665, "lebar_mulut": 0.036, "pipi": (248, 126, 120, 180)},
     "abah": {"jarak": 0.16, "y": 0.48, "rx": 0.035, "ry": 0.05, "alis": (40, 32, 28, 255), "tebal_alis": 0.015,
              "y_mulut": 0.66, "lebar_mulut": 0.045, "pipi": (236, 118, 96, 140)},
-    "nayla": {"jarak": 0.15, "y": 0.52, "rx": 0.044, "ry": 0.068, "alis": (34, 24, 22, 255), "tebal_alis": 0.01,
-              "bulu_mata": True, "y_mulut": 0.69, "lebar_mulut": 0.036, "pipi": (250, 124, 126, 185)},
+    # setara Arga: mata sedikit lebih kecil, pipi lebih tipis, tetap dengan bulu mata
+    "nayla": {"jarak": 0.15, "y": 0.52, "rx": 0.037, "ry": 0.055, "alis": (34, 24, 22, 255), "tebal_alis": 0.012,
+              "bulu_mata": True, "y_mulut": 0.69, "lebar_mulut": 0.038, "pipi": (246, 122, 120, 140)},
 }
 
 
@@ -84,11 +86,36 @@ def _arga_remaja(folder, kol, kol_tg):
     return Tokoh("arga", spek, folder / "wajah_keluarga", kol, kol_tg)
 
 
+def _nayla_remaja(folder, kol, kol_tg):
+    """Kak Nayla setara Arga: tinggi badan dan panjang kaki sama dengan Arga remaja.
+    Rambut sebahu berponi, jepit kuning, hoodie marun dan jins tetap rancangan keluarga."""
+    folder = Path(folder)
+    tx = TK.semua(folder / "tekstur_keluarga")
+    spek = {
+        "kulit": KULIT["nayla"],
+        "kepala": (0.53, 0.45, 0.48),
+        "badan": (0.45, 0.29, 0.46),
+        "tinggi_kaki": 0.4,
+        "celana_panjang": True,
+        "lengan_panjang": True,
+        "baju": lambda t: M.gambar("nayla_hoodie", tx["hoodie_kakak"], kasar=0.85),
+        "celana": lambda t: M.gambar("nayla_jins", tx["jins_kakak"], kasar=0.85),
+        "sepatu": "#f0ede6",
+        "rambut": keluarga.rambut_nayla,
+        "wajah": dict(WAJAH["nayla"]),
+    }
+    return Tokoh("nayla", spek, folder / "wajah_keluarga", kol, kol_tg)
+
+
+REMAJA = {"arga": _arga_remaja, "nayla": _nayla_remaja}
+
+
 def buat(folder, kol, kol_tg, siapa=("arga", "bunda", "abah", "nayla")):
-    lain = tuple(n for n in siapa if n != "arga")
+    lain = tuple(n for n in siapa if n not in REMAJA)
     kel = keluarga.buat(folder, kol, kol_tg, lain) if lain else {}
-    if "arga" in siapa:
-        kel["arga"] = _arga_remaja(folder, kol, kol_tg)
+    for n in siapa:
+        if n in REMAJA:
+            kel[n] = REMAJA[n](folder, kol, kol_tg)
     folder_wajah = Path(folder) / "wajah_cerah"
     for nama, t in kel.items():
         _warna_kulit(t, KULIT[nama])
