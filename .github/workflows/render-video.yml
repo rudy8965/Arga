@@ -1,0 +1,76 @@
+name: Render video
+
+# Render frame video dengan Blender (bpy) dibagi ke banyak runner yang jalan bersamaan.
+# Tiap bagian dirender, dijadikan potongan MP4, lalu disimpan ke cabang hasil-render.
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: Folder video di video/
+        default: kerupuk_semenit
+      mutu:
+        description: cepat, video, pratinjau, atau akhir
+        default: video
+      frame_akhir:
+        description: Frame terakhir video
+        default: "1440"
+      bagian:
+        description: Daftar nomor bagian dalam format JSON (jumlah bagian = panjang daftar)
+        default: "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]"
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        bagian: ${{ fromJSON(github.event.inputs.bagian) }}
+    env:
+      VIDEO: ${{ github.event.inputs.video }}
+      MUTU: ${{ github.event.inputs.mutu }}
+      AKHIR: ${{ github.event.inputs.frame_akhir }}
+      JUMLAH: ${{ strategy.job-total }}
+      BAGIAN: ${{ matrix.bagian }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Pasang Blender (bpy) dan pustaka
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1
+          pip install -q bpy==5.3.1 pillow numpy
+      - name: Render bagian ini
+        run: |
+          per=$(( (AKHIR + JUMLAH - 1) / JUMLAH ))
+          dari=$(( BAGIAN * per + 1 ))
+          sampai=$(( dari + per - 1 ))
+          if [ "$sampai" -gt "$AKHIR" ]; then sampai=$AKHIR; fi
+          echo "bagian $BAGIAN: frame $dari sampai $sampai"
+          echo "DARI=$dari" >> "$GITHUB_ENV"
+          python scripts/render.py "$VIDEO" --mutu "$MUTU" --dari "$dari" --sampai "$sampai" --keluar /tmp/frame 2>&1 | grep -v "degenerated triangle"
+      - name: Jadikan potongan MP4
+        run: |
+          mkdir -p /tmp/hasil/$VIDEO/$MUTU
+          nama=$(printf "bagian_%02d.mp4" "$BAGIAN")
+          ffmpeg -y -loglevel error -framerate 24 -start_number "$DARI" -i "/tmp/frame/%04d.png" \
+            -c:v libx264 -pix_fmt yuv420p -crf 12 -preset slow "/tmp/hasil/$VIDEO/$MUTU/$nama"
+          ls -la /tmp/hasil/$VIDEO/$MUTU
+      - name: Simpan ke cabang hasil-render
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for coba in 1 2 3 4 5 6 7 8; do
+            if git fetch -q origin hasil-render; then git checkout -q -f -B hasil-render FETCH_HEAD; else git checkout -q -f --orphan hasil-render && git rm -rf -q .; fi
+            git clean -fdq
+            cp -r /tmp/hasil/. .
+            git add -A
+            git commit -q -m "Render $VIDEO $MUTU bagian $BAGIAN dari ${GITHUB_SHA::7}" || { echo "tidak ada yang baru"; break; }
+            git push -q origin hasil-render && break
+            sleep $(( (coba * 5) + (BAGIAN % 7) ))
+          done

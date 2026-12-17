@@ -66,9 +66,17 @@ def main():
             tulis_subtitle(im, t)
         im.save(hasil / f"{n:04d}.png")
 
-    import suara
-    potong = [a for a, _, _ in mod.SUBTITLE[1:]]
-    wav = suara.buat(kerja / "suara.wav", mod.FRAME_AKHIR / mod.FPS, mod.FPS, potong)
+    # suara latar khusus video ini kalau ada (video/<nama>/suara_latar.py), kalau tidak pakai yang umum
+    try:
+        suara_video = importlib.import_module(f"video.{a.video}.suara_latar")
+    except ModuleNotFoundError:
+        suara_video = None
+    if suara_video:
+        wav = suara_video.buat(kerja / "suara.wav", mod)
+    else:
+        import suara
+        potong = [a for a, _, _ in mod.SUBTITLE[1:]]
+        wav = suara.buat(kerja / "suara.wav", mod.FRAME_AKHIR / mod.FPS, mod.FPS, potong)
 
     keluar = Path(a.keluar) if a.keluar else kerja / f"{a.video}.mp4"
     subprocess.run([
