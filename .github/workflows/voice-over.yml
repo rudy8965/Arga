@@ -27,16 +27,20 @@ jobs:
       - name: Pasang alat
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install edge-tts==7.4.2
+          pip install supertonic==1.3.1 edge-tts==7.4.2
       - name: Buat voice over
         env:
           VIDEO: ${{ github.event.inputs.video }}
         run: |
           if [ -z "$VIDEO" ]; then
-            for f in video/*/naskah.txt; do python scripts/vo.py "$(basename "$(dirname "$f")")"; done
+            DAFTAR=$(for f in video/*/naskah.txt; do basename "$(dirname "$f")"; done)
           else
-            python scripts/vo.py "$VIDEO"
+            DAFTAR="$VIDEO"
           fi
+          for v in $DAFTAR; do
+            python scripts/vo.py "$v" --mesin supertonic
+            python scripts/vo.py "$v" --mesin edge || echo "edge-tts gagal, lanjut"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: voice-over
