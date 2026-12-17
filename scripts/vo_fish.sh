@@ -27,14 +27,17 @@ for s in $SEEDS; do
   ada /tmp/bantuan_t2s.txt "--seed" && ARG+=(--seed "$s")
   mulai=$(date +%s)
   python fish_speech/models/text2semantic/inference.py "${ARG[@]}"
-  KODE=$(find . /tmp -name 'codes_*.npy' -newer /tmp/penanda_$s -printf '%T@ %p\n' | sort -n | tail -1 | cut -d' ' -f2-)
+  KODE=$(find . -name 'codes_*.npy' -newer /tmp/penanda_$s -printf "%T@ %p\n" 2>/dev/null | sort -n | tail -1 | cut -d" " -f2- || true)
   echo "kode: $KODE"
   [ -n "$KODE" ] || { echo "file codes_*.npy tidak ditemukan"; find . -newer /tmp/penanda_$s -type f | head -50; exit 1; }
   DARG=(-i "$KODE")
   ada /tmp/bantuan_dac.txt "--checkpoint-path" && DARG+=(--checkpoint-path checkpoints/s2-pro/codec.pth)
   ada /tmp/bantuan_dac.txt "--device" && DARG+=(--device cpu)
+  ada /tmp/bantuan_dac.txt "--output-path" && DARG+=(-o "$PWD/suara_seed$s.wav")
   python fish_speech/models/dac/inference.py "${DARG[@]}"
-  HASIL=$(find . /tmp -name '*.wav' -newer /tmp/penanda_$s -not -path './checkpoints/*' -not -path '/tmp/hasil/*' -printf '%T@ %p\n' | sort -n | tail -1 | cut -d' ' -f2-)
+  HASIL=""
+  [ -f "suara_seed$s.wav" ] && HASIL="suara_seed$s.wav"
+  [ -n "$HASIL" ] || HASIL=$(find . -name '*.wav' -newer /tmp/penanda_$s -not -path './checkpoints/*' -printf "%T@ %p\n" 2>/dev/null | sort -n | tail -1 | cut -d" " -f2- || true)
   echo "wav: $HASIL"
   [ -n "$HASIL" ] || { echo "file wav tidak ditemukan"; find . -newer /tmp/penanda_$s -type f | head -50; exit 1; }
   cp "$HASIL" "$KELUAR/seed$s.wav"
