@@ -268,10 +268,17 @@ def arah_ke(dari, ke):
 
 
 # ---------------------------------------------------------------- bangun
+SAMPEL_HD = 24
+
+
 def bangun(folder_kerja, mutu="pratinjau"):
     folder_kerja = Path(folder_kerja)
     sc = R.kosongkan()
     R.atur(sc, mutu, FPS)
+    if mutu == "akhir":
+        # HD 1080x1920 tetap, sampel dikurangi supaya render di GitHub selesai dalam waktu wajar;
+        # derau dibersihkan OpenImageDenoise (permintaan Xb 17 Des: "Visual buat lebih hd")
+        sc.cycles.samples = SAMPEL_HD
     sc.cycles.max_bounces = 6
     sc.cycles.transmission_bounces = 6
     sc.frame_start, sc.frame_end = 1, FRAME_AKHIR
