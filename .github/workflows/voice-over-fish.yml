@@ -7,8 +7,8 @@ on:
         description: Folder video di video/
         default: kerupuk_terakhir
       seed:
-        description: Daftar seed, dipisah spasi (tiap seed memberi suara berbeda)
-        default: "1 2 3"
+        description: Daftar seed dalam format JSON, tiap seed jalan paralel dan memberi suara berbeda
+        default: "[1, 2, 3]"
 
 permissions:
   contents: write
@@ -17,6 +17,10 @@ jobs:
   fish:
     runs-on: ubuntu-latest
     timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: ${{ fromJSON(github.event.inputs.seed) }}
     steps:
       - uses: actions/checkout@v4
       - name: Kosongkan ruang disk
@@ -37,17 +41,22 @@ jobs:
       - name: Buat voice over
         env:
           VIDEO: ${{ github.event.inputs.video }}
-          SEED: ${{ github.event.inputs.seed }}
+          SEED: ${{ matrix.seed }}
         run: bash scripts/vo_fish.sh "$VIDEO" /tmp/fish-speech "$SEED"
       - name: Simpan hasil ke cabang hasil-suara
         if: always()
+        env:
+          SEED: ${{ matrix.seed }}
         run: |
           mkdir -p /tmp/hasil && cp -r build/. /tmp/hasil/ 2>/dev/null || true
           rm -rf build
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git fetch -q origin hasil-suara; then git checkout -q -B hasil-suara FETCH_HEAD; else git checkout -q --orphan hasil-suara && git rm -rf -q .; fi
-          cp -r /tmp/hasil/. .
-          git add -A
-          git commit -q -m "Hasil voice over Fish Audio dari ${GITHUB_SHA::7}" || echo "tidak ada yang baru"
-          git push -q origin hasil-suara
+          for coba in 1 2 3 4 5; do
+            if git fetch -q origin hasil-suara; then git checkout -q -f -B hasil-suara FETCH_HEAD; else git checkout -q -f --orphan hasil-suara && git rm -rf -q .; fi
+            cp -r /tmp/hasil/. .
+            git add -A
+            git commit -q -m "Hasil voice over Fish Audio seed ${SEED} dari ${GITHUB_SHA::7}" || { echo "tidak ada yang baru"; break; }
+            git push -q origin hasil-suara && break
+            sleep $((coba * 7))
+          done
