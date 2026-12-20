@@ -1,170 +1,170 @@
 {
  "suara": "id-ID-ArdiNeural",
- "rate": "+0%",
+ "rate": "+10%",
  "pitch": "+0Hz",
- "total": 148.282,
+ "total": 107.588,
  "kalimat": [
   {
    "kalimat": 1,
    "teks": "Lima detik Abah diam. Rasanya seperti lima tahun.",
    "mulai": 0.4,
-   "selesai": 5.2
+   "selesai": 3.774
   },
   {
    "kalimat": 2,
    "teks": "Kak Nayla menggiring kami ke meja makan, seperti mau nonton sinetron.",
-   "mulai": 5.75,
-   "selesai": 10.334
+   "mulai": 4.274,
+   "selesai": 7.543
   },
   {
    "kalimat": 3,
    "teks": "Akhirnya Abah bicara. \"Dulu, gadis berkepang dua di kelas sebelah... ada dua.\"",
-   "mulai": 10.884,
-   "selesai": 17.436
+   "mulai": 8.043,
+   "selesai": 12.941
   },
   {
    "kalimat": 4,
    "teks": "Senyum Bunda tidak hilang. Tapi suratnya teremas sedikit.",
-   "mulai": 17.986,
-   "selesai": 22.786
+   "mulai": 13.441,
+   "selesai": 16.752
   },
   {
    "kalimat": 5,
    "teks": "\"Yang satu Bunda,\" kata Abah cepat-cepat. \"Yang satu lagi Ratih, ketua kelas.\"",
-   "mulai": 23.336,
-   "selesai": 29.84
+   "mulai": 17.252,
+   "selesai": 22.04
   },
   {
    "kalimat": 6,
    "teks": "Aku pura-pura sibuk memungut tomat. Pelan sekali.",
-   "mulai": 30.39,
-   "selesai": 35.022
+   "mulai": 22.54,
+   "selesai": 25.653
   },
   {
    "kalimat": 7,
    "teks": "\"Lalu surat ini untuk siapa?\" tanya Bunda.",
-   "mulai": 35.572,
-   "selesai": 39.076
+   "mulai": 26.153,
+   "selesai": 28.454
   },
   {
    "kalimat": 8,
    "teks": "Abah menarik napas panjang. \"Ceritanya begini.\"",
-   "mulai": 39.626,
-   "selesai": 44.306
+   "mulai": 28.954,
+   "selesai": 32.139
   },
   {
    "kalimat": 9,
    "teks": "Tahun 1998, Abah punya sahabat bernama Darto.",
-   "mulai": 44.856,
-   "selesai": 50.136
+   "mulai": 32.639,
+   "selesai": 36.571
   },
   {
    "kalimat": 10,
    "teks": "Darto suka pada Ratih, tapi tidak pandai menulis surat.",
-   "mulai": 50.686,
-   "selesai": 54.694
+   "mulai": 37.071,
+   "selesai": 39.753
   },
   {
    "kalimat": 11,
    "teks": "Jadi Darto menyalin surat Abah, kata demi kata.",
-   "mulai": 55.244,
-   "selesai": 59.132
+   "mulai": 40.253,
+   "selesai": 42.913
   },
   {
    "kalimat": 12,
    "teks": "Dua surat yang sama, untuk dua gadis berkepang dua.",
-   "mulai": 59.682,
-   "selesai": 63.69
+   "mulai": 43.413,
+   "selesai": 46.161
   },
   {
    "kalimat": 13,
    "teks": "\"Karena sama-sama malu, kami bertukar surat,\" kata Abah. \"Abah antar punya Darto, Darto antar punya Abah.\"",
-   "mulai": 64.24,
-   "selesai": 72.664
+   "mulai": 46.661,
+   "selesai": 53.198
   },
   {
    "kalimat": 14,
    "teks": "Kak Nayla menepuk dahi. \"Abah, itu rencana paling buruk sedunia.\"",
-   "mulai": 73.214,
-   "selesai": 79.046
+   "mulai": 53.698,
+   "selesai": 57.951
   },
   {
    "kalimat": 15,
    "teks": "\"Ternyata Abah tidak berani juga. Surat Darto tertinggal di saku ini... dua puluh delapan tahun.\"",
-   "mulai": 79.596,
-   "selesai": 86.436
+   "mulai": 58.451,
+   "selesai": 63.628
   },
   {
    "kalimat": 16,
    "teks": "Berarti seminggu ini, aku membawa surat cinta orang lain ke sekolah.",
-   "mulai": 86.986,
-   "selesai": 91.522
+   "mulai": 64.128,
+   "selesai": 67.322
   },
   {
    "kalimat": 17,
    "teks": "Bunda tertawa. Abah ikut tertawa, lega. Kami semua tertawa.",
-   "mulai": 92.072,
-   "selesai": 99.008
+   "mulai": 67.822,
+   "selesai": 73.121
   },
   {
    "kalimat": 18,
    "teks": "Lalu tawa Bunda berhenti.",
-   "mulai": 99.558,
-   "selesai": 102.102
+   "mulai": 73.621,
+   "selesai": 74.991
   },
   {
    "kalimat": 19,
    "teks": "\"Bah... kalau surat Darto ada di sini, surat Abah ada di mana?\"",
-   "mulai": 102.652,
-   "selesai": 107.116
+   "mulai": 75.491,
+   "selesai": 78.559
   },
   {
    "kalimat": 20,
    "teks": "Abah menggaruk kepala. \"Ya... diantar Darto?\"",
-   "mulai": 107.666,
-   "selesai": 112.082
+   "mulai": 79.059,
+   "selesai": 82.028
   },
   {
    "kalimat": 21,
    "teks": "Bunda menaruh surat itu di meja. Pelan sekali.",
-   "mulai": 112.632,
-   "selesai": 117.144
+   "mulai": 82.528,
+   "selesai": 85.638
   },
   {
    "kalimat": 22,
    "teks": "\"Bunda memang pernah dapat surat. Isinya sama persis.\"",
-   "mulai": 117.694,
-   "selesai": 122.59
+   "mulai": 86.138,
+   "selesai": 89.426
   },
   {
    "kalimat": 23,
    "teks": "\"Sore itu, Bunda menunggu di bawah pohon jambu.\"",
-   "mulai": 123.14,
-   "selesai": 127.052
+   "mulai": 89.926,
+   "selesai": 92.49
   },
   {
    "kalimat": 24,
    "teks": "Abah tersenyum lebar. \"Nah! Berarti sampai!\"",
-   "mulai": 127.602,
-   "selesai": 133.506
+   "mulai": 92.99,
+   "selesai": 97.146
   },
   {
    "kalimat": 25,
    "teks": "Tapi Bunda menggeleng. \"Yang datang ke pohon jambu... bukan Abah.\"",
-   "mulai": 134.056,
-   "selesai": 139.432
+   "mulai": 97.646,
+   "selesai": 101.412
   },
   {
    "kalimat": 26,
    "teks": "Untuk kedua kalinya pagi itu, kantong belanja Abah jatuh.",
-   "mulai": 139.982,
-   "selesai": 144.206
+   "mulai": 101.912,
+   "selesai": 104.812
   },
   {
    "kalimat": 27,
    "teks": "Kali ini, telurnya ikut pecah.",
-   "mulai": 144.756,
-   "selesai": 147.732
+   "mulai": 105.312,
+   "selesai": 107.088
   }
  ]
 }
