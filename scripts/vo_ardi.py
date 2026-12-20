@@ -20,8 +20,16 @@ def durasi(path):
     return float(out.strip())
 
 
+# Buang hening bawaan edge-tts di awal/akhir tiap kalimat, dan pendekkan jeda di dalam kalimat
+# yang lebih dari 0,45 detik menjadi 0,4 detik, supaya tempo narasi tetap rapat.
+RAPIKAN = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,"
+           "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,"
+           "silenceremove=stop_periods=-1:stop_duration=0.45:stop_threshold=-45dB:stop_silence=0.4")
+
+
 def ke_wav(src, dst):
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-ar", "44100", "-ac", "1", str(dst)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-af", RAPIKAN,
+                    "-ar", "44100", "-ac", "1", str(dst)], check=True)
 
 
 def hening(dst, detik):
@@ -41,10 +49,10 @@ def main():
     ap.add_argument("keluar")
     ap.add_argument("nama")
     ap.add_argument("--suara", default="id-ID-ArdiNeural")
-    ap.add_argument("--rate", default="+0%")
+    ap.add_argument("--rate", default="+10%")
     ap.add_argument("--pitch", default="+0Hz")
     ap.add_argument("--awal", type=float, default=0.4, help="hening di awal (detik)")
-    ap.add_argument("--jeda", type=float, default=0.55, help="jeda antar kalimat (detik)")
+    ap.add_argument("--jeda", type=float, default=0.5, help="jeda antar kalimat (detik)")
     a = ap.parse_args()
 
     baris = [b.strip() for b in Path(a.naskah).read_text(encoding="utf-8").splitlines() if b.strip()]
