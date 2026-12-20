@@ -1,0 +1,35 @@
+name: VO Surat di Saku Seragam 2
+
+on:
+  push:
+    branches:
+      - claude/vo-surat-seragam-2
+    paths:
+      - "video/surat_seragam_2/naskah_vo.txt"
+      - "scripts/vo_ardi.py"
+      - ".github/workflows/vo-surat-seragam-2.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  vo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pasang alat
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install edge-tts==7.4.2
+      - name: Buat voice over
+        run: python scripts/vo_ardi.py video/surat_seragam_2/naskah_vo.txt video/surat_seragam_2/vo vo-surat-seragam-2-ardi
+      - name: Simpan hasil ke cabang ini
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add video/surat_seragam_2/vo
+          git commit -q -m "Hasil VO Surat di Saku Seragam 2 (Ardi)"
+          git push -q origin HEAD:claude/vo-surat-seragam-2
