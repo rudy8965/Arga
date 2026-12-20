@@ -5,6 +5,9 @@ Hasil JSON: {"segmen": [{"mulai", "selesai", "teks"}], "kata": [{"kata", "mulai"
 """
 import argparse
 import json
+import subprocess
+
+import numpy as np
 
 from faster_whisper import WhisperModel
 
@@ -16,7 +19,11 @@ def main():
     ap.add_argument("--model", default="medium")
     a = ap.parse_args()
     m = WhisperModel(a.model, device="cpu", compute_type="int8")
-    segmen, info = m.transcribe(a.vo, language="id", word_timestamps=True, beam_size=5, vad_filter=False)
+    # suara dibaca lewat ffmpeg (bukan PyAV), mono 16 kHz
+    mentah = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", a.vo, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+                            capture_output=True, check=True).stdout
+    suara = np.frombuffer(mentah, dtype=np.int16).astype(np.float32) / 32768.0
+    segmen, info = m.transcribe(suara, language="id", word_timestamps=True, beam_size=5, vad_filter=False)
     hasil = {"model": a.model, "segmen": [], "kata": []}
     for s in segmen:
         hasil["segmen"].append({"mulai": round(s.start, 2), "selesai": round(s.end, 2), "teks": s.text.strip()})
