@@ -1,0 +1,44 @@
+name: Transkrip VO
+
+# Transkrip otomatis VO dengan waktu per kata (faster-whisper), lalu hasilnya disimpan di cabang yang sama.
+# Jalan sendiri saat file VO atau skrip transkrip berubah di cabang claude/transkrip-vo-*.
+on:
+  push:
+    branches:
+      - "claude/transkrip-vo-*"
+    paths:
+      - "video/*/vo.mp3"
+      - "scripts/transkrip.py"
+      - ".github/workflows/transkrip-vo.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  transkrip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pasang faster-whisper
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q faster-whisper
+      - name: Transkrip semua VO
+        run: |
+          for vo in video/*/vo.mp3; do
+            keluar="$(dirname "$vo")/transkrip_vo.json"
+            echo "== $vo"
+            python scripts/transkrip.py "$vo" "$keluar" --model medium
+          done
+      - name: Simpan hasil
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add video/*/transkrip_vo.json
+          git commit -q -m "Transkrip VO otomatis dari ${GITHUB_SHA::7}" || { echo "tidak ada yang baru"; exit 0; }
+          git push -q origin "HEAD:${GITHUB_REF_NAME}"
