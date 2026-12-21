@@ -1,0 +1,154 @@
+name: Render Surat di Saku Seragam 3
+
+# Video "Surat di Saku Seragam" bagian 3 (tamat): frame dirender di banyak runner sekaligus, tiap bagian langsung
+# diwarnai (kilas balik sepia, kenangan, khayalan), diberi subtitle, lalu jadi potongan MP4 tanpa suara.
+# Job gabung menyambung semua potongan, menambah VO dan suara latar, dan menyimpan MP4 akhir dan sampul
+# ke cabang hasil-render (folder surat_seragam_3/<mutu>).
+on:
+  workflow_dispatch:
+    inputs:
+      mutu:
+        description: cepat, video, pratinjau, atau akhir
+        default: akhir
+      sampel:
+        description: Sampel Cycles per piksel
+        default: "40"
+      jumlah:
+        description: Jumlah bagian
+        default: "40"
+  push:
+    paths:
+      - .github/workflows/render-surat-seragam-3.yml
+      - video/surat_seragam_3/mulai_render.txt
+
+permissions:
+  contents: write
+
+jobs:
+  siapkan:
+    runs-on: ubuntu-latest
+    outputs:
+      bagian: ${{ steps.b.outputs.bagian }}
+      mutu: ${{ steps.b.outputs.mutu }}
+      sampel: ${{ steps.b.outputs.sampel }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: b
+        run: |
+          mutu="${{ github.event.inputs.mutu }}"; sampel="${{ github.event.inputs.sampel }}"; n="${{ github.event.inputs.jumlah }}"
+          if [ -f video/surat_seragam_3/mulai_render.txt ]; then . video/surat_seragam_3/mulai_render.txt; fi
+          mutu=${mutu:-${MUTU:-akhir}}; sampel=${sampel:-${SAMPEL:-40}}; n=${n:-${JUMLAH:-40}}
+          echo "mutu=$mutu" >> "$GITHUB_OUTPUT"
+          echo "sampel=$sampel" >> "$GITHUB_OUTPUT"
+          echo "bagian=$(python3 -c "import json;print(json.dumps(list(range($n))))")" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: siapkan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        bagian: ${{ fromJSON(needs.siapkan.outputs.bagian) }}
+    env:
+      MUTU: ${{ needs.siapkan.outputs.mutu }}
+      SAMPEL: ${{ needs.siapkan.outputs.sampel }}
+      BAGIAN: ${{ matrix.bagian }}
+      JUMLAH: ${{ strategy.job-total }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Pasang Blender (bpy) dan pustaka
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1
+          pip install -q bpy==5.3.1 pillow numpy
+      - name: Render dan olah bagian ini
+        run: |
+          akhir=$(python -c "from video.surat_seragam_3 import waktu as W; print(W.FRAME_AKHIR)")
+          per=$(( (akhir + JUMLAH - 1) / JUMLAH ))
+          dari=$(( BAGIAN * per + 1 ))
+          sampai=$(( dari + per - 1 ))
+          if [ "$sampai" -gt "$akhir" ]; then sampai=$akhir; fi
+          echo "bagian $BAGIAN: frame $dari sampai $sampai"
+          echo "DARI=$dari" >> "$GITHUB_ENV"
+          python -m video.surat_seragam_3.render_bagian --mutu "$MUTU" --sampel "$SAMPEL" --dari "$dari" --sampai "$sampai" --keluar /tmp/frame 2>&1 | grep -v "degenerated triangle" | grep -v "^Fra:"
+          python -m video.surat_seragam_3.olah_bagian /tmp/frame /tmp/olah
+          mkdir -p /tmp/hasil
+          ffmpeg -y -loglevel error -framerate 30 -start_number "$dari" -i "/tmp/olah/%04d.png" \
+            -c:v libx264 -pix_fmt yuv420p -crf 14 -preset slow "/tmp/hasil/$(printf 'bagian_%02d.mp4' "$BAGIAN")"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bagian-${{ matrix.bagian }}
+          path: /tmp/hasil/
+          retention-days: 3
+
+  sampul:
+    needs: siapkan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Pasang Blender (bpy) dan pustaka
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1
+          pip install -q bpy==5.3.1 pillow numpy
+      - name: Render sampul
+        run: python -m video.surat_seragam_3.sampul --mutu akhir --sampel 64 --keluar /tmp/sampul/sampul.png 2>&1 | grep -v "^Fra:"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sampul
+          path: /tmp/sampul/
+          retention-days: 3
+
+  gabung:
+    needs: [siapkan, render, sampul]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q pillow numpy
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/unduh
+      - name: Sambung potongan, tambah suara
+        run: |
+          mutu=${{ needs.siapkan.outputs.mutu }}
+          mkdir -p /tmp/akhir
+          ls /tmp/unduh/bagian-*/bagian_*.mp4 | sort -V | sed "s/^/file '/; s/$/'/" > /tmp/daftar.txt
+          wc -l /tmp/daftar.txt
+          python -m video.surat_seragam_3.suara_latar /tmp/suara.wav
+          ffmpeg -y -loglevel error -f concat -safe 0 -i /tmp/daftar.txt -i /tmp/suara.wav -map 0:v -map 1:a \
+            -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart /tmp/akhir/surat-seragam-3.mp4
+          cp /tmp/unduh/sampul/sampul.png /tmp/akhir/ || true
+          ls -la /tmp/akhir
+          echo "MUTU=$mutu" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: surat-seragam-3-lengkap
+          path: /tmp/akhir/
+      - name: Simpan ke cabang hasil-render
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for coba in 1 2 3 4 5; do
+            if git fetch -q origin hasil-render; then git checkout -q -f -B hasil-render FETCH_HEAD; else git checkout -q -f --orphan hasil-render && git rm -rf -q .; fi
+            git clean -fdq
+            mkdir -p surat_seragam_3/$MUTU
+            cp /tmp/akhir/* surat_seragam_3/$MUTU/
+            git add -A
+            git commit -q -m "Render surat_seragam_3 $MUTU dari ${GITHUB_SHA::7}" || break
+            git push -q origin hasil-render && break
+            sleep 7
+          done

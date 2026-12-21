@@ -1,0 +1,1289 @@
+{
+ "durasi": 120.999,
+ "kalimat": [
+  {
+   "no": 1,
+   "mulai": 0.1,
+   "selesai": 4.05,
+   "teks": "Telur di lantai pelan-pelan meleleh. Tidak ada yang berani mengelapnya.",
+   "kata": [
+    [
+     "Telur",
+     0.09
+    ],
+    [
+     "di",
+     0.35
+    ],
+    [
+     "lantai",
+     0.39999999999999997
+    ],
+    [
+     "pelan-pelan",
+     0.63
+    ],
+    [
+     "meleleh.",
+     0.98
+    ],
+    [
+     "Tidak",
+     1.25
+    ],
+    [
+     "ada",
+     1.68
+    ],
+    [
+     "yang",
+     2.17
+    ],
+    [
+     "berani",
+     2.85
+    ],
+    [
+     "mengelapnya.",
+     2.97
+    ]
+   ]
+  },
+  {
+   "no": 2,
+   "mulai": 4.63,
+   "selesai": 8.21,
+   "teks": "Abah menatap Bunda. \"Lalu... siapa yang datang?\"",
+   "kata": [
+    [
+     "Abah",
+     4.63
+    ],
+    [
+     "menatap",
+     4.91
+    ],
+    [
+     "Bunda.",
+     5.85
+    ],
+    [
+     "Lalu...",
+     6.57
+    ],
+    [
+     "siapa",
+     7.12
+    ],
+    [
+     "yang",
+     7.74
+    ],
+    [
+     "datang?",
+     7.92
+    ]
+   ]
+  },
+  {
+   "no": 3,
+   "mulai": 8.85,
+   "selesai": 12.26,
+   "teks": "\"Darto,\" jawab Bunda. Kak Nayla tersedak kerupuk.",
+   "kata": [
+    [
+     "Darto,",
+     8.86
+    ],
+    [
+     "jawab",
+     9.16
+    ],
+    [
+     "Bunda.",
+     10.0
+    ],
+    [
+     "Kak",
+     10.53
+    ],
+    [
+     "Nayla",
+     11.07
+    ],
+    [
+     "tersedak",
+     11.21
+    ],
+    [
+     "kerupuk.",
+     11.7
+    ]
+   ]
+  },
+  {
+   "no": 4,
+   "mulai": 12.88,
+   "selesai": 17.62,
+   "teks": "\"Darto bilang, penulis surat itu sahabatnya. Tapi sahabatnya terlalu malu untuk datang.\"",
+   "kata": [
+    [
+     "Darto",
+     12.87
+    ],
+    [
+     "bilang,",
+     13.17
+    ],
+    [
+     "penulis",
+     13.42
+    ],
+    [
+     "surat",
+     13.82
+    ],
+    [
+     "itu",
+     14.08
+    ],
+    [
+     "sahabatnya.",
+     14.41
+    ],
+    [
+     "Tapi",
+     15.12
+    ],
+    [
+     "sahabatnya",
+     15.76
+    ],
+    [
+     "terlalu",
+     16.35
+    ],
+    [
+     "malu",
+     16.66
+    ],
+    [
+     "untuk",
+     16.91
+    ],
+    [
+     "datang.",
+     17.2
+    ]
+   ]
+  },
+  {
+   "no": 5,
+   "mulai": 18.21,
+   "selesai": 20.09,
+   "teks": "Abah menunduk. Itu memang benar.",
+   "kata": [
+    [
+     "Abah",
+     18.21
+    ],
+    [
+     "menunduk.",
+     18.5
+    ],
+    [
+     "Itu",
+     19.09
+    ],
+    [
+     "memang",
+     19.54
+    ],
+    [
+     "benar.",
+     19.76
+    ]
+   ]
+  },
+  {
+   "no": 6,
+   "mulai": 20.8,
+   "selesai": 23.64,
+   "teks": "\"Bunda tanya namanya. Darto cuma kasih satu petunjuk.\"",
+   "kata": [
+    [
+     "Bunda",
+     20.79
+    ],
+    [
+     "tanya",
+     21.01
+    ],
+    [
+     "namanya.",
+     21.2
+    ],
+    [
+     "Darto",
+     21.56
+    ],
+    [
+     "cuma",
+     22.11
+    ],
+    [
+     "kasih",
+     22.45
+    ],
+    [
+     "satu",
+     22.8
+    ],
+    [
+     "petunjuk.",
+     23.14
+    ]
+   ]
+  },
+  {
+   "no": 7,
+   "mulai": 24.26,
+   "selesai": 26.19,
+   "teks": "\"Penulisnya selalu pakai peci miring.\"",
+   "kata": [
+    [
+     "Penulisnya",
+     24.26
+    ],
+    [
+     "selalu",
+     24.86
+    ],
+    [
+     "pakai",
+     25.21
+    ],
+    [
+     "peci",
+     25.47
+    ],
+    [
+     "miring.",
+     25.81
+    ]
+   ]
+  },
+  {
+   "no": 8,
+   "mulai": 26.83,
+   "selesai": 30.94,
+   "teks": "Semua mata pindah ke kepala Abah. Pecinya miring, seperti biasa.",
+   "kata": [
+    [
+     "Semua",
+     26.85
+    ],
+    [
+     "mata",
+     27.15
+    ],
+    [
+     "pindah",
+     27.33
+    ],
+    [
+     "ke",
+     27.6
+    ],
+    [
+     "kepala",
+     27.72
+    ],
+    [
+     "Abah.",
+     28.18
+    ],
+    [
+     "Pecinya",
+     28.5
+    ],
+    [
+     "miring,",
+     29.49
+    ],
+    [
+     "seperti",
+     29.67
+    ],
+    [
+     "biasa.",
+     30.4
+    ]
+   ]
+  },
+  {
+   "no": 9,
+   "mulai": 31.5,
+   "selesai": 35.06,
+   "teks": "\"Sejak itu, Bunda selalu melirik setiap cowok berpeci miring.\"",
+   "kata": [
+    [
+     "Sejak",
+     31.52
+    ],
+    [
+     "itu,",
+     31.93
+    ],
+    [
+     "Bunda",
+     32.33
+    ],
+    [
+     "selalu",
+     32.66
+    ],
+    [
+     "melirik",
+     32.96
+    ],
+    [
+     "setiap",
+     33.31
+    ],
+    [
+     "cowok",
+     33.88
+    ],
+    [
+     "berpeci",
+     34.23
+    ],
+    [
+     "miring.",
+     34.69
+    ]
+   ]
+  },
+  {
+   "no": 10,
+   "mulai": 35.77,
+   "selesai": 41.41,
+   "teks": "\"Beberapa tahun kemudian, di kampus, ada cowok berpeci miring yang menumpahkan es teh ke buku Bunda.\"",
+   "kata": [
+    [
+     "Beberapa",
+     35.76
+    ],
+    [
+     "tahun",
+     36.2
+    ],
+    [
+     "kemudian,",
+     36.44
+    ],
+    [
+     "di",
+     37.36
+    ],
+    [
+     "kampus,",
+     37.46
+    ],
+    [
+     "ada",
+     38.13
+    ],
+    [
+     "cowok",
+     38.39
+    ],
+    [
+     "berpeci",
+     38.63
+    ],
+    [
+     "miring",
+     39.2
+    ],
+    [
+     "yang",
+     39.37
+    ],
+    [
+     "menumpahkan",
+     39.49
+    ],
+    [
+     "es",
+     40.25
+    ],
+    [
+     "teh",
+     40.39
+    ],
+    [
+     "ke",
+     40.54
+    ],
+    [
+     "buku",
+     40.74
+    ],
+    [
+     "Bunda.",
+     41.09
+    ]
+   ]
+  },
+  {
+   "no": 11,
+   "mulai": 41.89,
+   "selesai": 44.82,
+   "teks": "Abah mengangkat kepala. \"Itu... Abah.\"",
+   "kata": [
+    [
+     "Abah",
+     41.89
+    ],
+    [
+     "mengangkat",
+     42.19
+    ],
+    [
+     "kepala.",
+     42.79
+    ],
+    [
+     "Itu...",
+     44.24
+    ],
+    [
+     "Abah.",
+     44.47
+    ]
+   ]
+  },
+  {
+   "no": 12,
+   "mulai": 45.32,
+   "selesai": 48.95,
+   "teks": "\"Iya,\" kata Bunda. \"Makanya Bunda mau diajak kenalan.\"",
+   "kata": [
+    [
+     "Iya,",
+     45.32
+    ],
+    [
+     "kata",
+     45.68
+    ],
+    [
+     "Bunda.",
+     46.09
+    ],
+    [
+     "Makanya",
+     46.89
+    ],
+    [
+     "Bunda",
+     47.53
+    ],
+    [
+     "mau",
+     47.8
+    ],
+    [
+     "diajak",
+     47.94
+    ],
+    [
+     "kenalan.",
+     48.37
+    ]
+   ]
+  },
+  {
+   "no": 13,
+   "mulai": 49.38,
+   "selesai": 52.94,
+   "teks": "Kak Nayla menjerit kecil. \"Jadi Abah menang karena peci miring?\"",
+   "kata": [
+    [
+     "Kak",
+     49.39
+    ],
+    [
+     "Nayla",
+     49.5
+    ],
+    [
+     "menjerit",
+     49.84
+    ],
+    [
+     "kecil.",
+     50.36
+    ],
+    [
+     "Jadi",
+     51.1
+    ],
+    [
+     "Abah",
+     51.4
+    ],
+    [
+     "menang",
+     51.64
+    ],
+    [
+     "karena",
+     52.01
+    ],
+    [
+     "peci",
+     52.33
+    ],
+    [
+     "miring?",
+     52.66
+    ]
+   ]
+  },
+  {
+   "no": 14,
+   "mulai": 53.36,
+   "selesai": 56.26,
+   "teks": "Abah membetulkan pecinya. Lalu memiringkannya lagi.",
+   "kata": [
+    [
+     "Abah",
+     53.36
+    ],
+    [
+     "membetulkan",
+     53.64
+    ],
+    [
+     "pecinya.",
+     54.16
+    ],
+    [
+     "Lalu",
+     55.05
+    ],
+    [
+     "memiringkannya",
+     55.34
+    ],
+    [
+     "lagi.",
+     55.83
+    ]
+   ]
+  },
+  {
+   "no": 15,
+   "mulai": 56.74,
+   "selesai": 63.15,
+   "teks": "Bunda tertawa, matanya basah. \"Dua puluh delapan tahun, akhirnya Bunda tahu siapa penulisnya.\"",
+   "kata": [
+    [
+     "Bunda",
+     56.75
+    ],
+    [
+     "tertawa,",
+     57.01
+    ],
+    [
+     "matanya",
+     57.77
+    ],
+    [
+     "basah.",
+     58.35
+    ],
+    [
+     "Dua",
+     58.54
+    ],
+    [
+     "puluh",
+     59.47
+    ],
+    [
+     "delapan",
+     59.74
+    ],
+    [
+     "tahun,",
+     60.14
+    ],
+    [
+     "akhirnya",
+     60.55
+    ],
+    [
+     "Bunda",
+     61.28
+    ],
+    [
+     "tahu",
+     61.58
+    ],
+    [
+     "siapa",
+     61.88
+    ],
+    [
+     "penulisnya.",
+     62.46
+    ]
+   ]
+  },
+  {
+   "no": 16,
+   "mulai": 63.71,
+   "selesai": 66.8,
+   "teks": "Lalu Kak Nayla mengangkat surat Darto. \"Terus, yang ini?\"",
+   "kata": [
+    [
+     "Lalu",
+     63.71
+    ],
+    [
+     "Kak",
+     63.94
+    ],
+    [
+     "Nayla",
+     64.08
+    ],
+    [
+     "mengangkat",
+     64.38
+    ],
+    [
+     "surat",
+     64.74
+    ],
+    [
+     "Darto.",
+     65.12
+    ],
+    [
+     "Terus,",
+     66.07
+    ],
+    [
+     "yang",
+     66.33
+    ],
+    [
+     "ini?",
+     66.48
+    ]
+   ]
+  },
+  {
+   "no": 17,
+   "mulai": 67.35,
+   "selesai": 68.98,
+   "teks": "Surat itu belum pernah sampai ke Ratih.",
+   "kata": [
+    [
+     "Surat",
+     67.37
+    ],
+    [
+     "itu",
+     67.56
+    ],
+    [
+     "belum",
+     67.79
+    ],
+    [
+     "pernah",
+     67.95
+    ],
+    [
+     "sampai",
+     68.17
+    ],
+    [
+     "ke",
+     68.4
+    ],
+    [
+     "Ratih.",
+     68.52
+    ]
+   ]
+  },
+  {
+   "no": 18,
+   "mulai": 69.49,
+   "selesai": 73.68,
+   "teks": "Abah berpikir sebentar. \"Ratih sekarang jadi guru. Di sekolah kalian.\"",
+   "kata": [
+    [
+     "Abah",
+     69.49
+    ],
+    [
+     "berpikir",
+     69.79
+    ],
+    [
+     "sebentar.",
+     70.29
+    ],
+    [
+     "Ratih",
+     71.43
+    ],
+    [
+     "sekarang",
+     71.65
+    ],
+    [
+     "jadi",
+     72.1
+    ],
+    [
+     "guru.",
+     72.42
+    ],
+    [
+     "Di",
+     72.92
+    ],
+    [
+     "sekolah",
+     73.08
+    ],
+    [
+     "kalian.",
+     73.33
+    ]
+   ]
+  },
+  {
+   "no": 19,
+   "mulai": 74.19,
+   "selesai": 78.67,
+   "teks": "Di sekolahku, cuma ada satu guru bernama Ratih. Bu Ratih, wali kelasku.",
+   "kata": [
+    [
+     "Di",
+     74.19
+    ],
+    [
+     "sekolahku,",
+     74.34
+    ],
+    [
+     "cuma",
+     75.02
+    ],
+    [
+     "ada",
+     75.32
+    ],
+    [
+     "satu",
+     75.56
+    ],
+    [
+     "guru",
+     75.91
+    ],
+    [
+     "bernama",
+     76.09
+    ],
+    [
+     "Ratih.",
+     76.52
+    ],
+    [
+     "Bu",
+     76.99
+    ],
+    [
+     "Ratih,",
+     77.45
+    ],
+    [
+     "wali",
+     77.93
+    ],
+    [
+     "kelasku.",
+     78.23
+    ]
+   ]
+  },
+  {
+   "no": 20,
+   "mulai": 79.24,
+   "selesai": 84.5,
+   "teks": "Bunda melipat surat itu empat, lalu menyelipkannya ke saku seragamku. \"Besok, kamu yang antar.\"",
+   "kata": [
+    [
+     "Bunda",
+     79.24
+    ],
+    [
+     "melipat",
+     79.47
+    ],
+    [
+     "surat",
+     79.76
+    ],
+    [
+     "itu",
+     80.02
+    ],
+    [
+     "empat,",
+     80.34
+    ],
+    [
+     "lalu",
+     80.8
+    ],
+    [
+     "menyelipkannya",
+     81.1
+    ],
+    [
+     "ke",
+     81.78
+    ],
+    [
+     "saku",
+     81.96
+    ],
+    [
+     "seragamku.",
+     82.3
+    ],
+    [
+     "Besok,",
+     83.41
+    ],
+    [
+     "kamu",
+     83.77
+    ],
+    [
+     "yang",
+     84.13
+    ],
+    [
+     "antar.",
+     84.2
+    ]
+   ]
+  },
+  {
+   "no": 21,
+   "mulai": 85.15,
+   "selesai": 87.72,
+   "teks": "Besoknya, tanganku gemetar di depan meja Bu Ratih.",
+   "kata": [
+    [
+     "Besoknya,",
+     85.15
+    ],
+    [
+     "tanganku",
+     85.44
+    ],
+    [
+     "gemetar",
+     86.08
+    ],
+    [
+     "di",
+     86.58
+    ],
+    [
+     "depan",
+     86.74
+    ],
+    [
+     "meja",
+     86.96
+    ],
+    [
+     "Bu",
+     87.22
+    ],
+    [
+     "Ratih.",
+     87.35
+    ]
+   ]
+  },
+  {
+   "no": 22,
+   "mulai": 88.28,
+   "selesai": 91.48,
+   "teks": "Bu Ratih membaca surat itu, lalu tersenyum lebar sekali.",
+   "kata": [
+    [
+     "Bu",
+     88.28
+    ],
+    [
+     "Ratih",
+     88.49
+    ],
+    [
+     "membaca",
+     88.78
+    ],
+    [
+     "surat",
+     89.14
+    ],
+    [
+     "itu,",
+     89.71
+    ],
+    [
+     "lalu",
+     90.11
+    ],
+    [
+     "tersenyum",
+     90.37
+    ],
+    [
+     "lebar",
+     90.73
+    ],
+    [
+     "sekali.",
+     91.07
+    ]
+   ]
+  },
+  {
+   "no": 23,
+   "mulai": 92.06,
+   "selesai": 99.18,
+   "teks": "\"Bilang ke Abahmu, terima kasih,\" katanya sambil menunjuk cincin di jarinya. \"Pak Darto akhirnya berani datang sendiri.\"",
+   "kata": [
+    [
+     "Bilang",
+     92.06
+    ],
+    [
+     "ke",
+     92.34
+    ],
+    [
+     "Abahmu,",
+     92.39
+    ],
+    [
+     "terima",
+     92.77
+    ],
+    [
+     "kasih,",
+     93.44
+    ],
+    [
+     "katanya",
+     93.96
+    ],
+    [
+     "sambil",
+     94.71
+    ],
+    [
+     "menunjuk",
+     94.93
+    ],
+    [
+     "cincin",
+     95.46
+    ],
+    [
+     "di",
+     95.87
+    ],
+    [
+     "jarinya.",
+     95.97
+    ],
+    [
+     "Pak",
+     97.0
+    ],
+    [
+     "Darto",
+     97.2
+    ],
+    [
+     "akhirnya",
+     97.48
+    ],
+    [
+     "berani",
+     98.01
+    ],
+    [
+     "datang",
+     98.36
+    ],
+    [
+     "sendiri.",
+     98.66
+    ]
+   ]
+  },
+  {
+   "no": 24,
+   "mulai": 99.72,
+   "selesai": 104.08,
+   "teks": "Bu Ratih menyelipkan surat itu ke dalam bukunya. \"Tapi surat ini, Ibu simpan.\"",
+   "kata": [
+    [
+     "Bu",
+     99.72
+    ],
+    [
+     "Ratih",
+     99.82
+    ],
+    [
+     "menyelipkan",
+     99.96
+    ],
+    [
+     "surat",
+     100.45
+    ],
+    [
+     "itu",
+     100.67
+    ],
+    [
+     "ke",
+     101.03
+    ],
+    [
+     "dalam",
+     101.17
+    ],
+    [
+     "bukunya.",
+     101.57
+    ],
+    [
+     "Tapi",
+     102.45
+    ],
+    [
+     "surat",
+     102.79
+    ],
+    [
+     "ini,",
+     103.04
+    ],
+    [
+     "Ibu",
+     103.48
+    ],
+    [
+     "simpan.",
+     103.76
+    ]
+   ]
+  },
+  {
+   "no": 25,
+   "mulai": 104.75,
+   "selesai": 108.8,
+   "teks": "Sorenya, aku pulang lewat pohon jambu di halaman sekolah.",
+   "kata": [
+    [
+     "Sorenya,",
+     104.76
+    ],
+    [
+     "aku",
+     105.24
+    ],
+    [
+     "pulang",
+     105.67
+    ],
+    [
+     "lewat",
+     105.94
+    ],
+    [
+     "pohon",
+     106.34
+    ],
+    [
+     "jambu",
+     106.72
+    ],
+    [
+     "di",
+     106.92
+    ],
+    [
+     "halaman",
+     107.19
+    ],
+    [
+     "sekolah.",
+     108.31
+    ]
+   ]
+  },
+  {
+   "no": 26,
+   "mulai": 109.1,
+   "selesai": 114.1,
+   "teks": "Di bawahnya, Abah dan Bunda duduk berdua menungguku. Peci Abah miring.",
+   "kata": [
+    [
+     "Di",
+     109.1
+    ],
+    [
+     "bawahnya,",
+     109.25
+    ],
+    [
+     "Abah",
+     109.64
+    ],
+    [
+     "dan",
+     109.95
+    ],
+    [
+     "Bunda",
+     110.0
+    ],
+    [
+     "duduk",
+     110.4
+    ],
+    [
+     "berdua",
+     110.85
+    ],
+    [
+     "menungguku.",
+     111.5
+    ],
+    [
+     "Peci",
+     112.58
+    ],
+    [
+     "Abah",
+     113.16
+    ],
+    [
+     "miring.",
+     113.88
+    ]
+   ]
+  },
+  {
+   "no": 27,
+   "mulai": 114.48,
+   "selesai": 118.75,
+   "teks": "Dua surat, untuk dua gadis berkepang dua. Akhirnya semuanya sampai.",
+   "kata": [
+    [
+     "Dua",
+     114.47
+    ],
+    [
+     "surat,",
+     114.79
+    ],
+    [
+     "untuk",
+     115.1
+    ],
+    [
+     "dua",
+     115.29
+    ],
+    [
+     "gadis",
+     115.71
+    ],
+    [
+     "berkepang",
+     116.05
+    ],
+    [
+     "dua.",
+     116.97
+    ],
+    [
+     "Akhirnya",
+     117.41
+    ],
+    [
+     "semuanya",
+     117.79
+    ],
+    [
+     "sampai.",
+     118.39
+    ]
+   ]
+  },
+  {
+   "no": 28,
+   "mulai": 119.25,
+   "selesai": 120.98,
+   "teks": "Cuma telurnya yang tidak selamat.",
+   "kata": [
+    [
+     "Cuma",
+     119.25
+    ],
+    [
+     "telurnya",
+     119.46
+    ],
+    [
+     "yang",
+     119.73
+    ],
+    [
+     "tidak",
+     119.82
+    ],
+    [
+     "selamat.",
+     120.17
+    ]
+   ]
+  }
+ ]
+}
