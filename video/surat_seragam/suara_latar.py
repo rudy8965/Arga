@@ -2,9 +2,9 @@
 
 Isi: narasi VO (rekaman ElevenLabs milik pemilik repo), dengung ruangan, burung pagi dari luar jendela,
 desir kain seragam, derit pintu lemari, sikat gigi, dengung dan kecipak mesin cuci, kertas jatuh dan dibuka,
-langkah kaki di keramik, kertas direbut, detak jam saat semua terdiam, denting lembut kilas balik dan goresan
+kertas direbut, detak jam saat semua terdiam, denting lembut kilas balik dan goresan
 pulpen, nada pipi memerah, derit pintu depan, kantong plastik jatuh, tomat menggelinding, bunyi menelan ludah,
-dan tiga nada "bersambung". Tanpa bunyi api. Latar mengecil saat narasi terdengar.
+dan tiga nada "bersambung". Tanpa bunyi api dan tanpa langkah kaki. Latar mengecil saat narasi terdengar.
 Hasilnya WAV 48 kHz stereo.
 """
 import subprocess
@@ -146,9 +146,7 @@ def buat(keluar, A, vo_path=None):
     _taruh(out, a, gema * _amplop(b - a, 0.1, 0.2))
 
     # ---- kejadian
-    _taruh(out, _s(S("1b") + 2, fps), _kertas(rng, 0.5, 0.18))                 # seragam robek dibentangkan
-    _taruh(out, _s(A.F(2.4), fps), _derit(rng, 0.8, 170, 0.12), kanan=-0.4)     # pintu lemari
-    _taruh(out, _s(A.F(3.7), fps), _kertas(rng, 0.4, 0.15))                     # seragam diambil
+    # tanpa desir seragam dan derit lemari di detik 1-4 (permintaan Xb 21 Des: bunyi "srek srek srek")
     sikat = _desis(rng, 0.9, rendah=2, tinggi=6) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 7 * np.arange(int(SR * 0.9)) / SR))) * 0.07
     _taruh(out, _s(S("7") - 20, fps), sikat * _amplop(len(sikat), 0.02, 0.05))
     _taruh(out, _s(S("7") + 6, fps), _nada(1568, 0.5, 7, (1.0, 0.2)) * 0.09)    # "ting" kaget
@@ -158,10 +156,7 @@ def buat(keluar, A, vo_path=None):
         _taruh(out, _s(fj + k * 6, fps), _kertas(rng, 0.12, 0.08))              # kertas melayang
     _taruh(out, _s(fj + 24, fps), _desis(rng, 0.05, rendah=3) * np.exp(-np.arange(int(SR * 0.05)) / SR * 80) * 0.25)  # mendarat
     _taruh(out, _s(S("5") - 4, fps), _kertas(rng, 0.45, 0.22))                  # surat dibuka
-    for jalan_f0, jumlah, keras, kanan in ((S("8") - 75, 9, 0.35, -0.5), (S("8") + 4, 6, 0.4, -0.2),
-                                          (S("12") + 2, 3, 0.4, 0.0), (S("21a") + 14, 9, 0.55, -0.6)):
-        for k in range(jumlah):
-            _taruh(out, _s(jalan_f0 + int(k * 0.46 * fps), fps), _langkah(rng, keras * 0.5), kanan=kanan)
+    # tanpa suara langkah kaki (permintaan Xb 21 Des)
     _taruh(out, _s(S("9a") + 2, fps), _kertas(rng, 0.35, 0.18))                 # kertas diangkat
     _taruh(out, _s(A.F(A.T(12, 0.45)), fps), _sapu(900, 300, 0.18, 0.12) + _kertas(rng, 0.18, 0.3)[:int(SR * 0.18)])  # direbut
     _taruh(out, _s(S("10b") + 3, fps), _nada(523, 0.3, 9, (1.0, 0.4)) * 0.06)
