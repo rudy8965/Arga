@@ -19,11 +19,11 @@ on:
         description: Folder video di video/
         default: surat_seragam_2
       mutu:
-        description: cepat, video, pratinjau (720x1280, dirakit ke 1080x1920) atau akhir (1080x1920, sangat lama)
-        default: pratinjau
+        description: cepat, video (576x1024, dirakit ke 1080x1920, sama dengan bagian 1), pratinjau (720x1280, kira-kira 2,5 kali lebih lama) atau akhir
+        default: video
       bagian:
         description: Daftar nomor bagian dalam format JSON (jumlah bagian = panjang daftar)
-        default: "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]"
+        default: "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]"
 
 permissions:
   contents: read
@@ -31,14 +31,14 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
-        bagian: ${{ fromJSON(github.event.inputs.bagian || '[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]') }}
+        bagian: ${{ fromJSON(github.event.inputs.bagian || '[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]') }}
     env:
       VIDEO: ${{ github.event.inputs.video || 'surat_seragam_2' }}
-      MUTU: ${{ github.event.inputs.mutu || 'pratinjau' }}
+      MUTU: ${{ github.event.inputs.mutu || 'video' }}
       JUMLAH: ${{ strategy.job-total }}
       BAGIAN: ${{ matrix.bagian }}
     steps:
@@ -83,7 +83,7 @@ jobs:
     timeout-minutes: 120
     env:
       VIDEO: ${{ github.event.inputs.video || 'surat_seragam_2' }}
-      MUTU: ${{ github.event.inputs.mutu || 'pratinjau' }}
+      MUTU: ${{ github.event.inputs.mutu || 'video' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
