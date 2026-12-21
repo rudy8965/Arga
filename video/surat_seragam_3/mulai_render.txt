@@ -1,0 +1,3 @@
+MUTU=akhir
+SAMPEL=16
+JUMLAH=40
