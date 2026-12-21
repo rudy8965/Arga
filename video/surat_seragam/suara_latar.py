@@ -47,7 +47,7 @@ def _amplop(n, naik, turun):
 
 
 def _desis(rng, detik, rendah=3, tinggi=None):
-    n = max(1, int(SR * detik))
+    n = max(1, int(round(SR * detik)))
     x = rng.standard_normal(n)
     if tinggi:
         x = x - _rata(x, (tinggi,))
