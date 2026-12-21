@@ -1,7 +1,7 @@
 """Tokoh kilas balik 1998 untuk "Surat di Saku Seragam" Bagian 2: Abah muda, Darto, Ratih dan Bunda muda, ditambah
-dua teman sekolah samar untuk adegan khayalan. Semuanya tokoh baru yang hanya tampil sebagai siluet gelap tanpa wajah
-(lapisan wajah disembunyikan, bukan diganti bentuk putih), memakai perakit tokoh balok arga.tokoh.Tokoh supaya bisa
-digerakkan dengan gerak_halus, jalan_halus dan duduk_halus.
+dua teman sekolah samar untuk adegan khayalan. Semuanya tokoh baru dengan wajah sendiri (permintaan Xb 21 Des:
+"Buat berwajah"), seragam SMA 1998 (kemeja putih, celana atau rok abu-abu), memakai perakit tokoh balok
+arga.tokoh.Tokoh supaya bisa digerakkan dengan gerak_halus, jalan_halus dan duduk_halus. Di video mereka tampil sepia.
 
 Anak laki-laki: rambut pendek belah tengah (Abah muda) atau ikal mengembang (Darto), kemeja seragam, celana panjang.
 Anak perempuan: dua kepang panjang yang bergoyang, rok sekolah panjang.
@@ -13,16 +13,31 @@ from arga import bahan as M
 from arga import bentuk as B
 from arga.tokoh import Tokoh
 
-GELAP = {"kulit": "#22170f", "baju": "#2a1d14", "celana": "#1e150f", "rambut": "#120c08", "sepatu": "#120e0b"}
+# kulit, kemeja seragam, celana/rok abu-abu SMA, rambut, sepatu
+MUDA = {"abah_muda": ("#d98e4a", "#f3efe4", "#7a7f86", "#1d1410", "#1a1612"),
+        "darto": ("#c9824a", "#efeadd", "#757a82", "#241811", "#1a1612"),
+        "ratih": ("#eaa463", "#f5f1e6", "#80858c", "#1a120e", "#2a2420"),
+        "bunda_muda": ("#f0ad66", "#f6f2e8", "#7c8188", "#2a1a12", "#2a2420")}
+# wajah tiap tokoh muda berbeda: jarak dan ukuran mata, tebal alis, letak mulut, warna pipi
+WAJAH_MUDA = {
+    "abah_muda": {"jarak": 0.16, "y": 0.5, "rx": 0.036, "ry": 0.052, "alis": (36, 26, 22, 255), "tebal_alis": 0.016,
+                  "y_mulut": 0.67, "lebar_mulut": 0.042, "pipi": (236, 118, 96, 120)},
+    "darto": {"jarak": 0.17, "y": 0.49, "rx": 0.032, "ry": 0.046, "alis": (30, 22, 18, 255), "tebal_alis": 0.02,
+              "y_mulut": 0.68, "lebar_mulut": 0.05, "pipi": (226, 112, 90, 110)},
+    "ratih": {"jarak": 0.15, "y": 0.51, "rx": 0.038, "ry": 0.056, "alis": (40, 28, 24, 255), "tebal_alis": 0.012,
+              "bulu_mata": True, "y_mulut": 0.68, "lebar_mulut": 0.034, "pipi": (244, 122, 118, 150)},
+    "bunda_muda": {"jarak": 0.15, "y": 0.5, "rx": 0.04, "ry": 0.06, "alis": (70, 44, 32, 255), "tebal_alis": 0.01,
+                   "bulu_mata": True, "y_mulut": 0.67, "lebar_mulut": 0.036, "pipi": (248, 126, 120, 170)},
+}
 # teman sekolah di adegan khayalan (berwarna, jauh dan buram)
 TEMAN = {"teman_a": ("#e0a066", "#f2f0ea", "#8a8f96", "#2a2018"), "teman_b": ("#d99458", "#f2f0ea", "#6f7c94", "#201812")}
 
 SKALA = {"abah_muda": 1.22, "darto": 1.2, "ratih": 1.15, "bunda_muda": 1.15, "teman_a": 1.18, "teman_b": 1.16}
 
 
-def _wajah_kosong():
-    return {"jarak": 0.15, "y": 0.5, "rx": 0.03, "ry": 0.04, "alis": (0, 0, 0, 0), "tebal_alis": 0.004, "y_mulut": 0.66,
-            "lebar_mulut": 0.03, "pipi": (0, 0, 0, 0)}
+def _wajah_samar():
+    return {"jarak": 0.15, "y": 0.5, "rx": 0.03, "ry": 0.04, "alis": (60, 44, 34, 255), "tebal_alis": 0.01, "y_mulut": 0.66,
+            "lebar_mulut": 0.03, "pipi": (230, 120, 100, 90)}
 
 
 def _rambut_belah(warna):
@@ -83,7 +98,7 @@ def buat(nama, folder, kol, kol_tg):
         kulit, baju, celana, rambut = TEMAN[nama]
         sepatu = "#2a2622"
     else:
-        kulit, baju, celana, rambut, sepatu = GELAP["kulit"], GELAP["baju"], GELAP["celana"], GELAP["rambut"], GELAP["sepatu"]
+        kulit, baju, celana, rambut, sepatu = MUDA[nama]
     putri = nama in ("ratih", "bunda_muda")
     spek = {
         "kulit": kulit,
@@ -95,15 +110,11 @@ def buat(nama, folder, kol, kol_tg):
         "celana": celana,
         "sepatu": sepatu,
         "sarung": putri,
-        "wajah": _wajah_kosong(),
+        "wajah": dict(WAJAH_MUDA.get(nama) or _wajah_samar()),
         "rambut": {"abah_muda": _rambut_belah(rambut), "darto": _rambut_ikal(rambut), "teman_a": _rambut_belah(rambut),
                    "teman_b": _rambut_ikal(rambut)}.get(nama, _rambut_kepang(rambut)),
     }
-    t = Tokoh(nama, spek, folder / "wajah_siluet", kol, kol_tg)
-    # tanpa wajah: semua lapisan wajah tidak dirender (bukan diganti bentuk putih)
-    for ob in [t.pipi] + list(t.lapis_mata.values()) + list(t.lapis_mulut.values()):
-        ob.hide_render = True
-        ob.hide_viewport = True
+    t = Tokoh(nama, spek, folder / "wajah_muda", kol, kol_tg)
     if not hasattr(t, "kepang"):
         t.kepang = {}
     return t

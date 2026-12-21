@@ -43,7 +43,7 @@ KX, MX, HX = LT.KORIDOR_X, LT.KELAS_X, LT.HALAMAN_X
 KANTONG = (0.3, 0.32)
 TOMAT_MEJA = [(0.52, 0.3), (0.62, 0.22), (0.5, 0.16)]
 SERAGAM = (-0.52, 0.2)
-SURAT_MEJA = (-0.32, -0.16)
+SURAT_MEJA = (-0.22, -0.38)   # dalam jangkauan tangan Bunda (lengan tokoh pendek)
 TELUR_PECAH = (0.3, 0.72)
 
 _SIMPAN = {}
@@ -176,9 +176,13 @@ def bangun(folder, mutu="video"):
     # dua jari Abah (hanya saat "ada dua")
     jari = []
     tg_kanan = bpy.data.objects["abah_tangan_R"]
-    for i, dx in enumerate((-0.025, 0.025)):
-        ob = B.kotak(f"abah_jari_{i}", (0.03, 0.03, 0.09), (dx, -0.03, 0.08), 0.014, bahan=abah.bahan_kulit, induk=tg_kanan, koleksi=kol)
-        ob.rotation_euler = (0, math.radians(-dx * 200), 0)
+    for i, dx in enumerate((-0.04, 0.04)):
+        # dua jari tegak (arah dunia) yang mengikuti posisi tangan kanan; cukup panjang untuk keluar dari kepalan bulat
+        ob = B.kotak(f"abah_jari_{i}", (0.06, 0.06, 0.22), (dx, -0.04, 0.2), 0.026, bahan=abah.bahan_kulit, koleksi=kol)
+        ob.rotation_euler = (0, math.radians(-dx * 150), 0)
+        c = ob.constraints.new("COPY_LOCATION")
+        c.target = tg_kanan
+        c.use_offset = True
         jari.append(ob)
     for ob in jari:
         kunci_tampak(ob, [(F(11.0), F(14.1))])
@@ -696,6 +700,18 @@ def _kilas_balik(folder, kol, kol_tg, tx, LK, LH):
     rentang = {"abah_muda": (S["9b"][0] - 10, S["15a"][1] + 2), "darto": (S["9b"][0] - 10, S["25b"][1] + 2),
                "ratih": (S["10a"][0] - 40, S["12b"][1] + 2), "bunda_muda": (S["12b"][0] - 10, S["23b"][1] + 2),
                "teman_a": (S["16b"][0] - 4, S["16b"][1] + 2), "teman_b": (S["16b"][0] - 4, S["16b"][1] + 2)}
+    # wajah tokoh muda (Xb 21 Des: "Buat berwajah"): berkedip, ekspresi sesuai adegan
+    from arga import gerak as GA
+    for i, t in enumerate(sil.values()):
+        f0, f1 = rentang[t.nama]
+        GA.kedip_rutin(t, f0, f1, acak=70 + i)
+    GA.ekspresi(dt, S["9b"][0], mulut="senyum")                # Darto bersahabat dengan Abah muda
+    GA.ekspresi(rt, S["10a"][0] - 40, mulut="senyum")          # Ratih lewat membawa buku
+    GA.ekspresi(bm, S["12b"][0] - 10, mulut="senyum")
+    GA.ekspresi(am, S["15a"][0], mata="sedih", mulut="miring")  # Abah muda tidak berani
+    GA.ekspresi(bm, S["23a"][0], mata="buka", mulut="diam")      # menunggu di bawah pohon jambu
+    for t in sil.values():
+        GA.terapkan(t)
 
     def pasang(t, acak):
         g = GH.Gerak(t, *rentang[t.nama], acak=acak)
@@ -1105,12 +1121,14 @@ def _kamera(sc, kel):
     shot("1b", (0.55, 1.18, 1.86), (0.55, 2.0, 1.92), lensa=40, fstop=2.0, ke=(0.55, 1.4, 1.88))
     shot("2a", (-1.55, 0.95, 1.25), (1.2, 1.05, 1.05), lensa=24, fstop=4.0, ke=(-1.45, 0.95, 1.24), fokus=wajah(nayla))
     w = W_(nayla, "2b")
-    shot("2b", (1.25, 0.42, 0.98), w + Vector((0, 0, -0.12)), lensa=30, fstop=1.8, fokus=wajah(nayla))
+    shot("2b", (1.3, 0.45, 0.9), w + Vector((0, 0, -0.3)), lensa=22, fstop=2.2, fokus=wajah(nayla))   # medium rendah, toples terlihat
     # ---- 3-8
     p, w = depan(abah, "3a", 2.0, sudut=0, dz=0.05)
     shot("3a", p, w + Vector((0, 0, 0.12)), lensa=28, fstop=2.2, fokus=wajah(abah))
-    p, w = depan(abah, "3b", 1.25, sudut=-12, dz=0.0)
-    shot("3b", p, w, lensa=34, fstop=1.6, fokus=wajah(abah), dorong=[(F(13.3), 44, 5)], kejut=[(F(13.3), 0.008, 8)])
+    # sedikit lebih lebar dan dari sisi kiri Abah, supaya dua jari di depan dada tidak tertutup kantong
+    # dari celah antara kepala Bunda dan Kak Nayla, kantong di luar garis pandang
+    p, w = Vector((0.25, -0.55, 2.05)), W_(abah, "3b") + Vector((0, 0, -0.3))
+    shot("3b", p, w, lensa=24, fstop=2.2, fokus=wajah(abah), dorong=[(F(13.3), 30, 5)], kejut=[(F(13.3), 0.008, 8)])
     p, w = depan(bunda, "4a", 1.2, sudut=6, dz=0.02)
     shot("4a", p, w, lensa=36, fstop=1.6, fokus=wajah(bunda))
     bpy.context.scene.frame_set(S["4b"][0] + 20)
@@ -1133,7 +1151,7 @@ def _kamera(sc, kel):
     p, w = depan(abah, "8a", 1.7, sudut=-52, dz=-0.05)
     shot("8a", p, w, lensa=32, fstop=1.8, fokus=wajah(abah))
     wa8 = W_(abah, "8b")
-    shot("8b", (0.32, -0.22, 1.35), wa8 + Vector((0, 0, -0.05)), lensa=24, fstop=1.6, ke=(0.22, -0.06, 1.34), fokus=wajah(abah))
+    shot("8b", (0.32, -0.22, 1.35), wa8 + Vector((0, 0, -0.05)), lensa=20, fstop=1.6, ke=(0.22, -0.06, 1.34), fokus=wajah(abah))
     # ---- 9-13 kilas balik
     shot("9a", (KX - 5.6, -0.25, 1.35), (KX + 1.0, 0.25, 1.25), lensa=22, fstop=5.6, ke=(KX - 5.2, -0.22, 1.35))
     bx, by = LT.BANGKU_JENDELA
@@ -1158,7 +1176,7 @@ def _kamera(sc, kel):
     shot("15b", (MX + 2.2 + 0.05, -0.95, 1.2), (MX + 2.2 - 0.08, -0.13, 1.12), lensa=40, fstop=2.8, ke=(MX + 2.2 + 0.04, -0.88, 1.19))
     bpy.context.scene.frame_set(S["15c"][0])
     shot("15c", (SERAGAM[0] + 0.02, SERAGAM[1] - 0.6, MZ + 0.42), (SERAGAM[0] - 0.08, SERAGAM[1] - 0.02, MZ + 0.08), lensa=36, fstop=2.8)
-    p, w = depan(arga, "16a", 1.1, sudut=-60, dz=0.0)
+    p, w = depan(arga, "16a", 1.45, sudut=-60, dz=0.0)
     shot("16a", p, w, lensa=34, fstop=1.6, fokus=wajah(arga), dorong=[(S["16a"][0] + 6, 40, 30)])
     shot("16b", (KX - 0.3, -0.35, 1.25), (KX + 2.0, -0.25, 1.15), lensa=34, fstop=1.4, fokus=wajah(arga))
     p, w = depan(bunda, "17a", 1.15, sudut=14)
@@ -1176,13 +1194,15 @@ def _kamera(sc, kel):
     shot("20a", p, w + Vector((0, 0, 0.02)), lensa=30, fstop=2.0, fokus=wajah(abah))
     p, w = depan(abah, "20b", 1.15, sudut=-20)
     shot("20b", p, w, lensa=34, fstop=1.6, fokus=wajah(abah))
-    shot("21a", (0.25, -0.15, MZ + 0.08), (SURAT_MEJA[0], SURAT_MEJA[1] - 0.04, MZ + 0.02), lensa=38, fstop=2.8,
-         ke=(0.21, -0.15, MZ + 0.075), fokus=(SURAT_MEJA[0], SURAT_MEJA[1], MZ))
+    # dari sisi Abah, sejajar taplak: surat turun ke meja di depan kepalan Bunda
+    shot("21a", (SURAT_MEJA[0] + 0.04, 0.22, MZ + 0.1), (SURAT_MEJA[0], SURAT_MEJA[1] - 0.04, MZ + 0.03), lensa=34, fstop=2.8,
+         ke=(SURAT_MEJA[0] + 0.04, 0.16, MZ + 0.09), fokus=(SURAT_MEJA[0], SURAT_MEJA[1], MZ))
     wr, wn = W_(arga, "21b"), W_(nayla, "21b")
     shot("21b", (2.65, 0.0, 1.22), (wr + wn) / 2 + Vector((0, 0, -0.08)), lensa=16, fstop=2.8, fokus=(wr + wn) / 2)
     p, w = depan(bunda, "22a", 1.4, sudut=0, dz=-0.1)
     shot("22a", p, w + Vector((0, 0, 0.08)), lensa=32, fstop=1.6, fokus=wajah(bunda))
-    shot("22b", (SURAT_MEJA[0] + 0.45, SURAT_MEJA[1] - 0.12, MZ + 0.22), (SURAT_MEJA[0], SURAT_MEJA[1], MZ + 0.02), lensa=45, fstop=2.0)
+    # dari sisi Abah, agak tinggi: surat di taplak dan kepalan Bunda yang mengetuknya dua kali
+    shot("22b", (SURAT_MEJA[0] + 0.02, 0.14, MZ + 0.32), (SURAT_MEJA[0] - 0.03, SURAT_MEJA[1] - 0.06, MZ + 0.05), lensa=32, fstop=2.8)
     shot("23a", (HX + 1.0, 4.2, 1.5), (HX + 1.9, -5.0, 1.5), lensa=22, fstop=5.6, ke=(HX + 1.0, 4.0, 1.5))
     shot("23b", (HX + 0.95, 1.9, 1.2), (HX + 0.55, -5.0, 0.75), lensa=24, fstop=4.0, ke=(HX + 0.92, 1.75, 1.18), fokus=(HX + 0.35, -0.07, 0.95))
     p, w = depan(abah, "24a", 1.35, sudut=14, dz=-0.3)
@@ -1197,7 +1217,7 @@ def _kamera(sc, kel):
     # ---- 26-27
     p, w = depan(abah, "26a", 1.4, sudut=5)
     shot("26a", p, w, lensa=34, fstop=1.6, ke=p + (w - p) * 0.35, fokus=wajah(abah))
-    shot("26b", (-0.75, 0.2, 0.16), (0.35, 0.62, 0.3), lensa=22, fstop=2.8, fokus=(0.15, 0.62, 0.2), kejut=[(_SIMPAN["kantong_lantai"], 0.01, 9)])
+    shot("26b", (0.28, -0.35, 0.22), (0.22, 0.6, 0.3), lensa=20, fstop=2.8, fokus=(0.15, 0.62, 0.2), kejut=[(_SIMPAN["kantong_lantai"], 0.01, 9)])
     shot("27a", (0.75, 1.3, 0.2), (0.15, 0.95, 0.05), lensa=28, fstop=2.8, fokus=(0.15, 0.97, 0.05))
     k27 = shot("27b", (TELUR_PECAH[0] - 0.02, TELUR_PECAH[1] - 0.42, 0.1), (TELUR_PECAH[0], TELUR_PECAH[1], 0.0), lensa=30, fstop=2.0)
     # makro telur di kolong meja, lalu kamera mundur keluar dari kolong dan naik di antara Bunda dan Nayla

@@ -78,7 +78,7 @@ jobs:
 
   rakit:
     needs: render
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:

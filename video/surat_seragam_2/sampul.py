@@ -102,10 +102,13 @@ def _bangun(folder, mutu):
     kr = BD.kerupuk("kerupuk_sampul", kol_t)
     kr.parent = bpy.data.objects["nayla_tangan_L"]
     kr.location = (0, -0.07, 0.03)
-    for i, dx in enumerate((-0.025, 0.025)):
-        ob = B.kotak(f"jari_sampul_{i}", (0.03, 0.03, 0.09), (dx, -0.03, 0.08), 0.014, bahan=abah.bahan_kulit,
-                     induk=bpy.data.objects["abah_tangan_R"], koleksi=kol_t)
-        ob.rotation_euler = (0, math.radians(-dx * 200), 0)
+    for i, dx in enumerate((-0.04, 0.04)):
+        # dua jari tegak mengikuti posisi tangan kanan Abah, cukup panjang untuk keluar dari kepalan bulat
+        ob = B.kotak(f"jari_sampul_{i}", (0.06, 0.06, 0.22), (dx, -0.04, 0.2), 0.026, bahan=abah.bahan_kulit, koleksi=kol_t)
+        ob.rotation_euler = (0, math.radians(-dx * 150), 0)
+        c = ob.constraints.new("COPY_LOCATION")
+        c.target = bpy.data.objects["abah_tangan_R"]
+        c.use_offset = True
     kw, kd, kh = abah.ukuran_kepala
     for i, (x, z) in enumerate(((-kw / 2 + 0.03, kh * 0.72), (kw / 2 - 0.04, kh * 0.62))):
         B.bola(f"keringat_sampul_{i}", 0.014, (x, -kd / 2 - 0.03, z), (0.8, 0.6, 1.3), M.kaca("keringat_s", "#e8f6ff", 0.02), abah.kepala, kol_tt, seg=12)
@@ -134,7 +137,8 @@ def _bangun(folder, mutu):
     db = DH.Duduk(gb, jb, duduk_awal=True)
     gb.toleh(1, 25, durasi=1)
     SH.Siku(gb).tanam([jb, db])
-    cam2 = R.Kamera("k_sisipan", (LT.HALAMAN_X + 0.95, 1.9, 1.25), (LT.HALAMAN_X + 0.45, -5.0, 0.9), lensa=24, fstop=8.0)
+    # dari depan: wajah Bunda muda yang menunggu, pohon jambu dan langit sore di belakangnya
+    cam2 = R.Kamera("k_sisipan", (LT.HALAMAN_X + 1.0, -1.7, 1.05), (LT.HALAMAN_X + 0.3, 0.1, 1.15), lensa=26, fstop=8.0)
     return sc, cam, cam2, [kol_t, kol_tt]
 
 
