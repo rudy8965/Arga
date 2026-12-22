@@ -1,0 +1,124 @@
+name: Video Mukaku Jadi Stiker WA (render dan rakit)
+
+# Render frame dengan Blender (bpy) dibagi ke banyak runner, lalu satu runner merakit semuanya:
+# subtitle, suara latar buatan sendiri + VO, akhir "Bersambung", dan sampul.
+# Hasil akhir (MP4 dan sampul PNG) bisa diunduh dari halaman run ini, bagian Artifacts.
+# Folder video harus punya: waktu.py (AKHIR, FPS), adegan.py (bangun), rakit.py (main --frame --keluar) dan sampul.py.
+# Render langsung ukuran penuh 1080x1920, 16 sampel, 30 fps (mutu "akhir", sampel diatur di adegan.py), tanpa diperbesar.
+on:
+  # push ke cabang video ini langsung menjalankan render dan rakit (workflow belum ada di cabang utama,
+  # jadi belum bisa dijalankan lewat tombol Run workflow)
+  push:
+    branches:
+      - claude/stiker-wa-video
+    paths:
+      - "video/stiker_wa/**"
+      - "!video/stiker_wa/transkrip_vo.json"
+      - ".github/workflows/video-stiker-wa.yml"
+  workflow_dispatch:
+    inputs:
+      video:
+        description: Folder video di video/
+        default: stiker_wa
+      mutu:
+        description: akhir (1080x1920, 16 sampel), atau cepat untuk uji
+        default: akhir
+      bagian:
+        description: Daftar nomor bagian dalam format JSON (jumlah bagian = panjang daftar)
+        default: "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        bagian: ${{ fromJSON(github.event.inputs.bagian || '[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]') }}
+    env:
+      VIDEO: ${{ github.event.inputs.video || 'stiker_wa' }}
+      MUTU: ${{ github.event.inputs.mutu || 'akhir' }}
+      JUMLAH: ${{ strategy.job-total }}
+      BAGIAN: ${{ matrix.bagian }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Pasang Blender (bpy) dan pustaka
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1
+          pip install -q bpy==5.3.1 pillow numpy
+      - name: Render bagian ini
+        run: |
+          AKHIR=$(python -c "import importlib; print(importlib.import_module('video.$VIDEO.waktu').AKHIR)")
+          FPS=$(python -c "import importlib; print(importlib.import_module('video.$VIDEO.waktu').FPS)")
+          per=$(( (AKHIR + JUMLAH - 1) / JUMLAH ))
+          dari=$(( BAGIAN * per + 1 ))
+          sampai=$(( dari + per - 1 ))
+          if [ "$sampai" -gt "$AKHIR" ]; then sampai=$AKHIR; fi
+          echo "bagian $BAGIAN: frame $dari sampai $sampai dari $AKHIR"
+          echo "DARI=$dari" >> "$GITHUB_ENV"
+          echo "FPS=$FPS" >> "$GITHUB_ENV"
+          ARGA_DARI=$dari ARGA_SAMPAI=$sampai python scripts/render.py "$VIDEO" --mutu "$MUTU" --dari "$dari" --sampai "$sampai" --keluar /tmp/frame 2>&1 | grep -v "degenerated triangle"
+      - name: Jadikan potongan MP4 (hampir tanpa susut)
+        run: |
+          mkdir -p /tmp/potongan
+          nama=$(printf "bagian_%02d_%04d.mp4" "$BAGIAN" "$DARI")
+          ffmpeg -y -loglevel error -framerate "$FPS" -start_number "$DARI" -i "/tmp/frame/%04d.png" \
+            -c:v libx264 -pix_fmt yuv444p -crf 8 -preset medium "/tmp/potongan/$nama"
+          ls -la /tmp/potongan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: potongan-${{ matrix.bagian }}
+          path: /tmp/potongan/
+          retention-days: 3
+
+  rakit:
+    needs: render
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      VIDEO: ${{ github.event.inputs.video || 'stiker_wa' }}
+      MUTU: ${{ github.event.inputs.mutu || 'akhir' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Pasang Blender (bpy), ffmpeg dan pustaka
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1
+          pip install -q bpy==5.3.1 pillow numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: potongan-*
+          path: /tmp/potongan
+          merge-multiple: true
+      - name: Urai potongan jadi frame
+        run: |
+          mkdir -p /tmp/semua
+          ls -la /tmp/potongan
+          for p in /tmp/potongan/bagian_*.mp4; do
+            dari=$(basename "$p" .mp4 | cut -d_ -f3 | sed 's/^0*//')
+            ffmpeg -y -loglevel error -i "$p" -start_number "$dari" "/tmp/semua/%04d.png"
+          done
+          ls /tmp/semua | wc -l
+      - name: Rakit video (subtitle, suara latar, VO, Bersambung)
+        run: |
+          mkdir -p /tmp/hasil
+          python -m video.$VIDEO.rakit --frame /tmp/semua --kerja /tmp/rakit --keluar "/tmp/hasil/${VIDEO}.mp4"
+      - name: Buat sampul
+        run: |
+          python -m video.$VIDEO.sampul --mutu akhir --keluar "/tmp/hasil/${VIDEO}_sampul.png" 2>&1 | grep -v "degenerated triangle"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.inputs.video || 'stiker_wa' }}-video-dan-sampul
+          path: /tmp/hasil/
+          retention-days: 30
