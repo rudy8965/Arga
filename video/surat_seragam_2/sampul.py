@@ -1,9 +1,10 @@
 """Sampul "Surat di Saku Seragam" Bagian 2: ilustrasi khusus dari kamera dan pose khusus, bukan potongan adegan.
 
-Bunda di depan memegang surat dengan senyum terlalu lebar, Abah di belakang berkeringat mengangkat dua jari,
-Kak Nayla makan kerupuk, Arga mengintip dari balik tepi meja. Di pojok atas, sisipan sepia: siluet gadis berkepang
-dua di bawah pohon jambu. Tokoh diberi garis tepi putih tipis bercahaya. Huruf Special Elite (lisensi Apache 2.0,
-font/LICENSE-SpecialElite.txt), label BAGIAN 2, judul putih dan kuning.
+Kamera rendah di tepi meja makan: dua surat kembar tergeletak di taplak paling depan, Bunda berdiri di ujung
+meja dengan senyum terlalu lebar, Abah di tengah berkeringat mengangkat dua jari, Kak Nayla makan kerupuk, Arga
+mengintip dari ujung meja. Di pojok atas, sisipan sepia 1998: Bunda muda berkepang dua menunggu di bawah pohon
+jambu, dan dari arah gerbang datang anak laki-laki yang bukan Abah. Tokoh diberi garis tepi putih tipis bercahaya. Judul bergaya
+sampul bagian 1: Oswald Bold (font/OFL-Oswald.txt), label BAGIAN 2 di pil kuning, baris putih dan kuning rata tengah.
 
 Pakai: python -m video.surat_seragam_2.sampul --keluar sampul.png [--mutu akhir]
 """
@@ -27,7 +28,22 @@ from tokoh import keluarga_cerah as KC, wajah_hidup as WH                   # no
 from video.surat_seragam_2 import latar as LT, benda as BD, tekstur as TX, siluet as SL  # noqa: E402
 from video.surat_seragam_2 import rakit as RKT                              # noqa: E402
 
-FONT = AKAR / "font" / "SpecialElite-Regular.ttf"
+FONT = AKAR / "font" / "Oswald-Bold.woff"
+FONT_FOTO = AKAR / "font" / "SpecialElite-Regular.ttf"   # tulisan "1998" di bingkai foto lama
+KUNING = (255, 214, 10)
+GELAP = (18, 12, 8)
+JUDUL = {"bagian": "BAGIAN 2", "baris1": "SURATNYA KEMBAR,", "baris2": "TAPI YANG DATANG BUKAN ABAH",
+         "kecil": "Surat di Saku Seragam"}
+
+
+def _pas(d, teks, lebar_maks, uk_awal):
+    uk = uk_awal
+    while uk > 20:
+        f = ImageFont.truetype(str(FONT), uk)
+        if d.textlength(teks, font=f) <= lebar_maks:
+            return f
+        uk -= 3
+    return ImageFont.truetype(str(FONT), uk)
 MZ = LT.MEJA_Z
 UKURAN = (1080, 1920)
 
@@ -53,10 +69,10 @@ def _bangun(folder, mutu):
     # pose khusus sampul: Bunda berdiri di depan meja (sisi -y), Abah duduk di belakang, Nayla di kanan,
     # Arga berjongkok di balik ujung meja sehingga hanya kepala dan tangan yang mengintip
     # tokoh menghadap -y (ke kamera) pada rotasi 0
-    bunda.taruh(-0.62, -1.1, 0, math.radians(-8), KC.SKALA["bunda"])
+    bunda.taruh(-0.52, -0.8, 0, math.radians(14), KC.SKALA["bunda"])
     abah.taruh(0.08, 0.74, 0, math.radians(-4), KC.SKALA["abah"])
     nayla.taruh(0.82, 0.74, 0, math.radians(-18), KC.SKALA["nayla"])
-    arga.taruh(1.42, -0.2, -0.5, math.radians(-40), KC.SKALA["arga"])
+    arga.taruh(1.05, -0.42, -0.5, math.radians(-14), KC.SKALA["arga"])
     for t in kel.values():
         WH.pasang(t, folder)
     G = {n: GH.Gerak(t, 1, 12, acak=i + 40, diam=0.0, napas=0.0) for i, (n, t) in enumerate(kel.items())}
@@ -70,7 +86,7 @@ def _bangun(folder, mutu):
     Sk["bunda"].raih(1, "R", (-0.72, -1.42, 0.86), datang=1, pergi=None)
     G["abah"].toleh(1, -10, tunduk=-4, durasi=1)
     G["abah"].miring(1, -6, durasi=1)
-    Sk["abah"].raih(1, "R", lambda f: abah.badan.matrix_world @ Vector((0.18, -0.36, 0.62)), datang=1, pergi=None)
+    Sk["abah"].raih(1, "R", lambda f: abah.badan.matrix_world @ Vector((0.22, -0.4, 0.86)), datang=1, pergi=None)
     Sk["abah"].raih(1, "L", (-0.15, 0.3, MZ + 0.06), datang=1, pergi=None)
     G["nayla"].toleh(1, 24, durasi=1)
     G["nayla"].condong(1, maju=6, durasi=1)
@@ -95,10 +111,10 @@ def _bangun(folder, mutu):
         e.tanam()
     # surat Bunda, kerupuk Nayla, dua jari dan keringat Abah
     sc.frame_set(8)
-    surat = BD.surat("surat_sampul", kol_t, tx, (0, 0, 0), lebar=0.26)
-    # surat diangkat di samping wajah Bunda (kepala kotak besar menutupi bagian depan badan), menghadap kamera
-    surat.location = (-0.04, -1.56, 1.16)
-    surat.rotation_euler = (math.radians(84), 0, math.radians(-8))
+    # dua surat kembar di taplak, paling dekat ke kamera
+    for i, (x, y, rz) in enumerate(((0.0, -0.3, 8), (0.42, -0.28, -6))):
+        sk = BD.surat(f"surat_sampul_{i}", kol, tx, (x, y, MZ + 0.003 + i * 0.002), lebar=0.36)
+        sk.rotation_euler = (0, 0, math.radians(rz))   # tulisan terbaca dari kamera
     kr = BD.kerupuk("kerupuk_sampul", kol_t)
     kr.parent = bpy.data.objects["nayla_tangan_L"]
     kr.location = (0, -0.07, 0.03)
@@ -124,10 +140,10 @@ def _bangun(folder, mutu):
              bpy.data.materials["rm_lantai"], kol)
     B.kotak("sampul_plafon", (lebar, 2.6, 0.08), ((D["x0"] + D["x1"]) / 2, D["y0"] - 1.3, D["z"] + 0.04), 0.0,
             bahan=bpy.data.materials["rm_plafon_b"], koleksi=kol)
-    cam = R.Kamera("k_sampul", (0.2, -3.9, 1.5), (0.2, -0.2, 1.08), lensa=26, fstop=4.0)
+    cam = R.Kamera("k_sampul", (0.22, -2.6, 1.3), (0.22, 0.0, 0.98), lensa=18, fstop=5.6)
     sc.camera = cam.ob
     cam.ob.data.dof.focus_object = None
-    cam.ob.data.dof.focus_distance = 3.0
+    cam.ob.data.dof.focus_distance = 2.4
     # sisipan: siluet gadis berkepang di bawah pohon jambu (kamera kedua)
     bm = SL.buat("bunda_muda", folder, kol_t, kol_tt)
     bm.taruh(LT.HALAMAN_X + 0.35, 0.6 - 0.62 - 0.05, 0, math.radians(20), SL.SKALA["bunda_muda"])
@@ -138,7 +154,14 @@ def _bangun(folder, mutu):
     gb.toleh(1, 25, durasi=1)
     SH.Siku(gb).tanam([jb, db])
     # dari depan: wajah Bunda muda yang menunggu, pohon jambu dan langit sore di belakangnya
-    cam2 = R.Kamera("k_sisipan", (LT.HALAMAN_X + 1.0, -1.7, 1.05), (LT.HALAMAN_X + 0.3, 0.1, 1.15), lensa=26, fstop=8.0)
+    # anak laki-laki yang datang dari arah gerbang, melawan matahari sore (bukan Abah)
+    dt = SL.buat("darto", folder, kol_t, kol_tt)
+    dt.taruh(LT.HALAMAN_X + 1.45, -2.6, 0, math.radians(172), SL.SKALA["darto"])
+    gd = GH.Gerak(dt, 1, 12, acak=5, diam=0.0)
+    gd.toleh(1, -12, durasi=1)
+    SH.Siku(gd).tanam([JH.Jalan(gd)])
+    # dari belakang Bunda muda ke arah gerbang: kepangnya di depan, anak itu datang di kejauhan
+    cam2 = R.Kamera("k_sisipan", (LT.HALAMAN_X + 0.62, 1.35, 1.32), (LT.HALAMAN_X + 1.3, -3.2, 0.95), lensa=26, fstop=8.0)
     return sc, cam, cam2, [kol_t, kol_tt]
 
 
@@ -160,41 +183,44 @@ def _cahaya_tepi(utama, topeng, tebal=7):
 
 
 def _teks(im, sisipan):
+    # judul bergaya sampul bagian 1 (permintaan Xb 22 Des: "Ubah font", "Buat seperti bagian 1"):
+    # Oswald Bold, rata tengah, label BAGIAN di pil kuning, baris putih lalu kuning bergaris gelap, judul seri kecil
     w, h = im.size
-    d = ImageDraw.Draw(im, "RGBA")
-    # gradasi gelap di bawah supaya judul terbaca
-    g = Image.new("L", (1, h))
+    gr = Image.new("L", (1, h))
     for y in range(h):
-        g.putpixel((0, y), int(220 * max(0.0, (y / h - 0.58) / 0.42) ** 1.4))
-    gelap = Image.new("RGB", im.size, (20, 12, 8))
-    im.paste(gelap, (0, 0), g.resize(im.size))
+        t = max(0.0, (y / h - 0.52) / 0.48)
+        gr.putpixel((0, y), int(230 * t ** 1.3))
+    im = Image.composite(Image.new("RGB", (w, h), GELAP), im, gr.resize((w, h)))
     d = ImageDraw.Draw(im, "RGBA")
-    f_label = ImageFont.truetype(str(FONT), int(w * 0.058))
-    f_judul = ImageFont.truetype(str(FONT), int(w * 0.085))
-    f_kecil = ImageFont.truetype(str(FONT), int(w * 0.042))
-    # label BAGIAN 2
-    tk = d.textbbox((0, 0), "BAGIAN 2", font=f_label)
-    lw, lh = tk[2] - tk[0], tk[3] - tk[1]
-    x0, y0 = w * 0.07, h * 0.705
-    d.rounded_rectangle((x0, y0, x0 + lw + 50, y0 + lh + 34), radius=16, fill=(214, 52, 42, 255))
-    d.text((x0 + 25, y0 + 17 - tk[1]), "BAGIAN 2", font=f_label, fill=(255, 255, 255))
-    baris = [("SURATNYA ADA DUA,", (255, 255, 255)), ("TAPI YANG DATANG", (255, 214, 10)), ("BUKAN ABAH", (255, 214, 10))]
-    y = h * 0.765
-    for teks, warna in baris:
-        f = f_judul
-        while d.textlength(teks, font=f) > w * 0.88:
-            f = ImageFont.truetype(str(FONT), f.size - 2)
-        d.text((w * 0.07 + 4, y + 5), teks, font=f, fill=(0, 0, 0, 170))
-        d.text((w * 0.07, y), teks, font=f, fill=warna, stroke_width=3, stroke_fill=(30, 18, 10))
-        y += f.size * 1.12
-    d.text((w * 0.07, h * 0.955), "Surat di Saku Seragam", font=f_kecil, fill=(255, 240, 220))
+    tepi = int(w * 0.08)
+    lebar = w - 2 * tepi
+    f1 = _pas(d, JUDUL["baris1"], lebar, int(w * 0.12))
+    f2 = _pas(d, JUDUL["baris2"], lebar, int(w * 0.12))
+    fl = ImageFont.truetype(str(FONT), int(w * 0.055))
+    fk = ImageFont.truetype(str(FONT), int(w * 0.045))
+    garis = max(3, int(w * 0.006))
+    y = int(h * 0.68)
+    lb = d.textlength(JUDUL["bagian"], font=fl)
+    px, py = int(w * 0.035), int(w * 0.014)
+    tl = fl.size + py * 2
+    x0 = (w - lb) / 2 - px
+    d.rounded_rectangle((x0, y, x0 + lb + px * 2, y + tl), radius=tl // 2, fill=KUNING)
+    d.text(((w - lb) / 2, y + py - fl.size * 0.05), JUDUL["bagian"], font=fl, fill=GELAP)
+    y += tl + int(h * 0.018)
+    for teks, f, warna in ((JUDUL["baris1"], f1, (255, 255, 255)), (JUDUL["baris2"], f2, KUNING)):
+        lt = d.textlength(teks, font=f)
+        d.text(((w - lt) / 2, y), teks, font=f, fill=warna, stroke_width=garis, stroke_fill=GELAP)
+        y += int(f.size * 1.3)
+    y += int(h * 0.008)
+    lk = d.textlength(JUDUL["kecil"], font=fk)
+    d.text(((w - lk) / 2, y), JUDUL["kecil"], font=fk, fill=(255, 255, 255), stroke_width=2, stroke_fill=GELAP)
     # sisipan sepia di pojok kanan atas, bingkai kertas foto lama
     sw = int(w * 0.36)
     sp = RKT.sepia(sisipan.resize((sw, int(sw * 1.25)), Image.LANCZOS), 1.0)
     bingkai = Image.new("RGB", (sp.width + 28, sp.height + 70), (246, 236, 210))
     bingkai.paste(sp, (14, 14))
     db = ImageDraw.Draw(bingkai)
-    db.text((bingkai.width / 2, sp.height + 42), "1998", font=ImageFont.truetype(str(FONT), 34), fill=(90, 60, 40), anchor="mm")
+    db.text((bingkai.width / 2, sp.height + 42), "1998", font=ImageFont.truetype(str(FONT_FOTO), 34), fill=(90, 60, 40), anchor="mm")
     bingkai = bingkai.rotate(-5, expand=True, resample=Image.BICUBIC, fillcolor=(0, 0, 0, 0))
     bayang = Image.new("L", bingkai.size, 0)
     ImageDraw.Draw(bayang).rectangle((10, 10, bingkai.width - 10, bingkai.height - 10), fill=150)
@@ -220,11 +246,24 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--keluar", required=True)
     ap.add_argument("--mutu", default="akhir")
+    ap.add_argument("--dari-render", action="store_true", help="pakai utama/tokoh/sisipan.png yang sudah ada, hanya tulis ulang judul")
     a = ap.parse_args()
     keluar = Path(a.keluar)
     kerja = AKAR / "build" / "surat_seragam_2_sampul"
     kerja.mkdir(parents=True, exist_ok=True)
-    sc, cam, cam2, kol_tokoh = _bangun(kerja, a.mutu)
+    if not a.dari_render:
+        _render_semua(kerja, a.mutu)
+    utama = Image.open(kerja / "utama.png").convert("RGB").resize(UKURAN, Image.LANCZOS)
+    topeng = Image.open(kerja / "tokoh.png").convert("RGBA").resize(UKURAN, Image.LANCZOS)
+    hasil = _cahaya_tepi(utama, topeng)
+    hasil = _teks(hasil, Image.open(kerja / "sisipan.png").convert("RGB"))
+    keluar.parent.mkdir(parents=True, exist_ok=True)
+    hasil.save(keluar)
+    print("sampul:", keluar)
+
+
+def _render_semua(kerja, mutu):
+    sc, cam, cam2, kol_tokoh = _bangun(kerja, mutu)
     sc.frame_set(8)
     _render(sc, kerja / "utama.png")
     # render tokoh saja (latar disembunyikan) untuk topeng garis tepi
@@ -245,13 +284,6 @@ def main():
     sc.render.image_settings.color_mode = "RGB"
     sc.camera = cam2.ob
     _render(sc, kerja / "sisipan.png")
-    utama = Image.open(kerja / "utama.png").convert("RGB").resize(UKURAN, Image.LANCZOS)
-    topeng = Image.open(kerja / "tokoh.png").convert("RGBA").resize(UKURAN, Image.LANCZOS)
-    hasil = _cahaya_tepi(utama, topeng)
-    hasil = _teks(hasil, Image.open(kerja / "sisipan.png").convert("RGB"))
-    keluar.parent.mkdir(parents=True, exist_ok=True)
-    hasil.save(keluar)
-    print("sampul:", keluar)
 
 
 if __name__ == "__main__":
