@@ -1,0 +1,41 @@
+name: Transkrip VO Mukaku Jadi Stiker WA bagian 1
+
+# Transkrip otomatis VO ElevenLabs Mukaku Jadi Stiker WA bagian 1 dengan waktu per kata (faster-whisper),
+# memakai scripts/transkrip.py dari cabang claude/transkrip-vo-surat tanpa mengubahnya.
+on:
+  push:
+    branches:
+      - claude/stiker-wa-video
+    paths:
+      - "video/stiker_wa/vo.mp3"
+      - ".github/workflows/transkrip-vo-stiker.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  transkrip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pasang faster-whisper
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q faster-whisper
+      - name: Ambil skrip transkrip
+        run: |
+          git fetch -q --depth 1 origin claude/transkrip-vo-surat
+          git show FETCH_HEAD:scripts/transkrip.py > /tmp/transkrip.py
+      - name: Transkrip
+        run: python /tmp/transkrip.py video/stiker_wa/vo.mp3 video/stiker_wa/transkrip_vo.json --model medium
+      - name: Simpan hasil
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add video/stiker_wa/transkrip_vo.json
+          git commit -q -m "Transkrip VO ElevenLabs Mukaku Jadi Stiker WA bagian 1"
+          git push -q origin HEAD:claude/stiker-wa-video
