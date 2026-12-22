@@ -115,6 +115,9 @@ class Pemain:
         self.s = SH.Siku(self.g)
         self.j = GL.Langkah(self.g, self.s)
         self.d = GP.DudukTinggi(self.g, self.j, tinggi_kursi=duduk, duduk_awal=True, ayun_kaki=ayun_kaki) if duduk else None
+        # matriks harus segar sebelum lapisan mata dan alis dipindah ke induk barunya,
+        # kalau tidak mata dan alis tertinggal di dalam kepala
+        bpy.context.view_layer.update()
         self.e = EW.Ekspresi(t, f0, f1, acak=acak) if (wajah and hasattr(t, "wajah_hidup")) else None
         self.pegang = []
         self.hadap_kini = rz

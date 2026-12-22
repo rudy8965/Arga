@@ -1,3 +1,4 @@
 MUTU=akhir
 SAMPEL=16
 JUMLAH=40
+# render ulang 22 Des: perbaikan mata keluarga
