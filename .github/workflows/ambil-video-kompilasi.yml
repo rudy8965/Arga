@@ -1,0 +1,75 @@
+name: Ambil video jadi untuk kompilasi Argatoon
+
+# Hanya menyalin video yang sudah jadi (artifact dari run sebelumnya) ke cabang hasil-render,
+# folder kompilasi/<nama>, dipecah per 45 MB supaya muat di git. Videonya tidak diubah sama sekali.
+# Stiker WA bagian 2 ditunggu dulu sampai run render-nya selesai.
+on:
+  push:
+    paths:
+      - .github/workflows/ambil-video-kompilasi.yml
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  ambil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - folder: surat_seragam_2
+            run: "50810882772"
+            nama: surat_seragam_2-video-dan-sampul
+          - folder: stiker_wa
+            run: "51098904829"
+            nama: stiker_wa-video-dan-sampul
+          - folder: stiker_wa_2
+            run: "51285898361"
+            nama: stiker_wa_2-video-dan-sampul
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tunggu run render selesai
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 300); do
+            s=$(gh api "repos/${{ github.repository }}/actions/runs/${{ matrix.run }}" --jq .status)
+            echo "status: $s"
+            [ "$s" = "completed" ] && break
+            sleep 60
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.nama }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          path: /tmp/unduh
+      - name: Pecah per 45 MB
+        run: |
+          mkdir -p /tmp/kirim
+          cd /tmp/unduh
+          find . -type f | sort | while read -r f; do
+            n=$(basename "$f")
+            sha256sum "$f" | sed "s#  .*#  $n#" >> /tmp/kirim/sha256.txt
+            split -b 45m -d -a 2 "$f" "/tmp/kirim/$n.bagian_"
+          done
+          ls -la /tmp/kirim
+      - name: Simpan ke cabang hasil-render
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for coba in 1 2 3 4 5 6; do
+            git fetch -q origin hasil-render
+            git checkout -q -f -B hasil-render FETCH_HEAD
+            git clean -fdq
+            rm -rf "kompilasi/${{ matrix.folder }}"
+            mkdir -p "kompilasi/${{ matrix.folder }}"
+            cp /tmp/kirim/* "kompilasi/${{ matrix.folder }}/"
+            git add -A
+            git commit -q -m "Salin ${{ matrix.folder }} jadi untuk kompilasi" || break
+            git push -q origin hasil-render && break
+            sleep $((coba * 7))
+          done
