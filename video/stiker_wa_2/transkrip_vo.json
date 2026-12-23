@@ -1,0 +1,1630 @@
+{
+ "model": "medium",
+ "segmen": [
+  {
+   "mulai": 0.8,
+   "selesai": 1.42,
+   "teks": "Cekrek!"
+  },
+  {
+   "mulai": 1.88,
+   "selesai": 4.08,
+   "teks": "Flash HP Abah menyalat tepat di muka kami."
+  },
+  {
+   "mulai": 4.64,
+   "selesai": 6.02,
+   "teks": "Jadilah stiker ke 48."
+  },
+  {
+   "mulai": 6.54,
+   "selesai": 7.98,
+   "teks": "Aku dan Kak Nailah melongok."
+  },
+  {
+   "mulai": 8.1,
+   "selesai": 9.82,
+   "teks": "Dengan tulisan, kaget bos!"
+  },
+  {
+   "mulai": 10.22,
+   "selesai": 11.66,
+   "teks": "Abah! Hapus semuanya!"
+  },
+  {
+   "mulai": 11.88,
+   "selesai": 12.9,
+   "teks": "Teriak Kak Nailah."
+  },
+  {
+   "mulai": 13.74,
+   "selesai": 15.18,
+   "teks": "Abah menggeleng pelan."
+  },
+  {
+   "mulai": 15.36,
+   "selesai": 17.74,
+   "teks": "Nggak bisa. Abah lagi ikut lomba."
+  },
+  {
+   "mulai": 17.94,
+   "selesai": 19.98,
+   "teks": "Ternyata, grup WART kami sedang"
+  },
+  {
+   "mulai": 19.98,
+   "selesai": 21.92,
+   "teks": "mengadakan lomba stiker terlaris."
+  },
+  {
+   "mulai": 22.08,
+   "selesai": 23.78,
+   "teks": "Hadiahnya, satu karung beras dan"
+  },
+  {
+   "mulai": 23.78,
+   "selesai": 25.26,
+   "teks": "gelar raja stiker kampung."
+  },
+  {
+   "mulai": 25.58,
+   "selesai": 28.02,
+   "teks": "Abah memimpin dengan 3000 kali pemakaian."
+  },
+  {
+   "mulai": 28.02,
+   "selesai": 29.48,
+   "teks": "Semuanya berkat muka aku."
+  },
+  {
+   "mulai": 29.82,
+   "selesai": 31.76,
+   "teks": "Tapi di peringkat kedua, ada lawan"
+  },
+  {
+   "mulai": 31.76,
+   "selesai": 32.76,
+   "teks": "yang terus mengejar."
+  },
+  {
+   "mulai": 33.2,
+   "selesai": 35.42,
+   "teks": "Ratu Dapur 1978."
+  },
+  {
+   "mulai": 35.98,
+   "selesai": 37.32,
+   "teks": "Paketnya baru dibuat kemarin,"
+  },
+  {
+   "mulai": 37.42,
+   "selesai": 39.74,
+   "teks": "tapi sudah dipakai 2900 kali."
+  },
+  {
+   "mulai": 40.04,
+   "selesai": 42.18,
+   "teks": "Dan semua stikernya berisi muka Abah."
+  },
+  {
+   "mulai": 42.36,
+   "selesai": 43.98,
+   "teks": "Abah ketiduran di kursi teras,"
+  },
+  {
+   "mulai": 44.16,
+   "selesai": 45.96,
+   "teks": "mulut mangap, toples ikan cupang"
+  },
+  {
+   "mulai": 45.96,
+   "selesai": 47.58,
+   "teks": "di pangkuan. Abah joget"
+  },
+  {
+   "mulai": 47.58,
+   "selesai": 48.92,
+   "teks": "sendirian di depan kipas angin."
+  },
+  {
+   "mulai": 49.24,
+   "selesai": 50.96,
+   "teks": "Abah menangis menonton sinetron."
+  },
+  {
+   "mulai": 51.3,
+   "selesai": 52.56,
+   "teks": "Muka Abah langsung merah!"
+  },
+  {
+   "mulai": 52.86,
+   "selesai": 54.74,
+   "teks": "Siapa yang berani memotret Abah di rumah sendiri?"
+  },
+  {
+   "mulai": 54.74,
+   "selesai": 56.88,
+   "teks": "Aku dan Kak Nayla memeriksa fotonya"
+  },
+  {
+   "mulai": 56.88,
+   "selesai": 58.98,
+   "teks": "satu persatu. Semua foto itu"
+  },
+  {
+   "mulai": 58.98,
+   "selesai": 61.26,
+   "teks": "diambil dari arah yang sama, dari pintu"
+  },
+  {
+   "mulai": 61.26,
+   "selesai": 63.28,
+   "teks": "dapur. Dipojok salah satu foto,"
+  },
+  {
+   "mulai": 63.48,
+   "selesai": 65.14,
+   "teks": "terlihat ujung centong kayu."
+  },
+  {
+   "mulai": 65.26,
+   "selesai": 67.04,
+   "teks": "Kami bertiga pelan-pelan menoleh"
+  },
+  {
+   "mulai": 67.04,
+   "selesai": 67.68,
+   "teks": "ke dapur."
+  },
+  {
+   "mulai": 68.1,
+   "selesai": 70.76,
+   "teks": "Bunda sedang mengaduk sayur"
+  },
+  {
+   "mulai": 70.76,
+   "selesai": 73.06,
+   "teks": "sambil bersenandung."
+  },
+  {
+   "mulai": 73.36,
+   "selesai": 74.74,
+   "teks": "Bunda, Ratu Dapur 1978"
+  },
+  {
+   "mulai": 75.7,
+   "selesai": 76.84,
+   "teks": "itu siapa?"
+  },
+  {
+   "mulai": 77.04,
+   "selesai": 78.72,
+   "teks": "Tanya aku. Bunda gak tahu."
+  },
+  {
+   "mulai": 78.94,
+   "selesai": 80.62,
+   "teks": "Bunda kan belum bisa menyimpan stiker,"
+  },
+  {
+   "mulai": 80.84,
+   "selesai": 82.76,
+   "teks": "jawab bunda. Tapi HP bunda"
+  },
+  {
+   "mulai": 82.76,
+   "selesai": 84.88,
+   "teks": "di meja tiba-tiba berbunyi."
+  },
+  {
+   "mulai": 85.08,
+   "selesai": 86.58,
+   "teks": "Selamat! Paket Ratu Dapur"
+  },
+  {
+   "mulai": 87.42,
+   "selesai": 89.5,
+   "teks": "1978 kini peringkat 1."
+  },
+  {
+   "mulai": 89.66,
+   "selesai": 91.46,
+   "teks": "HP Abah jatuh ke lantai."
+  },
+  {
+   "mulai": 91.7,
+   "selesai": 92.78,
+   "teks": "Bunda mematikan kompor,"
+  },
+  {
+   "mulai": 93.0,
+   "selesai": 94.1,
+   "teks": "lalu menoleh ke arah kami"
+  },
+  {
+   "mulai": 94.1,
+   "selesai": 96.44,
+   "teks": "sambil tersenyum. Bunda memang belum bisa"
+  },
+  {
+   "mulai": 96.44,
+   "selesai": 98.2,
+   "teks": "menyimpan stiker. Tapi"
+  },
+  {
+   "mulai": 98.2,
+   "selesai": 100.26,
+   "teks": "kalau membuatnya, bunda jago."
+  }
+ ],
+ "kata": [
+  {
+   "kata": "Cekrek!",
+   "mulai": 0.8,
+   "selesai": 1.42,
+   "yakin": 0.58
+  },
+  {
+   "kata": "Flash",
+   "mulai": 1.88,
+   "selesai": 2.04,
+   "yakin": 0.89
+  },
+  {
+   "kata": "HP",
+   "mulai": 2.04,
+   "selesai": 2.3,
+   "yakin": 0.58
+  },
+  {
+   "kata": "Abah",
+   "mulai": 2.3,
+   "selesai": 2.58,
+   "yakin": 0.84
+  },
+  {
+   "kata": "menyalat",
+   "mulai": 2.58,
+   "selesai": 3.08,
+   "yakin": 0.76
+  },
+  {
+   "kata": "tepat",
+   "mulai": 3.08,
+   "selesai": 3.44,
+   "yakin": 0.99
+  },
+  {
+   "kata": "di",
+   "mulai": 3.44,
+   "selesai": 3.58,
+   "yakin": 0.97
+  },
+  {
+   "kata": "muka",
+   "mulai": 3.58,
+   "selesai": 3.78,
+   "yakin": 0.98
+  },
+  {
+   "kata": "kami.",
+   "mulai": 3.78,
+   "selesai": 4.08,
+   "yakin": 0.96
+  },
+  {
+   "kata": "Jadilah",
+   "mulai": 4.64,
+   "selesai": 4.88,
+   "yakin": 0.86
+  },
+  {
+   "kata": "stiker",
+   "mulai": 4.88,
+   "selesai": 5.22,
+   "yakin": 0.77
+  },
+  {
+   "kata": "ke",
+   "mulai": 5.22,
+   "selesai": 5.44,
+   "yakin": 0.97
+  },
+  {
+   "kata": "48.",
+   "mulai": 5.44,
+   "selesai": 6.02,
+   "yakin": 0.43
+  },
+  {
+   "kata": "Aku",
+   "mulai": 6.54,
+   "selesai": 6.78,
+   "yakin": 0.97
+  },
+  {
+   "kata": "dan",
+   "mulai": 6.78,
+   "selesai": 6.96,
+   "yakin": 0.98
+  },
+  {
+   "kata": "Kak",
+   "mulai": 6.96,
+   "selesai": 7.12,
+   "yakin": 0.94
+  },
+  {
+   "kata": "Nailah",
+   "mulai": 7.12,
+   "selesai": 7.36,
+   "yakin": 0.74
+  },
+  {
+   "kata": "melongok.",
+   "mulai": 7.36,
+   "selesai": 7.98,
+   "yakin": 0.87
+  },
+  {
+   "kata": "Dengan",
+   "mulai": 8.1,
+   "selesai": 8.34,
+   "yakin": 0.96
+  },
+  {
+   "kata": "tulisan,",
+   "mulai": 8.34,
+   "selesai": 8.8,
+   "yakin": 1.0
+  },
+  {
+   "kata": "kaget",
+   "mulai": 9.24,
+   "selesai": 9.5,
+   "yakin": 0.68
+  },
+  {
+   "kata": "bos!",
+   "mulai": 9.5,
+   "selesai": 9.82,
+   "yakin": 0.75
+  },
+  {
+   "kata": "Abah!",
+   "mulai": 10.22,
+   "selesai": 10.66,
+   "yakin": 0.67
+  },
+  {
+   "kata": "Hapus",
+   "mulai": 10.8,
+   "selesai": 11.16,
+   "yakin": 0.86
+  },
+  {
+   "kata": "semuanya!",
+   "mulai": 11.16,
+   "selesai": 11.66,
+   "yakin": 0.99
+  },
+  {
+   "kata": "Teriak",
+   "mulai": 11.88,
+   "selesai": 12.16,
+   "yakin": 0.82
+  },
+  {
+   "kata": "Kak",
+   "mulai": 12.16,
+   "selesai": 12.34,
+   "yakin": 0.98
+  },
+  {
+   "kata": "Nailah.",
+   "mulai": 12.34,
+   "selesai": 12.9,
+   "yakin": 1.0
+  },
+  {
+   "kata": "Abah",
+   "mulai": 13.74,
+   "selesai": 14.16,
+   "yakin": 0.96
+  },
+  {
+   "kata": "menggeleng",
+   "mulai": 14.16,
+   "selesai": 14.68,
+   "yakin": 0.97
+  },
+  {
+   "kata": "pelan.",
+   "mulai": 14.68,
+   "selesai": 15.18,
+   "yakin": 0.98
+  },
+  {
+   "kata": "Nggak",
+   "mulai": 15.36,
+   "selesai": 15.54,
+   "yakin": 0.84
+  },
+  {
+   "kata": "bisa.",
+   "mulai": 15.54,
+   "selesai": 16.02,
+   "yakin": 0.99
+  },
+  {
+   "kata": "Abah",
+   "mulai": 16.38,
+   "selesai": 16.66,
+   "yakin": 1.0
+  },
+  {
+   "kata": "lagi",
+   "mulai": 16.66,
+   "selesai": 16.82,
+   "yakin": 0.99
+  },
+  {
+   "kata": "ikut",
+   "mulai": 16.82,
+   "selesai": 17.02,
+   "yakin": 0.99
+  },
+  {
+   "kata": "lomba.",
+   "mulai": 17.02,
+   "selesai": 17.74,
+   "yakin": 0.97
+  },
+  {
+   "kata": "Ternyata,",
+   "mulai": 17.94,
+   "selesai": 18.56,
+   "yakin": 1.0
+  },
+  {
+   "kata": "grup",
+   "mulai": 18.78,
+   "selesai": 18.86,
+   "yakin": 0.77
+  },
+  {
+   "kata": "WART",
+   "mulai": 18.86,
+   "selesai": 19.5,
+   "yakin": 0.54
+  },
+  {
+   "kata": "kami",
+   "mulai": 19.5,
+   "selesai": 19.72,
+   "yakin": 0.99
+  },
+  {
+   "kata": "sedang",
+   "mulai": 19.72,
+   "selesai": 19.98,
+   "yakin": 0.99
+  },
+  {
+   "kata": "mengadakan",
+   "mulai": 19.98,
+   "selesai": 20.42,
+   "yakin": 0.98
+  },
+  {
+   "kata": "lomba",
+   "mulai": 20.42,
+   "selesai": 20.8,
+   "yakin": 0.97
+  },
+  {
+   "kata": "stiker",
+   "mulai": 20.8,
+   "selesai": 21.12,
+   "yakin": 0.98
+  },
+  {
+   "kata": "terlaris.",
+   "mulai": 21.12,
+   "selesai": 21.92,
+   "yakin": 0.99
+  },
+  {
+   "kata": "Hadiahnya,",
+   "mulai": 22.08,
+   "selesai": 22.64,
+   "yakin": 0.93
+  },
+  {
+   "kata": "satu",
+   "mulai": 22.82,
+   "selesai": 22.98,
+   "yakin": 0.83
+  },
+  {
+   "kata": "karung",
+   "mulai": 22.98,
+   "selesai": 23.22,
+   "yakin": 0.99
+  },
+  {
+   "kata": "beras",
+   "mulai": 23.22,
+   "selesai": 23.54,
+   "yakin": 1.0
+  },
+  {
+   "kata": "dan",
+   "mulai": 23.54,
+   "selesai": 23.78,
+   "yakin": 0.94
+  },
+  {
+   "kata": "gelar",
+   "mulai": 23.78,
+   "selesai": 24.18,
+   "yakin": 0.94
+  },
+  {
+   "kata": "raja",
+   "mulai": 24.18,
+   "selesai": 24.46,
+   "yakin": 0.88
+  },
+  {
+   "kata": "stiker",
+   "mulai": 24.46,
+   "selesai": 24.76,
+   "yakin": 0.98
+  },
+  {
+   "kata": "kampung.",
+   "mulai": 24.76,
+   "selesai": 25.26,
+   "yakin": 1.0
+  },
+  {
+   "kata": "Abah",
+   "mulai": 25.58,
+   "selesai": 25.86,
+   "yakin": 1.0
+  },
+  {
+   "kata": "memimpin",
+   "mulai": 25.86,
+   "selesai": 26.3,
+   "yakin": 0.99
+  },
+  {
+   "kata": "dengan",
+   "mulai": 26.3,
+   "selesai": 26.58,
+   "yakin": 1.0
+  },
+  {
+   "kata": "3000",
+   "mulai": 26.58,
+   "selesai": 27.08,
+   "yakin": 0.74
+  },
+  {
+   "kata": "kali",
+   "mulai": 27.08,
+   "selesai": 27.32,
+   "yakin": 0.88
+  },
+  {
+   "kata": "pemakaian.",
+   "mulai": 27.32,
+   "selesai": 28.02,
+   "yakin": 0.98
+  },
+  {
+   "kata": "Semuanya",
+   "mulai": 28.02,
+   "selesai": 28.58,
+   "yakin": 0.97
+  },
+  {
+   "kata": "berkat",
+   "mulai": 28.58,
+   "selesai": 28.86,
+   "yakin": 0.99
+  },
+  {
+   "kata": "muka",
+   "mulai": 28.86,
+   "selesai": 29.16,
+   "yakin": 0.84
+  },
+  {
+   "kata": "aku.",
+   "mulai": 29.16,
+   "selesai": 29.48,
+   "yakin": 0.67
+  },
+  {
+   "kata": "Tapi",
+   "mulai": 29.82,
+   "selesai": 30.08,
+   "yakin": 0.99
+  },
+  {
+   "kata": "di",
+   "mulai": 30.08,
+   "selesai": 30.28,
+   "yakin": 0.8
+  },
+  {
+   "kata": "peringkat",
+   "mulai": 30.28,
+   "selesai": 30.52,
+   "yakin": 0.99
+  },
+  {
+   "kata": "kedua,",
+   "mulai": 30.52,
+   "selesai": 31.0,
+   "yakin": 0.9
+  },
+  {
+   "kata": "ada",
+   "mulai": 31.24,
+   "selesai": 31.4,
+   "yakin": 0.99
+  },
+  {
+   "kata": "lawan",
+   "mulai": 31.4,
+   "selesai": 31.76,
+   "yakin": 0.99
+  },
+  {
+   "kata": "yang",
+   "mulai": 31.76,
+   "selesai": 31.9,
+   "yakin": 0.99
+  },
+  {
+   "kata": "terus",
+   "mulai": 31.9,
+   "selesai": 32.24,
+   "yakin": 0.98
+  },
+  {
+   "kata": "mengejar.",
+   "mulai": 32.24,
+   "selesai": 32.76,
+   "yakin": 0.99
+  },
+  {
+   "kata": "Ratu",
+   "mulai": 33.2,
+   "selesai": 33.34,
+   "yakin": 0.57
+  },
+  {
+   "kata": "Dapur",
+   "mulai": 33.34,
+   "selesai": 33.72,
+   "yakin": 0.96
+  },
+  {
+   "kata": "1978.",
+   "mulai": 33.72,
+   "selesai": 35.42,
+   "yakin": 0.91
+  },
+  {
+   "kata": "Paketnya",
+   "mulai": 35.98,
+   "selesai": 36.28,
+   "yakin": 0.95
+  },
+  {
+   "kata": "baru",
+   "mulai": 36.28,
+   "selesai": 36.44,
+   "yakin": 1.0
+  },
+  {
+   "kata": "dibuat",
+   "mulai": 36.44,
+   "selesai": 36.7,
+   "yakin": 1.0
+  },
+  {
+   "kata": "kemarin,",
+   "mulai": 36.7,
+   "selesai": 37.32,
+   "yakin": 0.99
+  },
+  {
+   "kata": "tapi",
+   "mulai": 37.42,
+   "selesai": 37.62,
+   "yakin": 0.99
+  },
+  {
+   "kata": "sudah",
+   "mulai": 37.62,
+   "selesai": 37.82,
+   "yakin": 0.98
+  },
+  {
+   "kata": "dipakai",
+   "mulai": 37.82,
+   "selesai": 38.2,
+   "yakin": 0.98
+  },
+  {
+   "kata": "2900",
+   "mulai": 38.2,
+   "selesai": 39.28,
+   "yakin": 0.78
+  },
+  {
+   "kata": "kali.",
+   "mulai": 39.28,
+   "selesai": 39.74,
+   "yakin": 0.97
+  },
+  {
+   "kata": "Dan",
+   "mulai": 40.04,
+   "selesai": 40.32,
+   "yakin": 0.93
+  },
+  {
+   "kata": "semua",
+   "mulai": 40.32,
+   "selesai": 40.54,
+   "yakin": 0.98
+  },
+  {
+   "kata": "stikernya",
+   "mulai": 40.54,
+   "selesai": 41.06,
+   "yakin": 0.89
+  },
+  {
+   "kata": "berisi",
+   "mulai": 41.06,
+   "selesai": 41.42,
+   "yakin": 0.99
+  },
+  {
+   "kata": "muka",
+   "mulai": 41.42,
+   "selesai": 41.72,
+   "yakin": 0.92
+  },
+  {
+   "kata": "Abah.",
+   "mulai": 41.72,
+   "selesai": 42.18,
+   "yakin": 0.87
+  },
+  {
+   "kata": "Abah",
+   "mulai": 42.36,
+   "selesai": 42.6,
+   "yakin": 1.0
+  },
+  {
+   "kata": "ketiduran",
+   "mulai": 42.6,
+   "selesai": 43.08,
+   "yakin": 0.98
+  },
+  {
+   "kata": "di",
+   "mulai": 43.08,
+   "selesai": 43.2,
+   "yakin": 1.0
+  },
+  {
+   "kata": "kursi",
+   "mulai": 43.2,
+   "selesai": 43.5,
+   "yakin": 1.0
+  },
+  {
+   "kata": "teras,",
+   "mulai": 43.5,
+   "selesai": 43.98,
+   "yakin": 0.99
+  },
+  {
+   "kata": "mulut",
+   "mulai": 44.16,
+   "selesai": 44.42,
+   "yakin": 1.0
+  },
+  {
+   "kata": "mangap,",
+   "mulai": 44.42,
+   "selesai": 44.9,
+   "yakin": 0.79
+  },
+  {
+   "kata": "toples",
+   "mulai": 45.18,
+   "selesai": 45.38,
+   "yakin": 0.87
+  },
+  {
+   "kata": "ikan",
+   "mulai": 45.38,
+   "selesai": 45.66,
+   "yakin": 1.0
+  },
+  {
+   "kata": "cupang",
+   "mulai": 45.66,
+   "selesai": 45.96,
+   "yakin": 0.89
+  },
+  {
+   "kata": "di",
+   "mulai": 45.96,
+   "selesai": 46.12,
+   "yakin": 0.96
+  },
+  {
+   "kata": "pangkuan.",
+   "mulai": 46.12,
+   "selesai": 46.64,
+   "yakin": 0.94
+  },
+  {
+   "kata": "Abah",
+   "mulai": 47.0,
+   "selesai": 47.24,
+   "yakin": 1.0
+  },
+  {
+   "kata": "joget",
+   "mulai": 47.24,
+   "selesai": 47.58,
+   "yakin": 0.99
+  },
+  {
+   "kata": "sendirian",
+   "mulai": 47.58,
+   "selesai": 48.02,
+   "yakin": 0.97
+  },
+  {
+   "kata": "di",
+   "mulai": 48.02,
+   "selesai": 48.16,
+   "yakin": 0.94
+  },
+  {
+   "kata": "depan",
+   "mulai": 48.16,
+   "selesai": 48.32,
+   "yakin": 0.99
+  },
+  {
+   "kata": "kipas",
+   "mulai": 48.32,
+   "selesai": 48.64,
+   "yakin": 0.98
+  },
+  {
+   "kata": "angin.",
+   "mulai": 48.64,
+   "selesai": 48.92,
+   "yakin": 0.98
+  },
+  {
+   "kata": "Abah",
+   "mulai": 49.24,
+   "selesai": 49.5,
+   "yakin": 1.0
+  },
+  {
+   "kata": "menangis",
+   "mulai": 49.5,
+   "selesai": 50.06,
+   "yakin": 1.0
+  },
+  {
+   "kata": "menonton",
+   "mulai": 50.06,
+   "selesai": 50.36,
+   "yakin": 1.0
+  },
+  {
+   "kata": "sinetron.",
+   "mulai": 50.36,
+   "selesai": 50.96,
+   "yakin": 0.98
+  },
+  {
+   "kata": "Muka",
+   "mulai": 51.3,
+   "selesai": 51.5,
+   "yakin": 0.66
+  },
+  {
+   "kata": "Abah",
+   "mulai": 51.5,
+   "selesai": 51.74,
+   "yakin": 0.99
+  },
+  {
+   "kata": "langsung",
+   "mulai": 51.74,
+   "selesai": 52.04,
+   "yakin": 1.0
+  },
+  {
+   "kata": "merah!",
+   "mulai": 52.04,
+   "selesai": 52.56,
+   "yakin": 0.96
+  },
+  {
+   "kata": "Siapa",
+   "mulai": 52.86,
+   "selesai": 53.18,
+   "yakin": 0.99
+  },
+  {
+   "kata": "yang",
+   "mulai": 53.18,
+   "selesai": 53.28,
+   "yakin": 0.97
+  },
+  {
+   "kata": "berani",
+   "mulai": 53.28,
+   "selesai": 53.5,
+   "yakin": 0.99
+  },
+  {
+   "kata": "memotret",
+   "mulai": 53.5,
+   "selesai": 53.86,
+   "yakin": 0.95
+  },
+  {
+   "kata": "Abah",
+   "mulai": 53.86,
+   "selesai": 54.14,
+   "yakin": 0.99
+  },
+  {
+   "kata": "di",
+   "mulai": 54.14,
+   "selesai": 54.26,
+   "yakin": 0.74
+  },
+  {
+   "kata": "rumah",
+   "mulai": 54.26,
+   "selesai": 54.4,
+   "yakin": 1.0
+  },
+  {
+   "kata": "sendiri?",
+   "mulai": 54.4,
+   "selesai": 54.74,
+   "yakin": 0.99
+  },
+  {
+   "kata": "Aku",
+   "mulai": 54.74,
+   "selesai": 55.36,
+   "yakin": 0.76
+  },
+  {
+   "kata": "dan",
+   "mulai": 55.36,
+   "selesai": 55.54,
+   "yakin": 0.98
+  },
+  {
+   "kata": "Kak",
+   "mulai": 55.54,
+   "selesai": 55.7,
+   "yakin": 0.88
+  },
+  {
+   "kata": "Nayla",
+   "mulai": 55.7,
+   "selesai": 56.0,
+   "yakin": 0.62
+  },
+  {
+   "kata": "memeriksa",
+   "mulai": 56.0,
+   "selesai": 56.44,
+   "yakin": 0.94
+  },
+  {
+   "kata": "fotonya",
+   "mulai": 56.44,
+   "selesai": 56.88,
+   "yakin": 0.99
+  },
+  {
+   "kata": "satu",
+   "mulai": 56.88,
+   "selesai": 57.24,
+   "yakin": 0.98
+  },
+  {
+   "kata": "persatu.",
+   "mulai": 57.24,
+   "selesai": 57.96,
+   "yakin": 0.79
+  },
+  {
+   "kata": "Semua",
+   "mulai": 58.22,
+   "selesai": 58.42,
+   "yakin": 0.99
+  },
+  {
+   "kata": "foto",
+   "mulai": 58.42,
+   "selesai": 58.68,
+   "yakin": 0.99
+  },
+  {
+   "kata": "itu",
+   "mulai": 58.68,
+   "selesai": 58.98,
+   "yakin": 0.99
+  },
+  {
+   "kata": "diambil",
+   "mulai": 58.98,
+   "selesai": 59.36,
+   "yakin": 0.99
+  },
+  {
+   "kata": "dari",
+   "mulai": 59.36,
+   "selesai": 59.54,
+   "yakin": 0.99
+  },
+  {
+   "kata": "arah",
+   "mulai": 59.54,
+   "selesai": 59.82,
+   "yakin": 1.0
+  },
+  {
+   "kata": "yang",
+   "mulai": 59.82,
+   "selesai": 60.0,
+   "yakin": 1.0
+  },
+  {
+   "kata": "sama,",
+   "mulai": 60.0,
+   "selesai": 60.28,
+   "yakin": 1.0
+  },
+  {
+   "kata": "dari",
+   "mulai": 60.62,
+   "selesai": 60.9,
+   "yakin": 0.98
+  },
+  {
+   "kata": "pintu",
+   "mulai": 60.9,
+   "selesai": 61.26,
+   "yakin": 0.99
+  },
+  {
+   "kata": "dapur.",
+   "mulai": 61.26,
+   "selesai": 61.84,
+   "yakin": 0.99
+  },
+  {
+   "kata": "Dipojok",
+   "mulai": 62.04,
+   "selesai": 62.4,
+   "yakin": 0.77
+  },
+  {
+   "kata": "salah",
+   "mulai": 62.4,
+   "selesai": 62.62,
+   "yakin": 0.93
+  },
+  {
+   "kata": "satu",
+   "mulai": 62.62,
+   "selesai": 62.86,
+   "yakin": 0.99
+  },
+  {
+   "kata": "foto,",
+   "mulai": 62.86,
+   "selesai": 63.28,
+   "yakin": 1.0
+  },
+  {
+   "kata": "terlihat",
+   "mulai": 63.48,
+   "selesai": 63.82,
+   "yakin": 1.0
+  },
+  {
+   "kata": "ujung",
+   "mulai": 63.82,
+   "selesai": 64.16,
+   "yakin": 0.99
+  },
+  {
+   "kata": "centong",
+   "mulai": 64.16,
+   "selesai": 64.52,
+   "yakin": 0.82
+  },
+  {
+   "kata": "kayu.",
+   "mulai": 64.52,
+   "selesai": 65.14,
+   "yakin": 0.99
+  },
+  {
+   "kata": "Kami",
+   "mulai": 65.26,
+   "selesai": 65.48,
+   "yakin": 0.99
+  },
+  {
+   "kata": "bertiga",
+   "mulai": 65.48,
+   "selesai": 66.0,
+   "yakin": 0.99
+  },
+  {
+   "kata": "pelan",
+   "mulai": 66.0,
+   "selesai": 66.38,
+   "yakin": 0.82
+  },
+  {
+   "kata": "-pelan",
+   "mulai": 66.38,
+   "selesai": 66.7,
+   "yakin": 0.96
+  },
+  {
+   "kata": "menoleh",
+   "mulai": 66.7,
+   "selesai": 67.04,
+   "yakin": 0.98
+  },
+  {
+   "kata": "ke",
+   "mulai": 67.04,
+   "selesai": 67.16,
+   "yakin": 0.99
+  },
+  {
+   "kata": "dapur.",
+   "mulai": 67.16,
+   "selesai": 67.68,
+   "yakin": 0.99
+  },
+  {
+   "kata": "Bunda",
+   "mulai": 68.1,
+   "selesai": 68.42,
+   "yakin": 0.68
+  },
+  {
+   "kata": "sedang",
+   "mulai": 68.42,
+   "selesai": 69.18,
+   "yakin": 0.99
+  },
+  {
+   "kata": "mengaduk",
+   "mulai": 69.18,
+   "selesai": 70.14,
+   "yakin": 0.94
+  },
+  {
+   "kata": "sayur",
+   "mulai": 70.14,
+   "selesai": 70.76,
+   "yakin": 0.98
+  },
+  {
+   "kata": "sambil",
+   "mulai": 70.76,
+   "selesai": 71.42,
+   "yakin": 1.0
+  },
+  {
+   "kata": "bersenandung.",
+   "mulai": 71.42,
+   "selesai": 73.06,
+   "yakin": 0.68
+  },
+  {
+   "kata": "Bunda,",
+   "mulai": 73.36,
+   "selesai": 73.84,
+   "yakin": 0.69
+  },
+  {
+   "kata": "Ratu",
+   "mulai": 73.98,
+   "selesai": 74.24,
+   "yakin": 0.49
+  },
+  {
+   "kata": "Dapur",
+   "mulai": 74.24,
+   "selesai": 74.56,
+   "yakin": 0.97
+  },
+  {
+   "kata": "1978",
+   "mulai": 74.56,
+   "selesai": 74.88,
+   "yakin": 0.97
+  },
+  {
+   "kata": "itu",
+   "mulai": 75.7,
+   "selesai": 76.28,
+   "yakin": 0.99
+  },
+  {
+   "kata": "siapa?",
+   "mulai": 76.28,
+   "selesai": 76.84,
+   "yakin": 0.99
+  },
+  {
+   "kata": "Tanya",
+   "mulai": 77.04,
+   "selesai": 77.26,
+   "yakin": 0.73
+  },
+  {
+   "kata": "aku.",
+   "mulai": 77.26,
+   "selesai": 77.48,
+   "yakin": 0.83
+  },
+  {
+   "kata": "Bunda",
+   "mulai": 77.82,
+   "selesai": 78.02,
+   "yakin": 0.97
+  },
+  {
+   "kata": "gak",
+   "mulai": 78.02,
+   "selesai": 78.26,
+   "yakin": 0.4
+  },
+  {
+   "kata": "tahu.",
+   "mulai": 78.26,
+   "selesai": 78.72,
+   "yakin": 0.58
+  },
+  {
+   "kata": "Bunda",
+   "mulai": 78.94,
+   "selesai": 79.24,
+   "yakin": 0.98
+  },
+  {
+   "kata": "kan",
+   "mulai": 79.24,
+   "selesai": 79.34,
+   "yakin": 0.99
+  },
+  {
+   "kata": "belum",
+   "mulai": 79.34,
+   "selesai": 79.52,
+   "yakin": 0.96
+  },
+  {
+   "kata": "bisa",
+   "mulai": 79.52,
+   "selesai": 79.72,
+   "yakin": 0.98
+  },
+  {
+   "kata": "menyimpan",
+   "mulai": 79.72,
+   "selesai": 80.08,
+   "yakin": 0.93
+  },
+  {
+   "kata": "stiker,",
+   "mulai": 80.08,
+   "selesai": 80.62,
+   "yakin": 0.79
+  },
+  {
+   "kata": "jawab",
+   "mulai": 80.84,
+   "selesai": 81.12,
+   "yakin": 0.98
+  },
+  {
+   "kata": "bunda.",
+   "mulai": 81.12,
+   "selesai": 81.66,
+   "yakin": 0.96
+  },
+  {
+   "kata": "Tapi",
+   "mulai": 81.78,
+   "selesai": 82.12,
+   "yakin": 0.99
+  },
+  {
+   "kata": "HP",
+   "mulai": 82.12,
+   "selesai": 82.42,
+   "yakin": 0.33
+  },
+  {
+   "kata": "bunda",
+   "mulai": 82.42,
+   "selesai": 82.76,
+   "yakin": 0.98
+  },
+  {
+   "kata": "di",
+   "mulai": 82.76,
+   "selesai": 82.84,
+   "yakin": 0.38
+  },
+  {
+   "kata": "meja",
+   "mulai": 82.84,
+   "selesai": 83.18,
+   "yakin": 0.98
+  },
+  {
+   "kata": "tiba",
+   "mulai": 83.18,
+   "selesai": 83.42,
+   "yakin": 0.99
+  },
+  {
+   "kata": "-tiba",
+   "mulai": 83.42,
+   "selesai": 83.58,
+   "yakin": 0.95
+  },
+  {
+   "kata": "berbunyi.",
+   "mulai": 83.58,
+   "selesai": 84.88,
+   "yakin": 0.98
+  },
+  {
+   "kata": "Selamat!",
+   "mulai": 85.08,
+   "selesai": 85.46,
+   "yakin": 0.9
+  },
+  {
+   "kata": "Paket",
+   "mulai": 85.86,
+   "selesai": 86.02,
+   "yakin": 0.95
+  },
+  {
+   "kata": "Ratu",
+   "mulai": 86.02,
+   "selesai": 86.26,
+   "yakin": 0.3
+  },
+  {
+   "kata": "Dapur",
+   "mulai": 86.26,
+   "selesai": 86.58,
+   "yakin": 0.97
+  },
+  {
+   "kata": "1978",
+   "mulai": 87.42,
+   "selesai": 88.06,
+   "yakin": 0.84
+  },
+  {
+   "kata": "kini",
+   "mulai": 88.06,
+   "selesai": 88.7,
+   "yakin": 0.9
+  },
+  {
+   "kata": "peringkat",
+   "mulai": 88.7,
+   "selesai": 89.02,
+   "yakin": 0.98
+  },
+  {
+   "kata": "1.",
+   "mulai": 89.02,
+   "selesai": 89.5,
+   "yakin": 0.71
+  },
+  {
+   "kata": "HP",
+   "mulai": 89.66,
+   "selesai": 89.94,
+   "yakin": 0.46
+  },
+  {
+   "kata": "Abah",
+   "mulai": 89.94,
+   "selesai": 90.28,
+   "yakin": 0.71
+  },
+  {
+   "kata": "jatuh",
+   "mulai": 90.28,
+   "selesai": 90.76,
+   "yakin": 0.98
+  },
+  {
+   "kata": "ke",
+   "mulai": 90.76,
+   "selesai": 90.88,
+   "yakin": 1.0
+  },
+  {
+   "kata": "lantai.",
+   "mulai": 90.88,
+   "selesai": 91.46,
+   "yakin": 0.99
+  },
+  {
+   "kata": "Bunda",
+   "mulai": 91.7,
+   "selesai": 91.84,
+   "yakin": 0.96
+  },
+  {
+   "kata": "mematikan",
+   "mulai": 91.84,
+   "selesai": 92.3,
+   "yakin": 0.99
+  },
+  {
+   "kata": "kompor,",
+   "mulai": 92.3,
+   "selesai": 92.78,
+   "yakin": 0.99
+  },
+  {
+   "kata": "lalu",
+   "mulai": 93.0,
+   "selesai": 93.14,
+   "yakin": 0.99
+  },
+  {
+   "kata": "menoleh",
+   "mulai": 93.14,
+   "selesai": 93.56,
+   "yakin": 0.98
+  },
+  {
+   "kata": "ke",
+   "mulai": 93.56,
+   "selesai": 93.7,
+   "yakin": 1.0
+  },
+  {
+   "kata": "arah",
+   "mulai": 93.7,
+   "selesai": 93.92,
+   "yakin": 0.99
+  },
+  {
+   "kata": "kami",
+   "mulai": 93.92,
+   "selesai": 94.1,
+   "yakin": 1.0
+  },
+  {
+   "kata": "sambil",
+   "mulai": 94.1,
+   "selesai": 94.48,
+   "yakin": 0.99
+  },
+  {
+   "kata": "tersenyum.",
+   "mulai": 94.48,
+   "selesai": 95.08,
+   "yakin": 0.98
+  },
+  {
+   "kata": "Bunda",
+   "mulai": 95.34,
+   "selesai": 95.66,
+   "yakin": 0.91
+  },
+  {
+   "kata": "memang",
+   "mulai": 95.66,
+   "selesai": 95.88,
+   "yakin": 0.93
+  },
+  {
+   "kata": "belum",
+   "mulai": 95.88,
+   "selesai": 96.12,
+   "yakin": 0.97
+  },
+  {
+   "kata": "bisa",
+   "mulai": 96.12,
+   "selesai": 96.44,
+   "yakin": 1.0
+  },
+  {
+   "kata": "menyimpan",
+   "mulai": 96.44,
+   "selesai": 96.88,
+   "yakin": 0.95
+  },
+  {
+   "kata": "stiker.",
+   "mulai": 96.88,
+   "selesai": 97.48,
+   "yakin": 0.88
+  },
+  {
+   "kata": "Tapi",
+   "mulai": 97.82,
+   "selesai": 98.2,
+   "yakin": 0.99
+  },
+  {
+   "kata": "kalau",
+   "mulai": 98.2,
+   "selesai": 98.48,
+   "yakin": 0.56
+  },
+  {
+   "kata": "membuatnya,",
+   "mulai": 98.48,
+   "selesai": 99.28,
+   "yakin": 0.99
+  },
+  {
+   "kata": "bunda",
+   "mulai": 99.52,
+   "selesai": 99.76,
+   "yakin": 0.86
+  },
+  {
+   "kata": "jago.",
+   "mulai": 99.76,
+   "selesai": 100.26,
+   "yakin": 0.97
+  }
+ ]
+}
