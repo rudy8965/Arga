@@ -1,0 +1,29 @@
+name: Uji render cepat (stiker_wa_3, frame 140-235)
+
+# Uji 24 Des 2026: membangun adegan sekali, merender 96 frame (termasuk layar HP shot 2a dan 2b) di 8 runner
+# dari .blend, lalu menyimpan pratinjau ke cabang pratinjau. Tidak merakit video dan tidak membuat sampul.
+on:
+  push:
+    branches:
+      - claude/uji-render-cepat
+    paths:
+      - ".github/workflows/uji-render-cepat.yml"
+      - ".github/workflows/render-cepat.yml"
+      - "scripts/siapkan_blend.py"
+      - "scripts/render_blend.py"
+      - "scripts/pratinjau.py"
+
+permissions:
+  contents: write
+
+jobs:
+  uji:
+    uses: ./.github/workflows/render-cepat.yml
+    with:
+      video: stiker_wa_3
+      mutu: akhir
+      bagian: "[0, 1, 2, 3, 4, 5, 6, 7]"
+      dari: "140"
+      sampai: "235"
+      rakit: false
+      sampul: false
