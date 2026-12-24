@@ -1,0 +1,33 @@
+# Panduan video Arga setara video acuan 3D balok (mulai 24 Des 2026)
+
+Dipakai untuk setiap video Arga baru, bersama CLAUDE.md.
+
+## Gambar
+- Cahaya: panggil `arga/cahaya_terang.terapkan(sc)` di akhir `bangun()`. Gambar terang, lampu putih hangat,
+  wajah selalu terbaca, juga di adegan malam (lampu tetap terlihat di gambar).
+- Framing: kepala dan bahu utuh. Kepala tidak boleh terpotong di atas kecuali shot kaget sangat dekat
+  paling banyak satu per bagian. Latar tetap terbaca (fstop minimal 5,6 lewat cahaya_terang).
+- Wajah: pakai `tokoh/wajah_ekspresif.pasang(t, folder)` menggantikan `wajah_hidup.pasang`. Setiap kalimat
+  penting punya reaksi wajah yang jelas (nyengir, kaget, kesal).
+
+## Shot
+- Layar HP penuh paling banyak 1 dari 6 shot. Sisanya HP terlihat dari balik bahu, dengan wajah yang bereaksi.
+- Selang-seling: wajah pembicara, wajah yang bereaksi, lebar dua tokoh. Satu shot rata-rata 2 sampai 3 detik.
+- Tiap seri punya minimal satu latar di luar rumah (sekolah, gang, warung, pos RT, parkiran), dibuat baru.
+
+## Cerita dan durasi
+- Satu bagian 1:30 sampai 2:00. Judul sudut pandang "aku" + angka atau detail aneh + emoji + (Bagian x/3).
+
+## Sampul
+- Gaya tebal (baru): satu wajah tokoh close-up dengan ekspresi kuat, gradasi gelap di bawah, label kuning kecil
+  BAGIAN x/3, judul dua baris huruf tebal (Oswald Bold) putih lalu kuning, nama seri kecil
+  (`scripts/sampul_tebal.py`). Gaya Special Elite yang lama tetap boleh dipakai; Xb yang memilih per video.
+  Tokoh selalu diberi garis tepi putih tipis bercahaya.
+
+## Produksi
+- VO dibuat Claude lewat konektor ElevenLabs dari naskah, tidak perlu rekaman dari Xb.
+- Render: workflow video memanggil `.github/workflows/render-cepat.yml` (workflow_call). Adegan dibangun sekali
+  (`scripts/siapkan_blend.py`), lalu tiap runner hanya membuka .blend dan merender (`scripts/render_blend.py`).
+- Pratinjau: job rakit membuat video 360x640 dan lembar gambar (`scripts/pratinjau.py`) di cabang `pratinjau`,
+  folder `<video>/`. Claude memeriksanya lewat git fetch sebelum Xb mengunduh video besar.
+- Sampul: gambar dari `video/<nama>/sampul.py`, judul gaya tebal lewat `scripts/sampul_tebal.py`.

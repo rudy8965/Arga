@@ -10,3 +10,4 @@
 - Subtitle dua baris, kalimat utuh. Setiap video punya sampul sendiri (ilustrasi dari kamera khusus, bukan potongan adegan) dengan label BAGIAN dan judul putih-kuning.
 - Suara latar buatan sendiri dan sinkron dengan adegan. Jangan pernah memakai bunyi derak api.
 - Kirim pratinjau (gambar atau video) ke pemilik repo dulu. Commit dan push hanya setelah disetujui.
+- Untuk video baru, ikuti juga `docs/PANDUAN_SETARA_KACAURUS.md` (cahaya terang, wajah ekspresif, aturan shot HP, sampul, render cepat dan pratinjau).

@@ -1,0 +1,182 @@
+name: Render cepat (adegan dibangun sekali)
+
+# File baru 24 Des 2026. Sama hasilnya dengan workflow video lama (1080x1920, sampel dari adegan.py), tapi:
+# 1. Job "siapkan" membangun adegan SEKALI lalu menyimpannya jadi .blend (scripts/siapkan_blend.py).
+#    Runner render tinggal membuka .blend itu, tidak membangun adegan lagi (hemat sekitar 15 menit per runner).
+# 2. Job "rakit" juga membuat pratinjau kecil (video 360x640 + lembar gambar) dan menyimpannya ke cabang
+#    "pratinjau" di folder <video>/, supaya Claude bisa memeriksanya sebelum Xb mengunduh video besar.
+# Folder video harus punya: waktu.py (AKHIR, FPS) dan adegan.py (bangun). Untuk rakit: rakit.py (main --frame
+# --kerja --keluar). Untuk sampul: sampul.py (--mutu --keluar).
+# Dipanggil dari workflow video lain dengan "uses: ./.github/workflows/render-cepat.yml" (workflow_call),
+# atau dari tombol Run workflow kalau file ini sudah ada di cabang utama repo.
+on:
+  workflow_call:
+    inputs:
+      video: {type: string, required: true}
+      mutu: {type: string, default: akhir}
+      bagian: {type: string, default: "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]"}
+      dari: {type: string, default: "1"}
+      sampai: {type: string, default: ""}
+      rakit: {type: boolean, default: true}
+      sampul: {type: boolean, default: true}
+  workflow_dispatch:
+    inputs:
+      video: {description: Folder video di video/, required: true}
+      mutu: {description: akhir (1080x1920) atau cepat untuk uji, default: akhir}
+      bagian: {description: Daftar nomor bagian (JSON), default: "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]"}
+      dari: {description: Frame pertama, default: "1"}
+      sampai: {description: Frame terakhir (kosong = akhir video), default: ""}
+      rakit: {description: Rakit video jadi, type: boolean, default: true}
+      sampul: {description: Buat sampul, type: boolean, default: true}
+
+permissions:
+  contents: write
+
+env:
+  VIDEO: ${{ inputs.video }}
+  MUTU: ${{ inputs.mutu }}
+
+jobs:
+  siapkan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      dari: ${{ steps.waktu.outputs.dari }}
+      sampai: ${{ steps.waktu.outputs.sampai }}
+      fps: ${{ steps.waktu.outputs.fps }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Pasang Blender (bpy) dan pustaka
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1
+          pip install -q bpy==5.3.1 pillow numpy
+      - id: waktu
+        name: Baca panjang video
+        run: |
+          AKHIR=$(python -c "import importlib; print(importlib.import_module('video.$VIDEO.waktu').AKHIR)")
+          FPS=$(python -c "import importlib; print(importlib.import_module('video.$VIDEO.waktu').FPS)")
+          SAMPAI="${{ inputs.sampai }}"; [ -z "$SAMPAI" ] && SAMPAI=$AKHIR
+          echo "dari=${{ inputs.dari }}" >> "$GITHUB_OUTPUT"; echo "sampai=$SAMPAI" >> "$GITHUB_OUTPUT"; echo "fps=$FPS" >> "$GITHUB_OUTPUT"
+      - name: Bangun adegan sekali dan simpan .blend
+        run: python scripts/siapkan_blend.py "$VIDEO" --mutu "$MUTU" 2>&1 | grep -v "degenerated triangle"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adegan-blend
+          path: build/${{ inputs.video }}/
+          retention-days: 2
+          compression-level: 1
+
+  render:
+    needs: siapkan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        bagian: ${{ fromJSON(inputs.bagian) }}
+    env:
+      JUMLAH: ${{ strategy.job-total }}
+      BAGIAN: ${{ matrix.bagian }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Pasang Blender (bpy)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1
+          pip install -q bpy==5.3.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: adegan-blend
+          path: build/${{ inputs.video }}/
+      - name: Render bagian ini dari .blend
+        run: |
+          D0=${{ needs.siapkan.outputs.dari }}; D1=${{ needs.siapkan.outputs.sampai }}
+          n=$(( D1 - D0 + 1 )); per=$(( (n + JUMLAH - 1) / JUMLAH ))
+          dari=$(( D0 + BAGIAN * per )); sampai=$(( dari + per - 1 ))
+          if [ "$sampai" -gt "$D1" ]; then sampai=$D1; fi
+          echo "bagian $BAGIAN: frame $dari sampai $sampai"
+          echo "DARI=$dari" >> "$GITHUB_ENV"
+          python scripts/render_blend.py "build/$VIDEO/adegan.blend" --dari "$dari" --sampai "$sampai" --keluar /tmp/frame 2>&1 | grep -v "degenerated triangle"
+      - name: Jadikan potongan MP4 (hampir tanpa susut)
+        run: |
+          mkdir -p /tmp/potongan
+          nama=$(printf "bagian_%02d_%04d.mp4" "$BAGIAN" "$DARI")
+          ffmpeg -y -loglevel error -framerate "${{ needs.siapkan.outputs.fps }}" -start_number "$DARI" -i "/tmp/frame/%04d.png" \
+            -c:v libx264 -pix_fmt yuv444p -crf 8 -preset medium "/tmp/potongan/$nama"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: potongan-${{ matrix.bagian }}
+          path: /tmp/potongan/
+          retention-days: 3
+
+  rakit:
+    needs: [siapkan, render]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Pasang Blender (bpy), ffmpeg dan pustaka
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1
+          pip install -q bpy==5.3.1 pillow numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: potongan-*
+          path: /tmp/potongan
+          merge-multiple: true
+      - name: Urai potongan jadi frame
+        run: |
+          mkdir -p /tmp/semua
+          for p in /tmp/potongan/bagian_*.mp4; do
+            dari=$(basename "$p" .mp4 | cut -d_ -f3 | sed 's/^0*//')
+            ffmpeg -y -loglevel error -i "$p" -start_number "$dari" "/tmp/semua/%04d.png"
+          done
+          ls /tmp/semua | wc -l
+      - name: Rakit video (subtitle, suara latar, VO, akhir)
+        if: ${{ inputs.rakit }}
+        run: |
+          mkdir -p /tmp/hasil
+          python -m video.$VIDEO.rakit --frame /tmp/semua --kerja /tmp/rakit --keluar "/tmp/hasil/${VIDEO}.mp4"
+      - name: Buat sampul
+        if: ${{ inputs.sampul }}
+        run: |
+          mkdir -p /tmp/hasil
+          python -m video.$VIDEO.sampul --mutu akhir --keluar "/tmp/hasil/${VIDEO}_sampul.png" 2>&1 | grep -v "degenerated triangle"
+      - name: Buat pratinjau kecil
+        run: |
+          if [ -f "/tmp/hasil/${VIDEO}.mp4" ]; then
+            python scripts/pratinjau.py --video "/tmp/hasil/${VIDEO}.mp4" --keluar "/tmp/pratinjau/$VIDEO"
+          else
+            python scripts/pratinjau.py --frame /tmp/semua --fps "${{ needs.siapkan.outputs.fps }}" --keluar "/tmp/pratinjau/$VIDEO"
+          fi
+          if [ -f "/tmp/hasil/${VIDEO}_sampul.png" ]; then
+            python -c "from PIL import Image; Image.open('/tmp/hasil/${VIDEO}_sampul.png').convert('RGB').resize((540,960)).save('/tmp/pratinjau/$VIDEO/sampul.jpg', quality=85)"
+          fi
+      - name: Simpan pratinjau ke cabang pratinjau
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for coba in 1 2 3 4 5; do
+            if git fetch -q origin pratinjau; then git checkout -q -f -B pratinjau FETCH_HEAD; else git checkout -q -f --orphan pratinjau && git rm -rf -q .; fi
+            git clean -fdq
+            rm -rf "$VIDEO" && cp -r "/tmp/pratinjau/$VIDEO" .
+            git add -A "$VIDEO"
+            git commit -q -m "Pratinjau $VIDEO dari ${GITHUB_SHA::7} (run ${GITHUB_RUN_ID})" || { echo "tidak ada yang baru"; break; }
+            git push -q origin pratinjau && break
+            sleep $(( coba * 5 ))
+          done
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.rakit || inputs.sampul }}
+        with:
+          name: ${{ inputs.video }}-video-dan-sampul
+          path: /tmp/hasil/
+          retention-days: 30
