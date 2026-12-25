@@ -20,6 +20,7 @@ from mathutils import Vector
 
 from arga import render as R, bahan as M, bentuk as B
 from arga import ekspresi_wajah as EW, cahaya_lembut as CL, cahaya_terang as CT, prop_tulisan as PT
+from arga import mulut_sinkron as MS
 from arga.gerak import _fcurves
 from tokoh import keluarga_cerah as KC, wajah_ekspresif as WE, wajah_hidup as WH, figuran as FG
 
@@ -27,6 +28,7 @@ from . import waktu as W
 from . import latar as LT
 from . import tokoh_baru as TB
 from . import pakaian as PK
+from . import vo_gabung as VG
 
 r = math.radians
 FPS = W.FPS
@@ -34,12 +36,13 @@ S = W.S
 AKHIR = W.AKHIR
 JAUH = (0.0, -200.0, -50.0)
 
-EW.EMOSI.setdefault("bicara", ("buka", "biasa", "a", 0.1))
-EW.EMOSI.setdefault("bicara_senang", ("senang", "naik", "e", 0.35))
-EW.EMOSI.setdefault("bicara_kaget", ("kaget", "naik", "o", 0.9))
-EW.EMOSI.setdefault("bicara_panik", ("kaget", "sedih", "e", 0.6))
-EW.EMOSI.setdefault("bicara_curiga", ("curiga", "curiga", "e", 0.0))
-EW.EMOSI.setdefault("bicara_ramah", ("buka", "naik", "e", 0.25))
+# emosi saat bicara: mulut diatur mulut_sinkron selama kalimat terdengar, di luar itu mulut emosi ini
+EW.EMOSI["bicara"] = ("buka", "biasa", "diam", 0.1)
+EW.EMOSI["bicara_senang"] = ("senang", "naik", "senyum", 0.35)
+EW.EMOSI["bicara_kaget"] = ("kaget", "naik", "kaget", 0.9)
+EW.EMOSI["bicara_panik"] = ("kaget", "sedih", "gelombang", 0.6)
+EW.EMOSI["bicara_curiga"] = ("curiga", "curiga", "miring", 0.0)
+EW.EMOSI["bicara_ramah"] = ("buka", "naik", "senyum", 0.25)
 EW.EMOSI.setdefault("kaku", ("buka", "naik", "gelombang", 0.45))
 EW.EMOSI.setdefault("nyengir", ("senang", "naik", "tawa", 0.4))
 EW.EMOSI.setdefault("tutup_hidung", ("sipit", "marah", "gelombang", -0.2))
@@ -97,11 +100,29 @@ class Blok:
                 t.badan.rotation_euler = (r(condong), 0, 0)
             else:
                 t.akar.location = JAUH
-            for ob, jalur in ((t.akar, "location"), (t.akar, "rotation_euler"), (t.kepala, "rotation_euler"),
+            for ob, jalur in ((t.akar, "location"), (t.akar, "rotation_euler"),
                               (t.bahu["R"], "rotation_euler"), (t.bahu["L"], "rotation_euler"), (t.badan, "rotation_euler")):
                 ob.keyframe_insert(jalur, frame=f0)
-        for ob in (t.akar, t.kepala, t.bahu["R"], t.bahu["L"], t.badan):
+        for ob in (t.akar, t.bahu["R"], t.bahu["L"], t.badan):
             _konstan(ob)
+        # kepala: arah dasar per shot + gerak hidup pelan (menoleh, mengangguk, miring) di dalam shot
+        rnd0 = random.Random(t.nama + "kepala")
+        fase = rnd0.uniform(0, 6.28)
+        for kode in urut:
+            f0, f1 = S[kode]
+            dasar = self.data.get(kode, (0, 0, 0, 0, (0, 0, 0)))[4]
+            titik = sorted(set(list(range(f0, f1 + 1, 6)) + [f1]))
+            for f in titik:
+                s_ = f / FPS
+                t.kepala.rotation_euler = (r(dasar[0] + 3.0 * math.sin(s_ * 1.1 + fase)),
+                                           r(dasar[1] + 2.0 * math.sin(s_ * 0.7 + fase * 1.3)),
+                                           r(dasar[2] + 6.0 * math.sin(s_ * 0.45 + fase)))
+                t.kepala.keyframe_insert("rotation_euler", frame=f)
+            # potongan shot: arah baru langsung di frame pertama, tanpa meluncur dari shot sebelumnya
+        for fc in _fcurves(t.kepala):
+            if fc.data_path == "rotation_euler":
+                for k in fc.keyframe_points:
+                    k.interpolation = "BEZIER"
         # napas: badan mengembang pelan sepanjang video
         rnd = random.Random(t.nama)
         fase = rnd.uniform(0, 6.28)
@@ -399,6 +420,11 @@ def bangun(folder, mutu="video"):
     for n, daftar in emosi.items():
         for kode, em in daftar:
             E[n].emosi(S[kode][0], em, durasi=2)
+    # mulut sinkron dengan VO tiap tokoh yang bicara di layar
+    suara = MS.Suara(str(VG.buat()))
+    for siapa, t0, t1, teks in W.UCAPAN:
+        if siapa in E:
+            E[siapa].bicara(MS.Ucapan(suara, siapa, t0, t1, teks, geser=0.0))
     for e in E.values():
         e.kedip_otomatis()
         e.tanam()
@@ -443,6 +469,9 @@ def bangun(folder, mutu="video"):
     def cam(kode, lok, sas, lensa, fokus=None, dorong=None):
         k = R.Kamera(f"kam_{kode}", lok, sas, lensa, fstop=2.0, fokus=fokus)
         f0, f1 = S[kode]
+        if dorong is None:
+            # dorong pelan sepanjang shot supaya gambar tidak diam
+            dorong = tuple(Vector(lok) + (Vector(sas) - Vector(lok)) * 0.05)
         if dorong:
             k.ke(f0, lokasi=lok)
             k.ke(f1, lokasi=dorong)

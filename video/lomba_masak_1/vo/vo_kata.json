@@ -1,0 +1,1266 @@
+{
+ "22": {
+  "file": "vo_22.mp3",
+  "durasi": 2.32,
+  "kata": [
+   {
+    "text": "Ini...",
+    "type": "word",
+    "start": 0,
+    "end": 0.88
+   },
+   {
+    "text": "tulisanku",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.64
+   },
+   {
+    "text": "sendiri.",
+    "type": "word",
+    "start": 1.68,
+    "end": 2.4
+   }
+  ],
+  "suara": "Angkasa - Natural, Expressive "
+ },
+ "23": {
+  "file": "vo_23.mp3",
+  "durasi": 3.52,
+  "kata": [
+   {
+    "text": "Padahal",
+    "type": "word",
+    "start": 0,
+    "end": 0.56
+   },
+   {
+    "text": "aku",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.96
+   },
+   {
+    "text": "yakin,",
+    "type": "word",
+    "start": 1,
+    "end": 1.84
+   },
+   {
+    "text": "aku",
+    "type": "word",
+    "start": 1.96,
+    "end": 2.08
+   },
+   {
+    "text": "tidak",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.32
+   },
+   {
+    "text": "pernah",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.72
+   },
+   {
+    "text": "menulisnya.",
+    "type": "word",
+    "start": 2.8,
+    "end": 3.6
+   }
+  ],
+  "suara": "Angkasa - Natural, Expressive "
+ },
+ "19": {
+  "file": "vo_19.mp3",
+  "durasi": 3.28,
+  "kata": [
+   {
+    "text": "Hurufnya",
+    "type": "word",
+    "start": 0,
+    "end": 0.4
+   },
+   {
+    "text": "besar-besar,",
+    "type": "word",
+    "start": 0.48,
+    "end": 1.52
+   },
+   {
+    "text": "huruf",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.84
+   },
+   {
+    "text": "R-nya",
+    "type": "word",
+    "start": 2,
+    "end": 2.32
+   },
+   {
+    "text": "terbalik.",
+    "type": "word",
+    "start": 2.4,
+    "end": 3.36
+   }
+  ],
+  "suara": "Angkasa - Natural, Expressive "
+ },
+ "1": {
+  "file": "vo_01.mp3",
+  "durasi": 6.16,
+  "kata": [
+   {
+    "text": "Pagi",
+    "type": "word",
+    "start": 0,
+    "end": 0.24
+   },
+   {
+    "text": "ini,",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.8
+   },
+   {
+    "text": "namaku",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.2
+   },
+   {
+    "text": "tertempel",
+    "type": "word",
+    "start": 1.32,
+    "end": 1.84
+   },
+   {
+    "text": "di",
+    "type": "word",
+    "start": 1.88,
+    "end": 1.92
+   },
+   {
+    "text": "papan",
+    "type": "word",
+    "start": 1.96,
+    "end": 2.24
+   },
+   {
+    "text": "pos",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.4
+   },
+   {
+    "text": "ronda,",
+    "type": "word",
+    "start": 2.44,
+    "end": 3.2
+   },
+   {
+    "text": "peserta",
+    "type": "word",
+    "start": 3.28,
+    "end": 3.6
+   },
+   {
+    "text": "nomor",
+    "type": "word",
+    "start": 3.68,
+    "end": 3.84
+   },
+   {
+    "text": "7",
+    "type": "word",
+    "start": 3.92,
+    "end": 4.28
+   },
+   {
+    "text": "lomba",
+    "type": "word",
+    "start": 4.4,
+    "end": 4.72
+   },
+   {
+    "text": "masak",
+    "type": "word",
+    "start": 4.8,
+    "end": 5.04
+   },
+   {
+    "text": "malam",
+    "type": "word",
+    "start": 5.12,
+    "end": 5.36
+   },
+   {
+    "text": "tahun",
+    "type": "word",
+    "start": 5.44,
+    "end": 5.68
+   },
+   {
+    "text": "baru.",
+    "type": "word",
+    "start": 5.76,
+    "end": 6.24
+   }
+  ],
+  "suara": "Angkasa - Natural, Expressive "
+ },
+ "3": {
+  "file": "vo_03.mp3",
+  "durasi": 3.44,
+  "kata": [
+   {
+    "text": "Masalahnya,",
+    "type": "word",
+    "start": 0,
+    "end": 1.12
+   },
+   {
+    "text": "aku",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.36
+   },
+   {
+    "text": "masak",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.68
+   },
+   {
+    "text": "mi",
+    "type": "word",
+    "start": 1.76,
+    "end": 1.84
+   },
+   {
+    "text": "instan",
+    "type": "word",
+    "start": 1.96,
+    "end": 2.16
+   },
+   {
+    "text": "saja",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.56
+   },
+   {
+    "text": "gosong.",
+    "type": "word",
+    "start": 2.64,
+    "end": 3.52
+   }
+  ],
+  "suara": "Angkasa - Natural, Expressive "
+ },
+ "4": {
+  "file": "vo_04.mp3",
+  "durasi": 4.32,
+  "kata": [
+   {
+    "text": "Selamat,",
+    "type": "word",
+    "start": 0,
+    "end": 0.52
+   },
+   {
+    "text": "Arga!",
+    "type": "word",
+    "start": 0.56,
+    "end": 1.12
+   },
+   {
+    "text": "Hadiah",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.6
+   },
+   {
+    "text": "juara",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.92
+   },
+   {
+    "text": "satunya",
+    "type": "word",
+    "start": 2.04,
+    "end": 2.48
+   },
+   {
+    "text": "kompor",
+    "type": "word",
+    "start": 2.64,
+    "end": 3.04
+   },
+   {
+    "text": "gas",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.36
+   },
+   {
+    "text": "dua",
+    "type": "word",
+    "start": 3.44,
+    "end": 3.6
+   },
+   {
+    "text": "tungku!",
+    "type": "word",
+    "start": 3.68,
+    "end": 4.4
+   }
+  ],
+  "suara": "Si Ulik - Casual Javanese"
+ },
+ "5": {
+  "file": "vo_05.mp3",
+  "durasi": 2.08,
+  "kata": [
+   {
+    "text": "Pak,",
+    "type": "word",
+    "start": 0,
+    "end": 0.48
+   },
+   {
+    "text": "saya",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.72
+   },
+   {
+    "text": "nggak",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.933
+   },
+   {
+    "text": "pernah",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.2
+   },
+   {
+    "text": "daftar.",
+    "type": "word",
+    "start": 1.32,
+    "end": 2.08
+   }
+  ],
+  "suara": "Angkasa - Natural, Expressive "
+ },
+ "6": {
+  "file": "vo_06.mp3",
+  "durasi": 5.28,
+  "kata": [
+   {
+    "text": "Formulirnya",
+    "type": "word",
+    "start": 0,
+    "end": 0.8
+   },
+   {
+    "text": "masuk",
+    "type": "word",
+    "start": 0.92,
+    "end": 1.12
+   },
+   {
+    "text": "kotak",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.52
+   },
+   {
+    "text": "surat",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.84
+   },
+   {
+    "text": "pos",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.08
+   },
+   {
+    "text": "ronda.",
+    "type": "word",
+    "start": 2.12,
+    "end": 2.8
+   },
+   {
+    "text": "Lengkap",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.44
+   },
+   {
+    "text": "dengan",
+    "type": "word",
+    "start": 3.52,
+    "end": 3.76
+   },
+   {
+    "text": "biaya",
+    "type": "word",
+    "start": 3.84,
+    "end": 4.16
+   },
+   {
+    "text": "pendaftarannya.",
+    "type": "word",
+    "start": 4.24,
+    "end": 5.28
+   }
+  ],
+  "suara": "Si Ulik - Casual Javanese"
+ },
+ "7": {
+  "file": "vo_07.mp3",
+  "durasi": 4.32,
+  "kata": [
+   {
+    "text": "Biayanya",
+    "type": "word",
+    "start": 0,
+    "end": 0.56
+   },
+   {
+    "text": "lima",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.76
+   },
+   {
+    "text": "belas",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.96
+   },
+   {
+    "text": "ribu,",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.76
+   },
+   {
+    "text": "dibayar",
+    "type": "word",
+    "start": 1.813,
+    "end": 2.16
+   },
+   {
+    "text": "pakai",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.4
+   },
+   {
+    "text": "tiga",
+    "type": "word",
+    "start": 2.48,
+    "end": 2.64
+   },
+   {
+    "text": "puluh",
+    "type": "word",
+    "start": 2.72,
+    "end": 2.88
+   },
+   {
+    "text": "koin",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.28
+   },
+   {
+    "text": "lima",
+    "type": "word",
+    "start": 3.36,
+    "end": 3.48
+   },
+   {
+    "text": "ratusan.",
+    "type": "word",
+    "start": 3.52,
+    "end": 4.4
+   }
+  ],
+  "suara": "Angkasa - Natural, Expressive "
+ },
+ "8": {
+  "file": "vo_08.mp3",
+  "durasi": 3.68,
+  "kata": [
+   {
+    "text": "Wah,",
+    "type": "word",
+    "start": 0,
+    "end": 0.72
+   },
+   {
+    "text": "saingan",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.2
+   },
+   {
+    "text": "baru.",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.84
+   },
+   {
+    "text": "Masak",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.48
+   },
+   {
+    "text": "apa",
+    "type": "word",
+    "start": 2.56,
+    "end": 2.8
+   },
+   {
+    "text": "nanti,",
+    "type": "word",
+    "start": 2.84,
+    "end": 3.067
+   },
+   {
+    "text": "Dik?",
+    "type": "word",
+    "start": 3.093,
+    "end": 3.68
+   }
+  ],
+  "suara": "Putri Maharani - Neutral and WItty"
+ },
+ "9": {
+  "file": "vo_09.mp3",
+  "durasi": 2,
+  "kata": [
+   {
+    "text": "Masak...",
+    "type": "word",
+    "start": 0,
+    "end": 1.2
+   },
+   {
+    "text": "air,",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.6
+   },
+   {
+    "text": "Bu.",
+    "type": "word",
+    "start": 1.68,
+    "end": 2.08
+   }
+  ],
+  "suara": "Angkasa - Natural, Expressive "
+ },
+ "10": {
+  "file": "vo_10.mp3",
+  "durasi": 4.4,
+  "kata": [
+   {
+    "text": "Pendaftarnya",
+    "type": "word",
+    "start": 0,
+    "end": 0.8
+   },
+   {
+    "text": "pasti",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.36
+   },
+   {
+    "text": "orang",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.6
+   },
+   {
+    "text": "rumah.",
+    "type": "word",
+    "start": 1.72,
+    "end": 2.08
+   },
+   {
+    "text": "Tersangka",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.8
+   },
+   {
+    "text": "pertama,",
+    "type": "word",
+    "start": 2.92,
+    "end": 3.52
+   },
+   {
+    "text": "Kak",
+    "type": "word",
+    "start": 3.6,
+    "end": 3.68
+   },
+   {
+    "text": "Nayla.",
+    "type": "word",
+    "start": 3.76,
+    "end": 4.48
+   }
+  ],
+  "suara": "Angkasa - Natural, Expressive "
+ },
+ "11": {
+  "file": "vo_11.mp3",
+  "durasi": 5.68,
+  "kata": [
+   {
+    "text": "Aku?",
+    "type": "word",
+    "start": 0,
+    "end": 0.56
+   },
+   {
+    "text": "Kalau",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.28
+   },
+   {
+    "text": "aku",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.6
+   },
+   {
+    "text": "yang",
+    "type": "word",
+    "start": 1.64,
+    "end": 1.68
+   },
+   {
+    "text": "daftarin,",
+    "type": "word",
+    "start": 1.76,
+    "end": 2.72
+   },
+   {
+    "text": "aku",
+    "type": "word",
+    "start": 2.84,
+    "end": 2.96
+   },
+   {
+    "text": "pasti",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.52
+   },
+   {
+    "text": "nunggu",
+    "type": "word",
+    "start": 3.6,
+    "end": 3.84
+   },
+   {
+    "text": "di",
+    "type": "word",
+    "start": 3.88,
+    "end": 3.92
+   },
+   {
+    "text": "dapur",
+    "type": "word",
+    "start": 4,
+    "end": 4.32
+   },
+   {
+    "text": "sambil",
+    "type": "word",
+    "start": 4.4,
+    "end": 4.64
+   },
+   {
+    "text": "bawa",
+    "type": "word",
+    "start": 4.72,
+    "end": 4.88
+   },
+   {
+    "text": "kamera.",
+    "type": "word",
+    "start": 4.92,
+    "end": 5.76
+   }
+  ],
+  "suara": "Shamalia - Youth Expressive Indonesian"
+ },
+ "12": {
+  "file": "vo_12.mp3",
+  "durasi": 3.2,
+  "kata": [
+   {
+    "text": "Masuk",
+    "type": "word",
+    "start": 0,
+    "end": 0.32
+   },
+   {
+    "text": "akal.",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.88
+   },
+   {
+    "text": "Tersangka",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.68
+   },
+   {
+    "text": "kedua,",
+    "type": "word",
+    "start": 1.8,
+    "end": 2.48
+   },
+   {
+    "text": "Abah.",
+    "type": "word",
+    "start": 2.56,
+    "end": 3.28
+   }
+  ],
+  "suara": "Angkasa - Natural, Expressive "
+ },
+ "13": {
+  "file": "vo_13.mp3",
+  "durasi": 5.92,
+  "kata": [
+   {
+    "text": "Abah",
+    "type": "word",
+    "start": 0,
+    "end": 0.32
+   },
+   {
+    "text": "juga",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.56
+   },
+   {
+    "text": "baru",
+    "type": "word",
+    "start": 0.68,
+    "end": 0.8
+   },
+   {
+    "text": "tahu.",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.36
+   },
+   {
+    "text": "Tapi",
+    "type": "word",
+    "start": 1.84,
+    "end": 2.16
+   },
+   {
+    "text": "Abah",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.56
+   },
+   {
+    "text": "siap",
+    "type": "word",
+    "start": 2.64,
+    "end": 2.96
+   },
+   {
+    "text": "jadi",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.12
+   },
+   {
+    "text": "pencicip.",
+    "type": "word",
+    "start": 3.2,
+    "end": 3.76
+   },
+   {
+    "text": "Asal",
+    "type": "word",
+    "start": 4,
+    "end": 4.4
+   },
+   {
+    "text": "jangan",
+    "type": "word",
+    "start": 4.48,
+    "end": 4.72
+   },
+   {
+    "text": "mi",
+    "type": "word",
+    "start": 4.76,
+    "end": 4.8
+   },
+   {
+    "text": "gosong",
+    "type": "word",
+    "start": 4.88,
+    "end": 5.28
+   },
+   {
+    "text": "lagi.",
+    "type": "word",
+    "start": 5.36,
+    "end": 6
+   }
+  ],
+  "suara": "Dewasko - Warm & Natural"
+ },
+ "14": {
+  "file": "vo_14.mp3",
+  "durasi": 4.64,
+  "kata": [
+   {
+    "text": "Tersangka",
+    "type": "word",
+    "start": 0,
+    "end": 0.4
+   },
+   {
+    "text": "ketiga,",
+    "type": "word",
+    "start": 0.52,
+    "end": 1.2
+   },
+   {
+    "text": "Bunda.",
+    "type": "word",
+    "start": 1.28,
+    "end": 2
+   },
+   {
+    "text": "Tapi",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.48
+   },
+   {
+    "text": "Bunda",
+    "type": "word",
+    "start": 2.52,
+    "end": 2.8
+   },
+   {
+    "text": "sedang",
+    "type": "word",
+    "start": 2.88,
+    "end": 3.04
+   },
+   {
+    "text": "sibuk",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.44
+   },
+   {
+    "text": "menyalakan",
+    "type": "word",
+    "start": 3.48,
+    "end": 3.84
+   },
+   {
+    "text": "kompor.",
+    "type": "word",
+    "start": 3.92,
+    "end": 4.72
+   }
+  ],
+  "suara": "Angkasa - Natural, Expressive "
+ },
+ "15": {
+  "file": "vo_15.mp3",
+  "durasi": 4.96,
+  "kata": [
+   {
+    "text": "Kompor",
+    "type": "word",
+    "start": 0,
+    "end": 0.32
+   },
+   {
+    "text": "Bunda",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.8
+   },
+   {
+    "text": "tinggal",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.12
+   },
+   {
+    "text": "satu",
+    "type": "word",
+    "start": 1.16,
+    "end": 1.36
+   },
+   {
+    "text": "tungku",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.84
+   },
+   {
+    "text": "yang",
+    "type": "word",
+    "start": 1.92,
+    "end": 2
+   },
+   {
+    "text": "mau",
+    "type": "word",
+    "start": 2.04,
+    "end": 2.12
+   },
+   {
+    "text": "menyala,",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.96
+   },
+   {
+    "text": "itu",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.28
+   },
+   {
+    "text": "pun",
+    "type": "word",
+    "start": 3.4,
+    "end": 3.52
+   },
+   {
+    "text": "harus",
+    "type": "word",
+    "start": 3.6,
+    "end": 3.76
+   },
+   {
+    "text": "dipancing",
+    "type": "word",
+    "start": 3.84,
+    "end": 4.24
+   },
+   {
+    "text": "korek.",
+    "type": "word",
+    "start": 4.32,
+    "end": 5.04
+   }
+  ],
+  "suara": "Angkasa - Natural, Expressive "
+ },
+ "16": {
+  "file": "vo_16.mp3",
+  "durasi": 3.52,
+  "kata": [
+   {
+    "text": "Ikut",
+    "type": "word",
+    "start": 0,
+    "end": 0.24
+   },
+   {
+    "text": "saja,",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.72
+   },
+   {
+    "text": "Ga.",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.12
+   },
+   {
+    "text": "Siapa",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.68
+   },
+   {
+    "text": "tahu",
+    "type": "word",
+    "start": 1.76,
+    "end": 2.16
+   },
+   {
+    "text": "kamu",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.48
+   },
+   {
+    "text": "berbakat.",
+    "type": "word",
+    "start": 2.56,
+    "end": 3.6
+   }
+  ],
+  "suara": "Dhea - Warm, Expressive and Clear"
+ },
+ "17": {
+  "file": "vo_17.mp3",
+  "durasi": 3.28,
+  "kata": [
+   {
+    "text": "Aku",
+    "type": "word",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "kembali",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.56
+   },
+   {
+    "text": "ke",
+    "type": "word",
+    "start": 0.6,
+    "end": 0.64
+   },
+   {
+    "text": "pos",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.88
+   },
+   {
+    "text": "ronda",
+    "type": "word",
+    "start": 0.92,
+    "end": 1.36
+   },
+   {
+    "text": "dan",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.68
+   },
+   {
+    "text": "minta",
+    "type": "word",
+    "start": 1.72,
+    "end": 2
+   },
+   {
+    "text": "melihat",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.4
+   },
+   {
+    "text": "formulirnya.",
+    "type": "word",
+    "start": 2.48,
+    "end": 3.36
+   }
+  ],
+  "suara": "Angkasa - Natural, Expressive "
+ },
+ "18": {
+  "file": "vo_18.mp3",
+  "durasi": 3.84,
+  "kata": [
+   {
+    "text": "Nih.",
+    "type": "word",
+    "start": 0,
+    "end": 0.4
+   },
+   {
+    "text": "Tulisannya",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.36
+   },
+   {
+    "text": "lucu,",
+    "type": "word",
+    "start": 1.4,
+    "end": 2.24
+   },
+   {
+    "text": "kayak",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.48
+   },
+   {
+    "text": "tulisan",
+    "type": "word",
+    "start": 2.52,
+    "end": 2.8
+   },
+   {
+    "text": "anak",
+    "type": "word",
+    "start": 2.88,
+    "end": 3.04
+   },
+   {
+    "text": "kecil.",
+    "type": "word",
+    "start": 3.16,
+    "end": 3.92
+   }
+  ],
+  "suara": "Si Ulik - Casual Javanese"
+ },
+ "20": {
+  "file": "vo_20.mp3",
+  "durasi": 3.12,
+  "kata": [
+   {
+    "text": "Dan",
+    "type": "word",
+    "start": 0,
+    "end": 0.24
+   },
+   {
+    "text": "di",
+    "type": "word",
+    "start": 0.28,
+    "end": 0.32
+   },
+   {
+    "text": "pojok",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.64
+   },
+   {
+    "text": "kanan",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.88
+   },
+   {
+    "text": "bawah,",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.6
+   },
+   {
+    "text": "ada",
+    "type": "word",
+    "start": 1.72,
+    "end": 1.84
+   },
+   {
+    "text": "gambar",
+    "type": "word",
+    "start": 2,
+    "end": 2.16
+   },
+   {
+    "text": "bintang",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.48
+   },
+   {
+    "text": "kecil.",
+    "type": "word",
+    "start": 2.56,
+    "end": 3.2
+   }
+  ],
+  "suara": "Angkasa - Natural, Expressive "
+ },
+ "21": {
+  "file": "vo_21.mp3",
+  "durasi": 3.52,
+  "kata": [
+   {
+    "text": "Dulu,",
+    "type": "word",
+    "start": 0,
+    "end": 0.64
+   },
+   {
+    "text": "aku",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.88
+   },
+   {
+    "text": "selalu",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.28
+   },
+   {
+    "text": "menggambar",
+    "type": "word",
+    "start": 1.333,
+    "end": 1.68
+   },
+   {
+    "text": "bintang",
+    "type": "word",
+    "start": 1.76,
+    "end": 2.16
+   },
+   {
+    "text": "di",
+    "type": "word",
+    "start": 2.2,
+    "end": 2.24
+   },
+   {
+    "text": "semua",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.72
+   },
+   {
+    "text": "tugasku.",
+    "type": "word",
+    "start": 2.8,
+    "end": 3.6
+   }
+  ],
+  "suara": "Angkasa - Natural, Expressive "
+ }
+}

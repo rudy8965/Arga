@@ -517,6 +517,7 @@ def tulisan_anak(folder, nama, baris, lebar_px=1200, tinggi_px=900, bintang=True
         y += int(tinggi_px * 0.18)
     if bintang:
         _bintang(d, lebar_px * 0.86, tinggi_px * 0.82, tinggi_px * 0.09, (250, 206, 40), (220, 160, 20))
+    Path(folder).mkdir(parents=True, exist_ok=True)
     p = Path(folder) / f"{nama}.png"
     im.save(p)
     return p
