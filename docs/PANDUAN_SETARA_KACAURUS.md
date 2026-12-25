@@ -32,3 +32,13 @@ Dipakai untuk setiap video Arga baru, bersama CLAUDE.md.
 - Pratinjau: job rakit membuat video 360x640 dan lembar gambar (`scripts/pratinjau.py`) di cabang `pratinjau`,
   folder `<video>/`. Claude memeriksanya lewat git fetch sebelum Xb mengunduh video besar.
 - Sampul: gambar dari `video/<nama>/sampul.py`, judul gaya tebal lewat `scripts/sampul_tebal.py`.
+
+## Ciri tambahan dari TikTok Kacaurus (25 Des 2026)
+
+Dilihat dari video Kacaurus "Utang Rp2.000 di Malam Natal" bagian 3.
+
+1. **Shot ditahan 4-7 detik.** Biarkan tokoh berakting dalam satu shot (menoleh, berkedip, mulut bergerak) dan jangan ganti kamera tiap 2 detik. Ganti shot hanya saat kejadian atau pembicara berganti.
+2. **Lebih banyak dialog tokoh.** Sebagian besar kalimat diucapkan tokoh, narator hanya sesekali untuk penghubung. Subtitle 1-3 kata pakai `scripts/hamparan.py`: `H.subtitle_tokoh(im, "Gantian", "abah")`; label nama dan warna teks khas tiap tokoh, narator `tokoh=None` putih tanpa label.
+3. **Dunia ramai.** Setiap latar luar rumah punya 2-5 figuran dari `tokoh/figuran.py` (`FG.buat`, lalu `FG.taruh_hidup` supaya kepala menoleh, badan bernapas dan mata berkedip). Figuran tetap dalam fokus, jangan diburamkan habis.
+4. **Prop bertulisan jelas.** Pakai `arga/prop_tulisan.py`: `PT.kertas` (tulisan tangan, font Patrick Hand), `PT.uang` (uang mainan, bukan tiruan uang asli), `PT.papan` (papan warung/RT). Maksimal 3 baris pendek supaya terbaca di layar HP.
+5. **Tanpa watermark.** Video Arga tidak memakai watermark akun (permintaan Xb 25 Des 2026).
