@@ -9,6 +9,10 @@ ke .blend untuk render cepat (scripts/siapkan_blend.py).
     from arga import cahaya_terang as CT
     CT.terapkan(sc)
     CT.terapkan(sc, eksposur=0.0, netral=0.5, fstop_min=4.0, isi=70)
+    CT.terapkan(sc, hemat=False)        # pantulan cahaya seperti cahaya_lembut (lebih lambat)
+
+hemat=True (bawaan, disetujui Xb 25 Des 2026): pantulan cahaya dikurangi (max 4, diffuse 2). Uji 24 Des di dua shot
+Stiker WA bagian 3: gambar hampir sama, render tiap frame 12-14% lebih cepat.
 """
 import bpy
 
@@ -44,7 +48,10 @@ def _rentang_kamera(sc):
     return hasil
 
 
-def terapkan(sc, eksposur=0.05, netral=0.65, isi=90.0, ukuran_isi=2.5, fstop_min=5.6, kali_fstop=3.0):
+def terapkan(sc, eksposur=0.05, netral=0.65, isi=90.0, ukuran_isi=2.5, fstop_min=5.6, kali_fstop=3.0, hemat=True):
+    if hemat:
+        sc.cycles.max_bounces = 4
+        sc.cycles.diffuse_bounces = 2
     sc.view_settings.exposure = eksposur
     sc.view_settings.gamma = 1.0
     for ob in bpy.data.objects:

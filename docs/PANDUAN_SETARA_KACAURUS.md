@@ -26,6 +26,7 @@ Dipakai untuk setiap video Arga baru, bersama CLAUDE.md.
 
 ## Produksi
 - VO dibuat Claude lewat konektor ElevenLabs dari naskah, tidak perlu rekaman dari Xb.
+- Cahaya hemat: `CT.terapkan(sc)` sudah memakai pantulan cahaya hemat (max 4, diffuse 2), 12-14% lebih cepat per frame.
 - Render: workflow video memanggil `.github/workflows/render-cepat.yml` (workflow_call). Adegan dibangun sekali
   (`scripts/siapkan_blend.py`), lalu tiap runner hanya membuka .blend dan merender (`scripts/render_blend.py`).
 - Pratinjau: job rakit membuat video 360x640 dan lembar gambar (`scripts/pratinjau.py`) di cabang `pratinjau`,
