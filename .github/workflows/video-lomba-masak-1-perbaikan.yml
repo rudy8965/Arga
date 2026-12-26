@@ -1,0 +1,146 @@
+name: Video Lomba Masak bagian 1 (perbaikan terang shot 14-16 dan 21)
+
+# Render ulang hanya frame shot dapur Bunda (14-16) dan kertas tugas (21) yang terlalu terang, lalu rakit lagi
+# dengan frame lain dari render pertama (run 51730847172, artifact potongan-*). Hasil: artifact
+# "lomba_masak_1-video-dan-sampul" baru di run ini dan pratinjau di cabang pratinjau/lomba_masak_1/.
+on:
+  push:
+    branches:
+      - claude/lomba-masak-1
+    paths:
+      - "video/lomba_masak_1/**"
+      - ".github/workflows/video-lomba-masak-1-perbaikan.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  VIDEO: lomba_masak_1
+  RUN_LAMA: "51730847172"
+
+jobs:
+  siapkan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Pasang Blender (bpy) dan pustaka
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1
+          pip install -q bpy==5.3.1 pillow numpy
+      - name: Bangun adegan sekali dan simpan .blend
+        run: python scripts/siapkan_blend.py "$VIDEO" --mutu akhir 2>&1 | grep -v "degenerated triangle"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adegan-blend
+          path: build/lomba_masak_1/
+          retention-days: 2
+          compression-level: 1
+
+  render:
+    needs: siapkan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        r: [{"dari": 1996, "sampai": 2025}, {"dari": 2026, "sampai": 2055}, {"dari": 2056, "sampai": 2085}, {"dari": 2086, "sampai": 2115}, {"dari": 2116, "sampai": 2145}, {"dari": 2146, "sampai": 2175}, {"dari": 2176, "sampai": 2205}, {"dari": 2206, "sampai": 2235}, {"dari": 2236, "sampai": 2265}, {"dari": 2266, "sampai": 2295}, {"dari": 2296, "sampai": 2325}, {"dari": 2326, "sampai": 2355}, {"dari": 2356, "sampai": 2385}, {"dari": 2386, "sampai": 2415}, {"dari": 2416, "sampai": 2445}, {"dari": 2446, "sampai": 2474}, {"dari": 2995, "sampai": 3028}, {"dari": 3029, "sampai": 3062}, {"dari": 3063, "sampai": 3096}, {"dari": 3097, "sampai": 3128}]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Pasang Blender (bpy)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1
+          pip install -q bpy==5.3.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: adegan-blend
+          path: build/lomba_masak_1/
+      - name: Render frame yang diperbaiki
+        run: python scripts/render_blend.py "build/$VIDEO/adegan.blend" --dari ${{ matrix.r.dari }} --sampai ${{ matrix.r.sampai }} --keluar /tmp/frame 2>&1 | grep -v "degenerated triangle"
+      - name: Jadikan potongan MP4
+        run: |
+          mkdir -p /tmp/potongan
+          nama=$(printf "ulang_%04d.mp4" ${{ matrix.r.dari }})
+          ffmpeg -y -loglevel error -framerate 30 -start_number ${{ matrix.r.dari }} -i "/tmp/frame/%04d.png" \
+            -c:v libx264 -pix_fmt yuv444p -crf 8 -preset medium "/tmp/potongan/$nama"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ulang-${{ matrix.r.dari }}
+          path: /tmp/potongan/
+          retention-days: 3
+
+  rakit:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Pasang Blender (bpy), ffmpeg dan pustaka
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1
+          pip install -q bpy==5.3.1 pillow numpy
+      - name: Ambil potongan render pertama
+        uses: actions/download-artifact@v4
+        with:
+          pattern: potongan-*
+          path: /tmp/lama
+          merge-multiple: true
+          run-id: ${{ env.RUN_LAMA }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Ambil potongan yang dirender ulang
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ulang-*
+          path: /tmp/baru
+          merge-multiple: true
+      - name: Urai potongan jadi frame (yang baru menimpa yang lama)
+        run: |
+          mkdir -p /tmp/semua
+          for p in /tmp/lama/bagian_*.mp4; do
+            dari=$(basename "$p" .mp4 | cut -d_ -f3 | sed 's/^0*//')
+            ffmpeg -y -loglevel error -i "$p" -start_number "$dari" "/tmp/semua/%04d.png"
+          done
+          for p in /tmp/baru/ulang_*.mp4; do
+            dari=$(basename "$p" .mp4 | cut -d_ -f2 | sed 's/^0*//')
+            ffmpeg -y -loglevel error -i "$p" -start_number "$dari" "/tmp/semua/%04d.png"
+          done
+          ls /tmp/semua | wc -l
+      - name: Rakit video (subtitle, suara latar, VO, akhir)
+        run: |
+          mkdir -p /tmp/hasil
+          python -m video.$VIDEO.rakit --frame /tmp/semua --kerja /tmp/rakit --keluar "/tmp/hasil/${VIDEO}.mp4"
+      - name: Buat sampul
+        run: python -m video.$VIDEO.sampul --mutu akhir --keluar "/tmp/hasil/${VIDEO}_sampul.png" 2>&1 | grep -v "degenerated triangle"
+      - name: Buat pratinjau kecil
+        run: |
+          python scripts/pratinjau.py --video "/tmp/hasil/${VIDEO}.mp4" --keluar "/tmp/pratinjau/$VIDEO"
+          python -c "from PIL import Image; Image.open('/tmp/hasil/${VIDEO}_sampul.png').convert('RGB').resize((540,960)).save('/tmp/pratinjau/$VIDEO/sampul.jpg', quality=85)"
+      - name: Simpan pratinjau ke cabang pratinjau
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for coba in 1 2 3 4 5; do
+            if git fetch -q origin pratinjau; then git checkout -q -f -B pratinjau FETCH_HEAD; else git checkout -q -f --orphan pratinjau && git rm -rf -q .; fi
+            git clean -fdq
+            rm -rf "$VIDEO" && cp -r "/tmp/pratinjau/$VIDEO" .
+            git add -A "$VIDEO"
+            git commit -q -m "Pratinjau $VIDEO perbaikan dari ${GITHUB_SHA::7} (run ${GITHUB_RUN_ID})" || { echo "tidak ada yang baru"; break; }
+            git push -q origin pratinjau && break
+            sleep $(( coba * 5 ))
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lomba_masak_1-video-dan-sampul
+          path: /tmp/hasil/
+          retention-days: 30

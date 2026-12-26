@@ -74,10 +74,10 @@ def _bangun(kerja, mutu):
     rt.bahu["R"].rotation_euler = (r(-40), 0, r(10))
     p = LT.tulisan_anak(kerja / "prop", "formulir_sampul", ["FORMULIR LOMBA", "NAMA: ARGA", "MASAK: NASI GORENG"])
     f = B.bidang("formulir_sampul", 0.36, 0.27, (0, 0, 0), (0, 0, 0), bahan=M.gambar("formulir_sampul", p, kasar=0.8), koleksi=kol_t)
-    f.parent = bpy.data.objects["arga_tangan_R"]
-    f.matrix_parent_inverse.identity()
-    f.location = (-0.2, -0.14, 0.2)
-    f.rotation_euler = (r(80), r(0), r(15))
+    bpy.context.view_layer.update()
+    hk = arga.kepala.matrix_world @ Vector((0, 0, 0))
+    f.location = hk + Vector((0.43, -0.5, -0.12))
+    f.rotation_euler = (0, r(-12), r(-8))
     bpy.context.view_layer.update()
     for t, em in ((arga, "kaget"), (rt, "tawa")):
         e = EW.Ekspresi(t, 1, 10, acak=3)
@@ -85,7 +85,7 @@ def _bangun(kerja, mutu):
         e.tanam()
     sc.frame_set(5)
     h = arga.kepala.matrix_world @ Vector((0, 0, 0.3))
-    k = R.Kamera("kam_sampul", tuple(h + Vector((0.25, -2.3, 0.2))), tuple(h + Vector((-0.15, 0, -0.05))), 30, fstop=2.0, fokus=arga.kepala)
+    k = R.Kamera("kam_sampul", tuple(h + Vector((0.25, -2.3, 0.2))), tuple(h + Vector((-0.05, 0, -0.05))), 27, fstop=2.0, fokus=arga.kepala)
     sc.camera = k.ob
     CT.terapkan(sc)
     return sc, (kol_t, kol_tt)

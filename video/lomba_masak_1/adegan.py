@@ -215,6 +215,9 @@ def pegang(ob, t, sisi, lokasi, rotasi, rentang_):
 
 
 # ------------------------------------------------------------------ bangun
+TURUN = {"3": -0.45, "14": -1.0, "15": -1.0, "16": -1.0, "21": -1.5}
+
+
 def bangun(folder, mutu="video"):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
@@ -529,10 +532,15 @@ def bangun(folder, mutu="video"):
     R.potong(sc, S["akhir"][0], kh)
 
     CT.terapkan(sc)
-    # kilas balik malam (shot 3): gambar sedikit lebih redup dan hangat
+    # pencahayaan per shot: kilas balik malam (shot 3) sedikit lebih redup; dapur Bunda (14-16) dan kertas tugas
+    # di meja (21) diturunkan supaya dinding putih dan kertas tidak terlalu terang
     vs = sc.view_settings
-    for f, nilai in ((1, vs.exposure), (S["3"][0], vs.exposure - 0.45), (S["3"][1] + 1, vs.exposure)):
-        vs.exposure = nilai
-        vs.keyframe_insert("exposure", frame=f)
+    dasar = vs.exposure
+    vs.keyframe_insert("exposure", frame=1)
+    for kode, geser in TURUN.items():
+        vs.exposure = dasar + geser
+        vs.keyframe_insert("exposure", frame=S[kode][0])
+        vs.exposure = dasar
+        vs.keyframe_insert("exposure", frame=S[kode][1] + 1)
     _konstan(sc)
     return sc
