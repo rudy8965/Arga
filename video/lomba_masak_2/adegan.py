@@ -25,6 +25,7 @@ from tokoh import keluarga_cerah as KC, wajah_ekspresif as WE
 from . import waktu as W
 from . import latar as LT
 from . import pakaian as PK
+from . import vo_gabung as VG
 
 r = math.radians
 FPS = W.FPS
@@ -392,8 +393,8 @@ def bangun(folder, mutu="video"):
     for n, daftar in emosi.items():
         for kode, em in daftar:
             E[n].emosi(S[kode][0], em, durasi=2)
-    if W.UCAPAN and W.VO_GABUNG.exists():
-        suara = MS.Suara(str(W.VO_GABUNG))
+    if W.UCAPAN:
+        suara = MS.Suara(str(VG.buat()))
         for siapa, t0, t1, teks in W.UCAPAN:
             if siapa in E:
                 E[siapa].bicara(MS.Ucapan(suara, siapa, t0, t1, teks, geser=0.0))

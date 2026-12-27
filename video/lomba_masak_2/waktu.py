@@ -73,40 +73,39 @@ def detik(f):
 
 
 def mulai_vo(kode):
-    return S[kode][0] + int(round(JEDA_AWAL * FPS))
+    """Detik video saat VO kalimat ini mulai."""
+    return detik(S[kode][0]) + JEDA_AWAL
 
 
-def _ucapan():
-    """(tokoh, frame mulai, frame selesai, teks) untuk tokoh yang bicara di layar (mulut sinkron)."""
-    hasil = []
-    for k, p, t in SHOT:
-        if p in (None, "-") or k not in KATA:
-            continue
-        m = mulai_vo(k)
-        hasil.append((p, m, m + int(round(KATA[k]["durasi"] * FPS)), t))
-    return hasil
-
-
-UCAPAN = _ucapan()
+# ucapan tokoh di layar (untuk mulut sinkron): (siapa, t0, t1, teks) dalam detik video
+UCAPAN = [(p, mulai_vo(k), mulai_vo(k) + KATA[k]["durasi"], t) for k, p, t in SHOT if p not in (None, "-") and k in KATA]
 
 
 def potongan_subtitle(maks_kata=3):
-    """Subtitle 1-3 kata dari waktu tiap kata VO: (frame mulai, frame selesai, teks, penutur)."""
+    """[(f0, f1, teks, penutur)]: subtitle 1-3 kata mengikuti waktu kata VO. penutur None = narator."""
     hasil = []
     for k, p, t in SHOT:
         if k not in KATA:
             continue
-        m = mulai_vo(k)
         kata = [w for w in KATA[k]["kata"] if w.get("type", "word") == "word"]
-        akhir_shot = S[k][1]
-        for i in range(0, len(kata), maks_kata):
-            g = kata[i:i + maks_kata]
-            f0 = m + int(round(g[0]["start"] * FPS))
-            f1 = m + int(round(g[-1]["end"] * FPS)) + 4
-            if i + maks_kata < len(kata):
-                f1 = min(f1, m + int(round(kata[i + maks_kata]["start"] * FPS)))
-            hasil.append((f0, min(f1, akhir_shot), " ".join(w["text"] for w in g), p))
-    return hasil
+        t0 = mulai_vo(k)
+        i = 0
+        while i < len(kata):
+            grup = [kata[i]]
+            while len(grup) < maks_kata and i + len(grup) < len(kata):
+                if grup[-1]["text"].rstrip().endswith((".", ",", "?", "!", "...")):
+                    break
+                grup.append(kata[i + len(grup)])
+            f0 = int(round((t0 + grup[0]["start"]) * FPS)) + 1
+            f1 = int(round((t0 + grup[-1]["end"]) * FPS)) + 1
+            teks = " ".join(w["text"] for w in grup).rstrip(",.")
+            hasil.append([f0, min(f1, S[k][1]), teks, None if p is None else p, S[k][1]])
+            i += len(grup)
+    # tiap potongan bertahan sampai potongan berikutnya (paling lama 0,6 detik setelah kata terakhir), tidak lewat shot
+    for j, h in enumerate(hasil):
+        nxt = hasil[j + 1][0] - 1 if j + 1 < len(hasil) else h[1] + 18
+        h[1] = min(max(h[1], min(nxt, h[1] + 18)), h[4])
+    return [tuple(h[:4]) for h in hasil]
 
 
 def tengah(kode, x=0.6):
