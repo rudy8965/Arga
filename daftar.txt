@@ -1,0 +1,5 @@
+higgs_chadwick1: 119 Hz (laki-laki), 3 kalimat
+higgs_smart1: 130 Hz (laki-laki), 3 kalimat
+higgs_smart2: 101 Hz (laki-laki), 3 kalimat
+higgs_smart3: 147 Hz (laki-laki), 3 kalimat
+higgs_smart4: 129 Hz (laki-laki), 3 kalimat
