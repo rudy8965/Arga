@@ -1,0 +1,62 @@
+name: Uji suara Higgs Audio (bukan ElevenLabs)
+# File uji 28 Des 2026: putaran kedua uji suara gratis laki-laki (Zonos dan LEMAS dinilai jelek oleh Xb).
+# Higgs Audio v2 di CPU: suara pilihan model (smart) dengan beberapa seed dan dua suara acuan bawaan (en_man, chadwick).
+# Hasil MP3 disimpan ke cabang hasil-uji-suara-2.
+on:
+  push:
+    paths: ["uji_suara/higgs_uji.sh", ".github/workflows/uji-suara-higgs.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  higgs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        coba: ["smart 1", "smart 2", "smart 3", "smart 4", "en_man 1", "chadwick 1"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kosongkan ruang disk dan tambah swap
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo swapoff -a || true
+          sudo fallocate -l 16G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile
+          free -h; df -h /
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.10"}
+      - name: Pasang Higgs Audio v2 (CPU)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          git clone --depth 1 https://github.com/boson-ai/higgs-audio /tmp/higgs
+          pip install -q torch torchaudio torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r /tmp/higgs/requirements.txt && pip install -q -e /tmp/higgs
+      - name: Buat suara
+        run: |
+          set -- ${{ matrix.coba }}
+          bash uji_suara/higgs_uji.sh /tmp/higgs "$1" "$2" /tmp/hasil
+          ls -la /tmp/hasil || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "higgs-${{ strategy.job-index }}", path: /tmp/hasil/}
+
+  kumpul:
+    needs: higgs
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/semua, merge-multiple: true}
+      - run: python uji_suara/kumpul.py /tmp/semua /tmp/contoh
+      - name: Simpan ke cabang hasil-uji-suara-2
+        run: |
+          cp uji_suara/kalimat.json /tmp/contoh/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan hasil-uji-suara-2 && git rm -rf -q . && git clean -fdq
+          cp -r /tmp/contoh/. . && git add -A && git commit -q -m "Hasil uji suara Higgs dari ${GITHUB_SHA::7}" && git push -q -f origin hasil-uji-suara-2

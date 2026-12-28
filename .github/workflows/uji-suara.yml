@@ -2,8 +2,6 @@ name: Uji suara gratis (bukan ElevenLabs)
 # File uji 28 Des 2026 (permintaan Xb: VO dibuat di GitHub, bukan ElevenLabs, fokus suara laki-laki).
 # Zonos v0.1 (Apache 2.0) delapan seed + LEMAS-TTS (CC BY 4.0); hasil MP3 disimpan ke cabang hasil-uji-suara.
 on:
-  push:
-    paths: ["uji_suara/**", ".github/workflows/uji-suara.yml"]
   workflow_dispatch:
 permissions:
   contents: write
