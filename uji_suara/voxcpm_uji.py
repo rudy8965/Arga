@@ -13,8 +13,10 @@ GAYA = {
 kode, keluar = sys.argv[1], Path(sys.argv[2]); keluar.mkdir(parents=True, exist_ok=True)
 kalimat = json.loads(Path("uji_suara/kalimat.json").read_text())
 model = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, optimize=False, device="cpu")
+import torch
 for k in kalimat:
+    torch.manual_seed(42)
     t = time.time()
-    wav = model.generate(text=f"({GAYA[kode]}){k['teks']}", cfg_value=2.0, inference_timesteps=10, seed=42)
+    wav = model.generate(text=f"({GAYA[kode]}){k['teks']}", cfg_value=2.0, inference_timesteps=10)
     sf.write(str(keluar / f"voxcpm_{kode}_{k['kode']}.wav"), wav, model.tts_model.sample_rate)
     print(kode, k["kode"], f"{time.time() - t:.0f} dtk", flush=True)
