@@ -1,0 +1,75 @@
+name: Uji suara gratis (bukan ElevenLabs)
+# File uji 28 Des 2026 (permintaan Xb: VO dibuat di GitHub, bukan ElevenLabs, fokus suara laki-laki).
+# Zonos v0.1 (Apache 2.0) delapan seed + LEMAS-TTS (CC BY 4.0); hasil MP3 disimpan ke cabang hasil-uji-suara.
+on:
+  push:
+    paths: ["uji_suara/**", ".github/workflows/uji-suara.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  zonos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Pasang Zonos (CPU)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "git+https://github.com/Zyphra/Zonos.git"
+      - name: Buat suara
+        run: python uji_suara/zonos_uji.py ${{ matrix.seed }} /tmp/hasil
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "zonos-${{ matrix.seed }}", path: /tmp/hasil/}
+
+  lemas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.10"}
+      - name: Pasang LEMAS-TTS (CPU)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+          git clone --depth 1 https://github.com/LEMAS-Project/LEMAS-TTS /tmp/lemas
+          cd /tmp/lemas
+          grep -v -e "extra-index-url" -e "onnxruntime-gpu" -e "bitsandbytes" -e "^torch" requirements.txt > /tmp/req.txt
+          pip install -q torch==2.3.1 torchaudio==2.3.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r /tmp/req.txt
+          pip install -q "huggingface_hub[cli]"
+          hf download LEMAS-Project/LEMAS-TTS --local-dir pretrained_models || huggingface-cli download LEMAS-Project/LEMAS-TTS --local-dir pretrained_models
+          find pretrained_models -maxdepth 3 | head -50
+      - name: Buat suara
+        run: PYTHONPATH=/tmp/lemas python uji_suara/lemas_uji.py /tmp/lemas /tmp/hasil
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: lemas, path: /tmp/hasil/}
+
+  kumpul:
+    needs: [zonos, lemas]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/semua, merge-multiple: true}
+      - run: python uji_suara/kumpul.py /tmp/semua /tmp/contoh
+      - name: Simpan ke cabang hasil-uji-suara
+        run: |
+          cp uji_suara/kalimat.json /tmp/contoh/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan hasil-uji-suara && git rm -rf -q . && git clean -fdq
+          cp -r /tmp/contoh/. . && git add -A && git commit -q -m "Hasil uji suara dari ${GITHUB_SHA::7}" && git push -q -f origin hasil-uji-suara
