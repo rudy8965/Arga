@@ -1,0 +1,4 @@
+voxcpm_d1: 158 Hz (laki-laki), 3 kalimat
+voxcpm_d2: 152 Hz (laki-laki), 3 kalimat
+voxcpm_d3: 137 Hz (laki-laki), 3 kalimat
+voxcpm_d4: 125 Hz (laki-laki), 3 kalimat
