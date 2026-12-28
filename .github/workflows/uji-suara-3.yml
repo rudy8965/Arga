@@ -1,0 +1,57 @@
+name: Uji suara putaran 3 (Voice Studio dan VoxCPM2)
+# File uji 28 Des 2026: contoh suara laki-laki dari Supertonic-3 (Voice Studio) dan VoxCPM2 untuk dipilih Xb.
+on:
+  push:
+    paths: [".github/workflows/uji-suara-3.yml", "uji_suara/supertonic_uji.py", "uji_suara/voxcpm_uji.py"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  supertonic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q supertonic==1.3.1 numpy
+      - run: python uji_suara/supertonic_uji.py /tmp/wav
+      - run: python uji_suara/kumpul.py /tmp/wav /tmp/contoh
+      - name: Simpan ke cabang hasil-uji-suara-3a
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan hasil-uji-suara-3a && git rm -rf -q . && git clean -fdq
+          cp -r /tmp/contoh/. . && git add -A && git commit -q -m "Hasil uji suara Supertonic" && git push -q -f origin hasil-uji-suara-3a
+  voxcpm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        suara: [d1, d2, d3, d4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Tambah swap
+        run: sudo fallocate -l 16G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 && sudo swapon /swap2
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q voxcpm soundfile numpy
+      - run: python uji_suara/voxcpm_uji.py ${{ matrix.suara }} /tmp/wav
+      - uses: actions/upload-artifact@v4
+        with: {name: "voxcpm-${{ matrix.suara }}", path: /tmp/wav}
+      - name: Simpan MP3 suara ini ke cabang hasil-uji-suara-3b
+        run: |
+          python uji_suara/kumpul.py /tmp/wav /tmp/contoh
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            rm -rf /tmp/h && git clone -q --branch hasil-uji-suara-3b "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/h 2>/dev/null \
+              || { mkdir -p /tmp/h && cd /tmp/h && git init -q -b hasil-uji-suara-3b && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; }
+            cd /tmp/h && cp /tmp/contoh/*.mp3 . && cp /tmp/contoh/daftar.txt "daftar_${{ matrix.suara }}.txt"
+            git add -A && git commit -q -m "Hasil uji suara VoxCPM2 ${{ matrix.suara }}" && git push -q origin hasil-uji-suara-3b && break
+            cd /; sleep $((RANDOM % 10 + 3))
+          done
