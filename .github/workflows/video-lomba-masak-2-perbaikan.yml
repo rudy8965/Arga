@@ -1,0 +1,79 @@
+name: Video Lomba Masak bagian 2 (perbaikan subtitle)
+
+# Rakit ulang saja, tanpa render ulang: subtitle yang terlalu lebar dipecah supaya tidak terpotong di tepi layar.
+# Frame diambil dari render pertama (run 52042389941, artifact potongan-*). Hasil: artifact
+# "lomba_masak_2-video-dan-sampul" baru di run ini dan pratinjau di cabang pratinjau/lomba_masak_2/.
+on:
+  push:
+    branches:
+      - claude/lomba-masak-2
+    paths:
+      - "video/lomba_masak_2/**"
+      - ".github/workflows/video-lomba-masak-2-perbaikan.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  VIDEO: lomba_masak_2
+  RUN_LAMA: "52042389941"
+
+jobs:
+  rakit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Pasang Blender (bpy), ffmpeg dan pustaka
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1
+          pip install -q bpy==5.3.1 pillow numpy
+      - name: Ambil potongan render pertama
+        uses: actions/download-artifact@v4
+        with:
+          pattern: potongan-*
+          path: /tmp/lama
+          merge-multiple: true
+          run-id: ${{ env.RUN_LAMA }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Urai potongan jadi frame 
+        run: |
+          mkdir -p /tmp/semua
+          for p in /tmp/lama/bagian_*.mp4; do
+            dari=$(basename "$p" .mp4 | cut -d_ -f3 | sed 's/^0*//')
+            ffmpeg -y -loglevel error -i "$p" -start_number "$dari" "/tmp/semua/%04d.png"
+          done
+          ls /tmp/semua | wc -l
+      - name: Rakit video (subtitle, suara latar, VO, akhir)
+        run: |
+          mkdir -p /tmp/hasil
+          python -m video.$VIDEO.rakit --frame /tmp/semua --kerja /tmp/rakit --keluar "/tmp/hasil/${VIDEO}.mp4"
+      - name: Buat sampul
+        run: python -m video.$VIDEO.sampul --mutu akhir --keluar "/tmp/hasil/${VIDEO}_sampul.png" 2>&1 | grep -v "degenerated triangle"
+      - name: Buat pratinjau kecil
+        run: |
+          python scripts/pratinjau.py --video "/tmp/hasil/${VIDEO}.mp4" --keluar "/tmp/pratinjau/$VIDEO"
+          python -c "from PIL import Image; Image.open('/tmp/hasil/${VIDEO}_sampul.png').convert('RGB').resize((540,960)).save('/tmp/pratinjau/$VIDEO/sampul.jpg', quality=85)"
+      - name: Simpan pratinjau ke cabang pratinjau
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for coba in 1 2 3 4 5; do
+            if git fetch -q origin pratinjau; then git checkout -q -f -B pratinjau FETCH_HEAD; else git checkout -q -f --orphan pratinjau && git rm -rf -q .; fi
+            git clean -fdq
+            rm -rf "$VIDEO" && cp -r "/tmp/pratinjau/$VIDEO" .
+            git add -A "$VIDEO"
+            git commit -q -m "Pratinjau $VIDEO perbaikan dari ${GITHUB_SHA::7} (run ${GITHUB_RUN_ID})" || { echo "tidak ada yang baru"; break; }
+            git push -q origin pratinjau && break
+            sleep $(( coba * 5 ))
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lomba_masak_2-video-dan-sampul
+          path: /tmp/hasil/
+          retention-days: 30

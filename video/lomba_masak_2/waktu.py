@@ -81,6 +81,15 @@ def mulai_vo(kode):
 UCAPAN = [(p, mulai_vo(k), mulai_vo(k) + KATA[k]["durasi"], t) for k, p, t in SHOT if p not in (None, "-") and k in KATA]
 
 
+def _lebar_subtitle(teks):
+    """Lebar subtitle (huruf besar, termasuk garis tepi) dibanding lebar layar, dengan huruf yang sama seperti hamparan.py."""
+    from PIL import ImageFont
+    w = 1080
+    uk = int(w * 0.085)
+    f = ImageFont.truetype(str(Path(__file__).resolve().parents[2] / "font" / "Oswald-Bold.woff"), uk)
+    return (f.getlength(teks.upper()) + 2 * max(3, uk // 8)) / w
+
+
 def potongan_subtitle(maks_kata=3):
     """[(f0, f1, teks, penutur)]: subtitle 1-3 kata mengikuti waktu kata VO. penutur None = narator."""
     hasil = []
@@ -94,6 +103,9 @@ def potongan_subtitle(maks_kata=3):
             grup = [kata[i]]
             while len(grup) < maks_kata and i + len(grup) < len(kata):
                 if grup[-1]["text"].rstrip().endswith((".", ",", "?", "!", "...")):
+                    break
+                # jangan sampai lebih lebar dari layar, supaya subtitle tidak terpotong di tepi
+                if _lebar_subtitle(" ".join(w["text"] for w in grup + [kata[i + len(grup)]])) > 0.9:
                     break
                 grup.append(kata[i + len(grup)])
             f0 = int(round((t0 + grup[0]["start"]) * FPS)) + 1
