@@ -1,0 +1,5 @@
+supertonic_M1: 134 Hz (laki-laki), 3 kalimat
+supertonic_M2: 86 Hz (laki-laki), 3 kalimat
+supertonic_M3: 102 Hz (laki-laki), 3 kalimat
+supertonic_M4: 120 Hz (laki-laki), 3 kalimat
+supertonic_M5: 87 Hz (laki-laki), 3 kalimat
