@@ -1,14 +1,11 @@
-"""Unduh Higgs Audio v2 versi awal (format yang cocok dengan kode repo boson-ai/higgs-audio).
-Konfigurasi tokenizer di Hugging Face sudah diganti ke format baru, jadi diambil revisi paling awal yang masih punya model.pth."""
+"""Unduh Higgs Audio v2 versi 2025 (format yang cocok dengan kode repo boson-ai/higgs-audio).
+Sejak April 2026 berkas di Hugging Face diganti ke format transformers, jadi diambil revisi terakhir sebelum 2026."""
+from datetime import datetime, timezone
 from huggingface_hub import HfApi, snapshot_download
-api = HfApi()
-for repo, tujuan, wajib in (("bosonai/higgs-audio-v2-tokenizer", "/tmp/higgs_tok", "model.pth"),
-                            ("bosonai/higgs-audio-v2-generation-3B-base", "/tmp/higgs_model", "config.json")):
-    komit = list(api.list_repo_commits(repo))   # terbaru dulu
-    for c in komit: print(repo, c.commit_id[:8], c.created_at, c.title)
-    pilih = None
-    for c in reversed(komit):                   # dari paling awal
-        if wajib in api.list_repo_files(repo, revision=c.commit_id):
-            pilih = c.commit_id; break
-    print("pakai", repo, pilih)
+api = HfApi(); batas = datetime(2026, 1, 1, tzinfo=timezone.utc)
+for repo, tujuan in (("bosonai/higgs-audio-v2-tokenizer", "/tmp/higgs_tok"), ("bosonai/higgs-audio-v2-generation-3B-base", "/tmp/higgs_model")):
+    komit = [c for c in api.list_repo_commits(repo) if c.created_at < batas]   # terbaru dulu
+    pilih = komit[0].commit_id
+    print("pakai", repo, pilih[:8], komit[0].created_at, komit[0].title)
     snapshot_download(repo, revision=pilih, local_dir=tujuan)
+    print(sorted(api.list_repo_files(repo, revision=pilih)))
