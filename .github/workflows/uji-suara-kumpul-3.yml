@@ -1,0 +1,25 @@
+name: Kumpulkan hasil uji suara VoxCPM2
+# File uji 28 Des 2026: mengumpulkan WAV VoxCPM2 dari artifact run uji putaran 3 (langkah simpan di sana gagal karena identitas git).
+on:
+  push:
+    paths: [".github/workflows/uji-suara-kumpul-3.yml"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  kumpul:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/semua, merge-multiple: true, pattern: "voxcpm-*", run-id: "52348221294", github-token: "${{ github.token }}"}
+      - run: python uji_suara/kumpul.py /tmp/semua /tmp/contoh
+      - name: Simpan ke cabang hasil-uji-suara-3b
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan hasil-uji-suara-3b && git rm -rf -q . && git clean -fdq
+          cp -r /tmp/contoh/. . && git add -A && git commit -q -m "Hasil uji suara VoxCPM2" && git push -q -f origin hasil-uji-suara-3b
