@@ -1,0 +1,26 @@
+name: Kumpulkan hasil uji suara Higgs
+# File uji 28 Des 2026: mengumpulkan MP3 yang sudah selesai dari run uji Higgs yang dihentikan (satu job macet saat pemasangan).
+on:
+  push:
+    paths: [".github/workflows/uji-suara-kumpul.yml"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  kumpul:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/semua, merge-multiple: true, run-id: "52341460343", github-token: "${{ github.token }}"}
+      - run: python uji_suara/kumpul.py /tmp/semua /tmp/contoh
+      - name: Simpan ke cabang hasil-uji-suara-2
+        run: |
+          cp uji_suara/kalimat.json /tmp/contoh/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan hasil-uji-suara-2 && git rm -rf -q . && git clean -fdq
+          cp -r /tmp/contoh/. . && git add -A && git commit -q -m "Hasil uji suara Higgs" && git push -q -f origin hasil-uji-suara-2
