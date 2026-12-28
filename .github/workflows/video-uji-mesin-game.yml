@@ -1,0 +1,14 @@
+name: Video uji mesin game
+# Klip uji mesin game (28 Des 2026). Jalan otomatis saat file mesin game atau klip uji berubah, atau lewat Run workflow.
+on:
+  push:
+    paths: ["mesin_game/**", "video/uji_mesin_game/**", ".github/workflows/render-mesin-game.yml", ".github/workflows/video-uji-mesin-game.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  video:
+    uses: ./.github/workflows/render-mesin-game.yml
+    with:
+      video: uji_mesin_game
+      bagian: "[0, 1]"

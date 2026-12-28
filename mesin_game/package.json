@@ -1,0 +1,12 @@
+{
+  "name": "mesin-game-arga",
+  "private": true,
+  "type": "module",
+  "description": "Mesin render gaya game (three.js di Chrome tanpa layar) untuk video Arga keluarga kotak",
+  "dependencies": {
+    "n8ao": "2.1.2",
+    "postprocessing": "6.39.6",
+    "puppeteer": "26.3.0",
+    "three": "0.188.0"
+  }
+}
