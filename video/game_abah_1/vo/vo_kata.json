@@ -1,0 +1,1178 @@
+{
+ "1": {
+  "file": "vo_01.mp3",
+  "durasi": 6.0,
+  "kata": [
+   {
+    "text": "Malam",
+    "type": "word",
+    "start": 0,
+    "end": 0.24
+   },
+   {
+    "text": "ini,",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.88
+   },
+   {
+    "text": "aku",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.2
+   },
+   {
+    "text": "dan",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.36
+   },
+   {
+    "text": "keluargaku",
+    "type": "word",
+    "start": 1.44,
+    "end": 2
+   },
+   {
+    "text": "tersedot",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.64
+   },
+   {
+    "text": "ke",
+    "type": "word",
+    "start": 2.68,
+    "end": 2.72
+   },
+   {
+    "text": "dalam",
+    "type": "word",
+    "start": 2.76,
+    "end": 2.96
+   },
+   {
+    "text": "game.",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.56
+   },
+   {
+    "text": "Nyawa",
+    "type": "word",
+    "start": 3.76,
+    "end": 4
+   },
+   {
+    "text": "kami",
+    "type": "word",
+    "start": 4.04,
+    "end": 4.24
+   },
+   {
+    "text": "masing-masing",
+    "type": "word",
+    "start": 4.32,
+    "end": 4.88
+   },
+   {
+    "text": "cuma",
+    "type": "word",
+    "start": 5.04,
+    "end": 5.2
+   },
+   {
+    "text": "tiga.",
+    "type": "word",
+    "start": 5.28,
+    "end": 6
+   }
+  ]
+ },
+ "2": {
+  "file": "vo_02.mp3",
+  "durasi": 5.6,
+  "kata": [
+   {
+    "text": "Gara-garanya",
+    "type": "word",
+    "start": 0,
+    "end": 0.72
+   },
+   {
+    "text": "kaset",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.12
+   },
+   {
+    "text": "game",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.28
+   },
+   {
+    "text": "tua",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.68
+   },
+   {
+    "text": "di",
+    "type": "word",
+    "start": 1.72,
+    "end": 1.76
+   },
+   {
+    "text": "laci",
+    "type": "word",
+    "start": 1.8,
+    "end": 2
+   },
+   {
+    "text": "meja",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.32
+   },
+   {
+    "text": "Abah,",
+    "type": "word",
+    "start": 2.44,
+    "end": 3.04
+   },
+   {
+    "text": "bertuliskan:",
+    "type": "word",
+    "start": 3.16,
+    "end": 3.84
+   },
+   {
+    "text": "jangan",
+    "type": "word",
+    "start": 4.24,
+    "end": 4.64
+   },
+   {
+    "text": "dimainkan.",
+    "type": "word",
+    "start": 4.72,
+    "end": 5.68
+   }
+  ]
+ },
+ "3": {
+  "file": "vo_03.mp3",
+  "durasi": 3.76,
+  "kata": [
+   {
+    "text": "Ga,",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.56
+   },
+   {
+    "text": "tulisannya",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.28
+   },
+   {
+    "text": "jelas.",
+    "type": "word",
+    "start": 1.36,
+    "end": 2.12
+   },
+   {
+    "text": "Jangan",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.72
+   },
+   {
+    "text": "dimainkan.",
+    "type": "word",
+    "start": 2.8,
+    "end": 3.76
+   }
+  ]
+ },
+ "4": {
+  "file": "vo_04.mp3",
+  "durasi": 3.36,
+  "kata": [
+   {
+    "text": "Justru",
+    "type": "word",
+    "start": 0.149,
+    "end": 0.56
+   },
+   {
+    "text": "itu,",
+    "type": "word",
+    "start": 0.64,
+    "end": 1.147
+   },
+   {
+    "text": "Kak.",
+    "type": "word",
+    "start": 1.173,
+    "end": 1.8
+   },
+   {
+    "text": "Aku",
+    "type": "word",
+    "start": 2,
+    "end": 2.16
+   },
+   {
+    "text": "jadi",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.4
+   },
+   {
+    "text": "penasaran.",
+    "type": "word",
+    "start": 2.48,
+    "end": 3.36
+   }
+  ]
+ },
+ "5": {
+  "file": "vo_05.mp3",
+  "durasi": 6.56,
+  "kata": [
+   {
+    "text": "Begitu",
+    "type": "word",
+    "start": 0,
+    "end": 0.32
+   },
+   {
+    "text": "kasetnya",
+    "type": "word",
+    "start": 0.36,
+    "end": 0.72
+   },
+   {
+    "text": "kupasang,",
+    "type": "word",
+    "start": 0.76,
+    "end": 1.6
+   },
+   {
+    "text": "TV",
+    "type": "word",
+    "start": 1.68,
+    "end": 2
+   },
+   {
+    "text": "menyala",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.32
+   },
+   {
+    "text": "sendiri.",
+    "type": "word",
+    "start": 2.44,
+    "end": 3.04
+   },
+   {
+    "text": "Muncul",
+    "type": "word",
+    "start": 3.28,
+    "end": 3.6
+   },
+   {
+    "text": "tulisan:",
+    "type": "word",
+    "start": 3.64,
+    "end": 4.48
+   },
+   {
+    "text": "pemain",
+    "type": "word",
+    "start": 4.52,
+    "end": 4.88
+   },
+   {
+    "text": "ditemukan,",
+    "type": "word",
+    "start": 4.92,
+    "end": 5.84
+   },
+   {
+    "text": "empat.",
+    "type": "word",
+    "start": 5.96,
+    "end": 6.56
+   }
+  ]
+ },
+ "6": {
+  "file": "vo_06.mp3",
+  "durasi": 2.24,
+  "kata": [
+   {
+    "text": "Siapa",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.56
+   },
+   {
+    "text": "yang",
+    "type": "word",
+    "start": 0.6,
+    "end": 0.64
+   },
+   {
+    "text": "menyalakan",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.12
+   },
+   {
+    "text": "konsol",
+    "type": "word",
+    "start": 1.16,
+    "end": 1.44
+   },
+   {
+    "text": "Abah?!",
+    "type": "word",
+    "start": 1.52,
+    "end": 2.08
+   }
+  ]
+ },
+ "7": {
+  "file": "vo_07.mp3",
+  "durasi": 3.68,
+  "kata": [
+   {
+    "text": "Terlambat.",
+    "type": "word",
+    "start": 0,
+    "end": 0.96
+   },
+   {
+    "text": "Cahaya",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.6
+   },
+   {
+    "text": "dari",
+    "type": "word",
+    "start": 1.653,
+    "end": 1.76
+   },
+   {
+    "text": "layar",
+    "type": "word",
+    "start": 1.84,
+    "end": 2.16
+   },
+   {
+    "text": "menarik",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.64
+   },
+   {
+    "text": "kami",
+    "type": "word",
+    "start": 2.72,
+    "end": 2.88
+   },
+   {
+    "text": "berempat.",
+    "type": "word",
+    "start": 2.96,
+    "end": 3.68
+   }
+  ]
+ },
+ "8": {
+  "file": "vo_08.mp3",
+  "durasi": 5.44,
+  "kata": [
+   {
+    "text": "Waktu",
+    "type": "word",
+    "start": 0,
+    "end": 0.32
+   },
+   {
+    "text": "membuka",
+    "type": "word",
+    "start": 0.36,
+    "end": 0.72
+   },
+   {
+    "text": "mata,",
+    "type": "word",
+    "start": 0.76,
+    "end": 1.44
+   },
+   {
+    "text": "kami",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.68
+   },
+   {
+    "text": "masih",
+    "type": "word",
+    "start": 1.76,
+    "end": 1.96
+   },
+   {
+    "text": "di",
+    "type": "word",
+    "start": 2,
+    "end": 2.08
+   },
+   {
+    "text": "ruang",
+    "type": "word",
+    "start": 2.12,
+    "end": 2.24
+   },
+   {
+    "text": "tamu.",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.96
+   },
+   {
+    "text": "Tapi",
+    "type": "word",
+    "start": 3.2,
+    "end": 3.6
+   },
+   {
+    "text": "semuanya",
+    "type": "word",
+    "start": 3.76,
+    "end": 4.16
+   },
+   {
+    "text": "jadi",
+    "type": "word",
+    "start": 4.28,
+    "end": 4.4
+   },
+   {
+    "text": "kotak-kotak.",
+    "type": "word",
+    "start": 4.453,
+    "end": 5.44
+   }
+  ]
+ },
+ "9": {
+  "file": "vo_09.mp3",
+  "durasi": 3.12,
+  "kata": [
+   {
+    "text": "Ga...",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.8
+   },
+   {
+    "text": "kenapa",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.44
+   },
+   {
+    "text": "tangan",
+    "type": "word",
+    "start": 1.48,
+    "end": 1.76
+   },
+   {
+    "text": "Bunda",
+    "type": "word",
+    "start": 1.8,
+    "end": 2.08
+   },
+   {
+    "text": "kotak?",
+    "type": "word",
+    "start": 2.16,
+    "end": 3.12
+   }
+  ]
+ },
+ "10": {
+  "file": "vo_10.mp3",
+  "durasi": 3.2,
+  "kata": [
+   {
+    "text": "Di",
+    "type": "word",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "atas",
+    "type": "word",
+    "start": 0.28,
+    "end": 0.4
+   },
+   {
+    "text": "kepala",
+    "type": "word",
+    "start": 0.44,
+    "end": 0.72
+   },
+   {
+    "text": "kami",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.12
+   },
+   {
+    "text": "melayang",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.68
+   },
+   {
+    "text": "tiga",
+    "type": "word",
+    "start": 1.84,
+    "end": 2.16
+   },
+   {
+    "text": "hati",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.44
+   },
+   {
+    "text": "merah.",
+    "type": "word",
+    "start": 2.48,
+    "end": 3.2
+   }
+  ]
+ },
+ "11": {
+  "file": "vo_11.mp3",
+  "durasi": 5.2,
+  "kata": [
+   {
+    "text": "Selamat",
+    "type": "word",
+    "start": 0,
+    "end": 0.32
+   },
+   {
+    "text": "datang.",
+    "type": "word",
+    "start": 0.4,
+    "end": 1.08
+   },
+   {
+    "text": "Selesaikan",
+    "type": "word",
+    "start": 1.28,
+    "end": 2
+   },
+   {
+    "text": "tujuh",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.36
+   },
+   {
+    "text": "level,",
+    "type": "word",
+    "start": 2.4,
+    "end": 3.28
+   },
+   {
+    "text": "sebelum",
+    "type": "word",
+    "start": 3.36,
+    "end": 3.84
+   },
+   {
+    "text": "matahari",
+    "type": "word",
+    "start": 3.92,
+    "end": 4.4
+   },
+   {
+    "text": "terbit.",
+    "type": "word",
+    "start": 4.48,
+    "end": 5.2
+   }
+  ]
+ },
+ "12": {
+  "file": "vo_12.mp3",
+  "durasi": 1.52,
+  "kata": [
+   {
+    "text": "Kalau",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.32
+   },
+   {
+    "text": "tidak",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.6
+   },
+   {
+    "text": "selesai?",
+    "type": "word",
+    "start": 0.64,
+    "end": 1.52
+   }
+  ]
+ },
+ "13": {
+  "file": "vo_13.mp3",
+  "durasi": 3.84,
+  "kata": [
+   {
+    "text": "Kalian",
+    "type": "word",
+    "start": 0,
+    "end": 0.48
+   },
+   {
+    "text": "tinggal",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.88
+   },
+   {
+    "text": "di",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.04
+   },
+   {
+    "text": "sini.",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.56
+   },
+   {
+    "text": "Selamanya.",
+    "type": "word",
+    "start": 2.8,
+    "end": 3.84
+   }
+  ]
+ },
+ "14": {
+  "file": "vo_14.mp3",
+  "durasi": 5.12,
+  "kata": [
+   {
+    "text": "Level",
+    "type": "word",
+    "start": 0,
+    "end": 0.24
+   },
+   {
+    "text": "satu,",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.72
+   },
+   {
+    "text": "Lantai",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.44
+   },
+   {
+    "text": "Panas.",
+    "type": "word",
+    "start": 1.52,
+    "end": 2.08
+   },
+   {
+    "text": "Lantai",
+    "type": "word",
+    "start": 2.56,
+    "end": 2.88
+   },
+   {
+    "text": "ruang",
+    "type": "word",
+    "start": 2.96,
+    "end": 3.12
+   },
+   {
+    "text": "tamu",
+    "type": "word",
+    "start": 3.2,
+    "end": 3.52
+   },
+   {
+    "text": "berubah",
+    "type": "word",
+    "start": 3.6,
+    "end": 4.08
+   },
+   {
+    "text": "jadi",
+    "type": "word",
+    "start": 4.2,
+    "end": 4.32
+   },
+   {
+    "text": "lava.",
+    "type": "word",
+    "start": 4.36,
+    "end": 5.12
+   }
+  ]
+ },
+ "15": {
+  "file": "vo_15.mp3",
+  "durasi": 1.76,
+  "kata": [
+   {
+    "text": "Naik",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.24
+   },
+   {
+    "text": "ke",
+    "type": "word",
+    "start": 0.28,
+    "end": 0.32
+   },
+   {
+    "text": "sofa!",
+    "type": "word",
+    "start": 0.44,
+    "end": 0.88
+   },
+   {
+    "text": "Cepat!",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.76
+   }
+  ]
+ },
+ "16": {
+  "file": "vo_16.mp3",
+  "durasi": 4.08,
+  "kata": [
+   {
+    "text": "Kami",
+    "type": "word",
+    "start": 0,
+    "end": 0.24
+   },
+   {
+    "text": "melompat",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.64
+   },
+   {
+    "text": "dari",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.88
+   },
+   {
+    "text": "sofa,",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.6
+   },
+   {
+    "text": "ke",
+    "type": "word",
+    "start": 1.64,
+    "end": 1.68
+   },
+   {
+    "text": "meja,",
+    "type": "word",
+    "start": 1.76,
+    "end": 2.4
+   },
+   {
+    "text": "ke",
+    "type": "word",
+    "start": 2.48,
+    "end": 2.507
+   },
+   {
+    "text": "rak",
+    "type": "word",
+    "start": 2.533,
+    "end": 2.64
+   },
+   {
+    "text": "sepatu",
+    "type": "word",
+    "start": 2.72,
+    "end": 3.12
+   },
+   {
+    "text": "yang",
+    "type": "word",
+    "start": 3.2,
+    "end": 3.28
+   },
+   {
+    "text": "melayang.",
+    "type": "word",
+    "start": 3.387,
+    "end": 4.08
+   }
+  ]
+ },
+ "17": {
+  "file": "vo_17.mp3",
+  "durasi": 3.52,
+  "kata": [
+   {
+    "text": "Gampang!",
+    "type": "word",
+    "start": 0.16,
+    "end": 1.16
+   },
+   {
+    "text": "Dulu",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.68
+   },
+   {
+    "text": "Abah",
+    "type": "word",
+    "start": 1.76,
+    "end": 2
+   },
+   {
+    "text": "juara",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.48
+   },
+   {
+    "text": "lompat",
+    "type": "word",
+    "start": 2.56,
+    "end": 2.8
+   },
+   {
+    "text": "karung!",
+    "type": "word",
+    "start": 2.88,
+    "end": 3.52
+   }
+  ]
+ },
+ "18": {
+  "file": "vo_18.mp3",
+  "durasi": 5.28,
+  "kata": [
+   {
+    "text": "Abah",
+    "type": "word",
+    "start": 0,
+    "end": 0.32
+   },
+   {
+    "text": "jatuh.",
+    "type": "word",
+    "start": 0.4,
+    "end": 1.04
+   },
+   {
+    "text": "Satu",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.68
+   },
+   {
+    "text": "hatinya",
+    "type": "word",
+    "start": 1.76,
+    "end": 2
+   },
+   {
+    "text": "pecah,",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.96
+   },
+   {
+    "text": "dan",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.12
+   },
+   {
+    "text": "Abah",
+    "type": "word",
+    "start": 3.2,
+    "end": 3.52
+   },
+   {
+    "text": "muncul",
+    "type": "word",
+    "start": 3.6,
+    "end": 3.92
+   },
+   {
+    "text": "lagi",
+    "type": "word",
+    "start": 4.04,
+    "end": 4.2
+   },
+   {
+    "text": "di",
+    "type": "word",
+    "start": 4.24,
+    "end": 4.32
+   },
+   {
+    "text": "bendera",
+    "type": "word",
+    "start": 4.4,
+    "end": 4.6
+   },
+   {
+    "text": "awal.",
+    "type": "word",
+    "start": 4.64,
+    "end": 5.28
+   }
+  ]
+ },
+ "19": {
+  "file": "vo_19.mp3",
+  "durasi": 2.48,
+  "kata": [
+   {
+    "text": "Itu",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.56
+   },
+   {
+    "text": "tadi",
+    "type": "word",
+    "start": 0.6,
+    "end": 0.96
+   },
+   {
+    "text": "pemanasan.",
+    "type": "word",
+    "start": 1.28,
+    "end": 2.48
+   }
+  ]
+ },
+ "20": {
+  "file": "vo_20.mp3",
+  "durasi": 5.04,
+  "kata": [
+   {
+    "text": "Bunda",
+    "type": "word",
+    "start": 0,
+    "end": 0.4
+   },
+   {
+    "text": "justru",
+    "type": "word",
+    "start": 0.44,
+    "end": 0.72
+   },
+   {
+    "text": "sampai",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.04
+   },
+   {
+    "text": "duluan",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.52
+   },
+   {
+    "text": "di",
+    "type": "word",
+    "start": 1.56,
+    "end": 1.6
+   },
+   {
+    "text": "pintu",
+    "type": "word",
+    "start": 1.64,
+    "end": 1.84
+   },
+   {
+    "text": "keluar.",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.52
+   },
+   {
+    "text": "Di",
+    "type": "word",
+    "start": 2.72,
+    "end": 2.8
+   },
+   {
+    "text": "sampingnya",
+    "type": "word",
+    "start": 2.88,
+    "end": 3.52
+   },
+   {
+    "text": "ada",
+    "type": "word",
+    "start": 3.64,
+    "end": 3.76
+   },
+   {
+    "text": "papan",
+    "type": "word",
+    "start": 3.84,
+    "end": 4
+   },
+   {
+    "text": "kayu",
+    "type": "word",
+    "start": 4.08,
+    "end": 4.24
+   },
+   {
+    "text": "kecil.",
+    "type": "word",
+    "start": 4.32,
+    "end": 5.04
+   }
+  ]
+ },
+ "21": {
+  "file": "vo_21.mp3",
+  "durasi": 4.8,
+  "kata": [
+   {
+    "text": "Tulisannya:",
+    "type": "word",
+    "start": 0,
+    "end": 0.88
+   },
+   {
+    "text": "Level",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.44
+   },
+   {
+    "text": "ini",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.76
+   },
+   {
+    "text": "dibuat",
+    "type": "word",
+    "start": 1.8,
+    "end": 2.16
+   },
+   {
+    "text": "oleh",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.4
+   },
+   {
+    "text": "Abah,",
+    "type": "word",
+    "start": 2.48,
+    "end": 3.2
+   },
+   {
+    "text": "umur",
+    "type": "word",
+    "start": 3.28,
+    "end": 3.6
+   },
+   {
+    "text": "dua",
+    "type": "word",
+    "start": 3.76,
+    "end": 3.88
+   },
+   {
+    "text": "belas",
+    "type": "word",
+    "start": 3.92,
+    "end": 4.08
+   },
+   {
+    "text": "tahun.",
+    "type": "word",
+    "start": 4.16,
+    "end": 4.8
+   }
+  ]
+ },
+ "22": {
+  "file": "vo_22.mp3",
+  "durasi": 2.48,
+  "kata": [
+   {
+    "text": "Abah...",
+    "type": "word",
+    "start": 0.206,
+    "end": 0.96
+   },
+   {
+    "text": "ini",
+    "type": "word",
+    "start": 1.08,
+    "end": 1.2
+   },
+   {
+    "text": "game",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.36
+   },
+   {
+    "text": "buatan",
+    "type": "word",
+    "start": 1.4,
+    "end": 1.68
+   },
+   {
+    "text": "Abah?",
+    "type": "word",
+    "start": 1.76,
+    "end": 2.48
+   }
+  ]
+ }
+}
