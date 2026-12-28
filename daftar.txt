@@ -1,0 +1,10 @@
+lemas_demo_es: 113 Hz (laki-laki), 3 kalimat
+lemas_demo_pt: 235 Hz (perempuan atau tidak jelas), 3 kalimat
+zonos_s1: 124 Hz (laki-laki), 3 kalimat
+zonos_s2: 117 Hz (laki-laki), 3 kalimat
+zonos_s3: 170 Hz (perempuan atau tidak jelas), 3 kalimat
+zonos_s4: 132 Hz (laki-laki), 3 kalimat
+zonos_s5: 128 Hz (laki-laki), 3 kalimat
+zonos_s6: 112 Hz (laki-laki), 3 kalimat
+zonos_s7: 123 Hz (laki-laki), 3 kalimat
+zonos_s8: 119 Hz (laki-laki), 3 kalimat
