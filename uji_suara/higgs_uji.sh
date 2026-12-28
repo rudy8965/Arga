@@ -11,7 +11,7 @@ for k in json.load(open(sys.argv[1])): print(f"{k['kode']}\t{k['teks']}")
 PY
 while IFS=$'\t' read -r kode teks; do
   mulai=$(date +%s)
-  ARG=(--transcript "$teks" --seed "$SEED" --device none --use_static_kv_cache 0 --temperature 0.3 --out_path "$KELUAR/higgs_${ACUAN}${SEED}_${kode}.wav")
+  ARG=(--model_path /tmp/higgs_model --audio_tokenizer /tmp/higgs_tok --transcript "$teks" --seed "$SEED" --device none --use_static_kv_cache 0 --temperature 0.3 --out_path "$KELUAR/higgs_${ACUAN}${SEED}_${kode}.wav")
   [ "$ACUAN" != "smart" ] && ARG+=(--ref_audio "$ACUAN")
   python examples/generation.py "${ARG[@]}" 2>&1 | tail -5
   echo "higgs $ACUAN $SEED $kode $(( $(date +%s) - mulai )) dtk"

@@ -4,7 +4,7 @@ name: Uji suara Higgs Audio (bukan ElevenLabs)
 # Hasil MP3 disimpan ke cabang hasil-uji-suara-2.
 on:
   push:
-    paths: ["uji_suara/higgs_uji.sh", ".github/workflows/uji-suara-higgs.yml"]
+    paths: ["uji_suara/higgs_*", ".github/workflows/uji-suara-higgs.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -32,6 +32,7 @@ jobs:
           git clone --depth 1 https://github.com/boson-ai/higgs-audio /tmp/higgs
           pip install -q torch torchaudio torchvision --index-url https://download.pytorch.org/whl/cpu
           pip install -q -r /tmp/higgs/requirements.txt && pip install -q -e /tmp/higgs
+          python uji_suara/higgs_unduh.py
       - name: Buat suara
         run: |
           set -- ${{ matrix.coba }}
