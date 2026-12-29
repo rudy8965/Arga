@@ -1,5 +1,5 @@
 """Rakit Aku Lahir Tanpa Sihir di Dunia Penyihir jadi MP4 1080x1920 (file baru 29 Des 2026):
-subtitle 1-3 kata (scripts/hamparan.py, narator tanpa label), VO narator rekaman Xb, suara latar buatan sendiri
+subtitle maks 3 kata, kecil, di tengah dalam batas aman (subtitle.py), VO narator rekaman Xb, suara latar buatan sendiri
 yang sinkron dengan kejadian tiap shot, lalu kartu penutup TAMAT. Tanpa watermark, tanpa langkah kaki,
 tanpa derak api.
 
@@ -14,6 +14,7 @@ AKAR = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(AKAR / "scripts"))
 import hamparan as H                     # noqa: E402
 from . import waktu as W                 # noqa: E402
+from . import subtitle as S              # noqa: E402
 
 UKURAN = (1080, 1920); SR = 48000
 F = {k: (a, b) for k, a, b in W.SHOT}
@@ -207,7 +208,7 @@ def main():
             im = Image.open(p).convert("RGB").resize(UKURAN) if p.exists() else (lalu.copy() if lalu else Image.new("RGB", UKURAN))
             lalu = im.copy()
             for f0, f1, teks in jadwal:
-                if f0 <= f <= f1: H.subtitle_tokoh(im, teks, None); break
+                if f0 <= f <= f1: S.tulis(im, teks); break
         else:
             im = kartu_penutup(lalu, (f - W.AKHIR) / tutup)
         im.save(kerja / "f" / f"{f:04d}.png")
