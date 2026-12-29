@@ -1,0 +1,122 @@
+name: Video Aku Lahir Tanpa Sihir
+# File baru 29 Des 2026. Render "Aku Lahir Tanpa Sihir di Dunia Penyihir" dengan mesin game (three.js, CPU),
+# 8 runner paralel, lalu rakit (subtitle, VO narator, suara latar, kartu BERSAMBUNG) dan sampul font Special Elite.
+# Hasil: artifact "tanpa_warna-video-dan-sampul" + pratinjau kecil di cabang "pratinjau" folder tanpa_warna/.
+on:
+  push:
+    paths: ["video/tanpa_warna/**", ".github/workflows/video-tanpa-warna.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  VIDEO: tanpa_warna
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        bagian: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    env:
+      JUMLAH: ${{ strategy.job-total }}
+      BAGIAN: ${{ matrix.bagian }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Pasang mesin game, ffmpeg dan pustaka
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q pillow numpy
+          cd mesin_game && npm install --no-audit --no-fund --legacy-peer-deps
+      - name: Data wajah (ekspresi, kedip, mulut)
+        run: python mesin_game/wajah_game.py "$VIDEO"
+      - name: Render bagian ini
+        run: |
+          AKHIR=$(python -c "import importlib; print(importlib.import_module('video.$VIDEO.waktu').AKHIR)")
+          FPS=$(python -c "import importlib; print(importlib.import_module('video.$VIDEO.waktu').FPS)")
+          per=$(( (AKHIR + JUMLAH - 1) / JUMLAH )); dari=$(( 1 + BAGIAN * per )); sampai=$(( dari + per - 1 ))
+          if [ "$sampai" -gt "$AKHIR" ]; then sampai=$AKHIR; fi
+          echo "bagian $BAGIAN: frame $dari sampai $sampai"
+          node mesin_game/render.mjs --video "$VIDEO" --dari "$dari" --sampai "$sampai" --keluar /tmp/frame --proses 2
+          mkdir -p /tmp/potongan
+          ffmpeg -y -loglevel error -framerate "$FPS" -start_number "$dari" -i "/tmp/frame/%04d.jpg" \
+            -c:v libx264 -pix_fmt yuv444p -crf 8 -preset medium "/tmp/potongan/$(printf 'bagian_%02d_%04d.mp4' "$BAGIAN" "$dari")"
+      - name: Sampul (hanya bagian 0)
+        if: ${{ matrix.bagian == 0 }}
+        run: node mesin_game/render.mjs --video "$VIDEO" --sampul /tmp/potongan/sampul
+      - uses: actions/upload-artifact@v4
+        with:
+          name: potongan-${{ matrix.bagian }}
+          path: /tmp/potongan/
+          retention-days: 3
+
+  rakit:
+    needs: render
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Pasang ffmpeg dan pustaka
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q pillow numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: potongan-*
+          path: /tmp/potongan
+          merge-multiple: true
+      - name: Urai potongan jadi frame
+        run: |
+          mkdir -p /tmp/semua
+          for p in /tmp/potongan/bagian_*.mp4; do
+            dari=$(basename "$p" .mp4 | cut -d_ -f3 | sed 's/^0*//')
+            ffmpeg -y -loglevel error -i "$p" -start_number "$dari" "/tmp/semua/%04d.png"
+          done
+          ls /tmp/semua | wc -l
+      - name: Rakit video (subtitle, suara latar, VO)
+        run: |
+          mkdir -p /tmp/hasil
+          python -m video.$VIDEO.rakit --frame /tmp/semua --kerja /tmp/rakit --keluar "/tmp/hasil/${VIDEO}.mp4"
+      - name: Judul sampul
+        run: |
+          mkdir -p /tmp/hasil
+          python -m video.tanpa_warna.sampul /tmp/potongan/sampul "/tmp/hasil/${VIDEO}_sampul.jpg"
+      - name: Pratinjau kecil
+        run: |
+          FPS=$(python -c "import importlib; print(importlib.import_module('video.$VIDEO.waktu').FPS)")
+          if [ -f "/tmp/hasil/${VIDEO}.mp4" ]; then
+            python scripts/pratinjau.py --video "/tmp/hasil/${VIDEO}.mp4" --keluar "/tmp/pratinjau/$VIDEO"
+          else
+            python scripts/pratinjau.py --frame /tmp/semua --fps "$FPS" --keluar "/tmp/pratinjau/$VIDEO"
+          fi
+          if [ -f "/tmp/hasil/${VIDEO}_sampul.jpg" ]; then
+            python -c "from PIL import Image; Image.open('/tmp/hasil/${VIDEO}_sampul.jpg').convert('RGB').resize((540,960)).save('/tmp/pratinjau/$VIDEO/sampul.jpg', quality=85)"
+          fi
+      - name: Simpan pratinjau ke cabang pratinjau
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for coba in 1 2 3 4 5; do
+            if git fetch -q origin pratinjau; then git checkout -q -f -B pratinjau FETCH_HEAD; else git checkout -q -f --orphan pratinjau && git rm -rf -q .; fi
+            git clean -fdq
+            rm -rf "$VIDEO" && cp -r "/tmp/pratinjau/$VIDEO" .
+            git add -A "$VIDEO"
+            git commit -q -m "Pratinjau $VIDEO dari ${GITHUB_SHA::7} (run ${GITHUB_RUN_ID})" || { echo "tidak ada yang baru"; break; }
+            git push -q origin pratinjau && break
+            sleep $(( coba * 5 ))
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tanpa_warna-video-dan-sampul
+          path: /tmp/hasil/
+          retention-days: 30
