@@ -1,0 +1,689 @@
+[
+ {
+  "no": 1,
+  "teks": "Di Kerajaan Argatoon, hanya kesatria yang boleh memegang senjata.",
+  "mulai": 0.0,
+  "selesai": 3.919,
+  "frasa": [
+   [
+    "Di Kerajaan Argatoon, hanya kesatria yang boleh memegang senjata.",
+    0.0,
+    3.919
+   ]
+  ]
+ },
+ {
+  "no": 2,
+  "teks": "Aku bukan kesatria. Aku cuma pembawa tombak untuk Panglima Wiratama.",
+  "mulai": 4.872,
+  "selesai": 9.655,
+  "frasa": [
+   [
+    "Aku bukan kesatria.",
+    4.872,
+    6.156
+   ],
+   [
+    "Aku cuma pembawa tombak untuk Panglima Wiratama.",
+    6.915,
+    9.655
+   ]
+  ]
+ },
+ {
+  "no": 3,
+  "teks": "Setiap pagi, aku melihat mereka berlatih. Setiap malam, aku berlatih sendiri dengan tongkat bambu.",
+  "mulai": 10.441,
+  "selesai": 16.351,
+  "frasa": [
+   [
+    "Setiap pagi, aku melihat mereka berlatih.",
+    10.441,
+    12.764
+   ],
+   [
+    "Setiap malam, aku berlatih sendiri dengan tongkat bambu.",
+    13.328,
+    16.351
+   ]
+  ]
+ },
+ {
+  "no": 4,
+  "teks": "Seribu ayunan. Setiap malam. Selama tiga tahun.",
+  "mulai": 16.989,
+  "selesai": 20.46,
+  "frasa": [
+   [
+    "Seribu ayunan.",
+    16.989,
+    17.878
+   ],
+   [
+    "Setiap malam.",
+    18.297,
+    19.084
+   ],
+   [
+    "Selama tiga tahun.",
+    19.084,
+    20.46
+   ]
+  ]
+ },
+ {
+  "no": 5,
+  "teks": "Tidak ada yang tahu. Dan tidak ada yang peduli.",
+  "mulai": 21.355,
+  "selesai": 23.619,
+  "frasa": [
+   [
+    "Tidak ada yang tahu.",
+    21.355,
+    22.119
+   ],
+   [
+    "Dan tidak ada yang peduli.",
+    22.644,
+    23.619
+   ]
+  ]
+ },
+ {
+  "no": 6,
+  "teks": "Sampai terompet perang berbunyi di Lembah Sembilan Kabut.",
+  "mulai": 24.848,
+  "selesai": 27.848,
+  "frasa": [
+   [
+    "Sampai terompet perang berbunyi di Lembah Sembilan Kabut.",
+    24.848,
+    27.848
+   ]
+  ]
+ },
+ {
+  "no": 7,
+  "teks": "Raja Kala Dursa datang bersama sepuluh ribu Prajurit Batu Hitam.",
+  "mulai": 28.416,
+  "selesai": 32.324,
+  "frasa": [
+   [
+    "Raja Kala Dursa datang bersama sepuluh ribu Prajurit Batu Hitam.",
+    28.416,
+    32.324
+   ]
+  ]
+ },
+ {
+  "no": 8,
+  "teks": "Dua pasukan bertemu di tengah lembah. DUARR.",
+  "mulai": 33.323,
+  "selesai": 36.223,
+  "frasa": [
+   [
+    "Dua pasukan bertemu di tengah lembah.",
+    33.323,
+    36.051
+   ],
+   [
+    "DUARR.",
+    36.051,
+    36.223
+   ]
+  ]
+ },
+ {
+  "no": 9,
+  "teks": "Tombak beradu dengan tombak. Perisai menghantam perisai.",
+  "mulai": 36.743,
+  "selesai": 40.348,
+  "frasa": [
+   [
+    "Tombak beradu dengan tombak.",
+    36.743,
+    38.299
+   ],
+   [
+    "Perisai menghantam perisai.",
+    38.864,
+    40.348
+   ]
+  ]
+ },
+ {
+  "no": 10,
+  "teks": "Panglima Wiratama menerjang paling depan, menjatuhkan tiga prajurit dalam satu putaran.",
+  "mulai": 41.051,
+  "selesai": 45.629,
+  "frasa": [
+   [
+    "Panglima Wiratama menerjang paling depan, menjatuhkan tiga prajurit dalam satu putaran.",
+    41.051,
+    45.629
+   ]
+  ]
+ },
+ {
+  "no": 11,
+  "teks": "Aku berlari di belakangnya, mengantar tombak baru setiap kali tombaknya patah.",
+  "mulai": 46.362,
+  "selesai": 50.332,
+  "frasa": [
+   [
+    "Aku berlari di belakangnya, mengantar tombak baru setiap kali tombaknya patah.",
+    46.362,
+    50.332
+   ]
+  ]
+ },
+ {
+  "no": 12,
+  "teks": "Lalu Raja Kala turun dari gajah batunya.",
+  "mulai": 51.284,
+  "selesai": 53.662,
+  "frasa": [
+   [
+    "Lalu Raja Kala turun dari gajah batunya.",
+    51.284,
+    53.662
+   ]
+  ]
+ },
+ {
+  "no": 13,
+  "teks": "Dia mengangkat gada hitam sebesar batang pohon.",
+  "mulai": 54.345,
+  "selesai": 58.142,
+  "frasa": [
+   [
+    "Dia mengangkat gada hitam sebesar batang pohon.",
+    54.345,
+    58.142
+   ]
+  ]
+ },
+ {
+  "no": 14,
+  "teks": "Satu pukulan. Perisai Panglima hancur.",
+  "mulai": 58.502,
+  "selesai": 59.721,
+  "frasa": [
+   [
+    "Satu pukulan.",
+    58.502,
+    58.971
+   ],
+   [
+    "Perisai Panglima hancur.",
+    58.971,
+    59.721
+   ]
+  ]
+ },
+ {
+  "no": 15,
+  "teks": "Dua pukulan. Panglima terlempar dan tidak bisa bangun.",
+  "mulai": 60.255,
+  "selesai": 63.332,
+  "frasa": [
+   [
+    "Dua pukulan.",
+    60.255,
+    60.979
+   ],
+   [
+    "Panglima terlempar dan tidak bisa bangun.",
+    60.979,
+    63.332
+   ]
+  ]
+ },
+ {
+  "no": 16,
+  "teks": "Satu per satu, kesatria terbaik kami jatuh.",
+  "mulai": 64.021,
+  "selesai": 67.289,
+  "frasa": [
+   [
+    "Satu per satu, kesatria terbaik kami jatuh.",
+    64.021,
+    67.289
+   ]
+  ]
+ },
+ {
+  "no": 17,
+  "teks": "Raja Kala berjalan ke arah Panglima, lalu mengangkat gadanya untuk pukulan terakhir.",
+  "mulai": 68.109,
+  "selesai": 72.284,
+  "frasa": [
+   [
+    "Raja Kala berjalan ke arah Panglima, lalu mengangkat gadanya untuk pukulan terakhir.",
+    68.109,
+    72.284
+   ]
+  ]
+ },
+ {
+  "no": 18,
+  "teks": "Tidak ada kesatria yang tersisa di dekatnya. Cuma aku.",
+  "mulai": 73.109,
+  "selesai": 76.459,
+  "frasa": [
+   [
+    "Tidak ada kesatria yang tersisa di dekatnya.",
+    73.109,
+    75.355
+   ],
+   [
+    "Cuma aku.",
+    75.909,
+    76.459
+   ]
+  ]
+ },
+ {
+  "no": 19,
+  "teks": "Aku mengambil tombak Panglima, tombak yang selama ini cuma boleh kubawa.",
+  "mulai": 77.573,
+  "selesai": 81.621,
+  "frasa": [
+   [
+    "Aku mengambil tombak Panglima, tombak yang selama ini cuma boleh kubawa.",
+    77.573,
+    81.621
+   ]
+  ]
+ },
+ {
+  "no": 20,
+  "teks": "Dan aku melompat ke depan gada itu. TRANG!",
+  "mulai": 82.066,
+  "selesai": 84.965,
+  "frasa": [
+   [
+    "Dan aku melompat ke depan gada itu.",
+    82.066,
+    83.963
+   ],
+   [
+    "TRANG!",
+    84.656,
+    84.965
+   ]
+  ]
+ },
+ {
+  "no": 21,
+  "teks": "Tanganku bergetar sampai ke bahu. Tapi tombaknya bertahan.",
+  "mulai": 85.534,
+  "selesai": 88.656,
+  "frasa": [
+   [
+    "Tanganku bergetar sampai ke bahu.",
+    85.534,
+    87.342
+   ],
+   [
+    "Tapi tombaknya bertahan.",
+    87.342,
+    88.656
+   ]
+  ]
+ },
+ {
+  "no": 22,
+  "teks": "Raja Kala tertawa. \"Pembawa tombak berani melawanku?\"",
+  "mulai": 89.299,
+  "selesai": 92.646,
+  "frasa": [
+   [
+    "Raja Kala tertawa.",
+    89.299,
+    90.278
+   ],
+   [
+    "\"Pembawa tombak berani melawanku?\"",
+    90.882,
+    92.646
+   ]
+  ]
+ },
+ {
+  "no": 23,
+  "teks": "Dia mengayun. Aku menunduk. Gadanya menghancurkan batu di belakangku.",
+  "mulai": 93.385,
+  "selesai": 97.265,
+  "frasa": [
+   [
+    "Dia mengayun.",
+    93.385,
+    93.938
+   ],
+   [
+    "Aku menunduk.",
+    94.366,
+    95.129
+   ],
+   [
+    "Gadanya menghancurkan batu di belakangku.",
+    95.129,
+    97.265
+   ]
+  ]
+ },
+ {
+  "no": 24,
+  "teks": "Dia mengayun lagi. Aku berguling, lalu menusuk ke arah lututnya.",
+  "mulai": 97.915,
+  "selesai": 101.106,
+  "frasa": [
+   [
+    "Dia mengayun lagi.",
+    97.915,
+    98.785
+   ],
+   [
+    "Aku berguling, lalu menusuk ke arah lututnya.",
+    98.785,
+    101.106
+   ]
+  ]
+ },
+ {
+  "no": 25,
+  "teks": "Tombakku cuma menggores zirahnya.",
+  "mulai": 101.761,
+  "selesai": 103.427,
+  "frasa": [
+   [
+    "Tombakku cuma menggores zirahnya.",
+    101.761,
+    103.427
+   ]
+  ]
+ },
+ {
+  "no": 26,
+  "teks": "Tiga tahun berlatih dengan bambu, dan zirahnya terlalu keras.",
+  "mulai": 104.009,
+  "selesai": 108.344,
+  "frasa": [
+   [
+    "Tiga tahun berlatih dengan bambu, dan zirahnya terlalu keras.",
+    104.009,
+    108.344
+   ]
+  ]
+ },
+ {
+  "no": 27,
+  "teks": "Pukulan berikutnya menghantam perisaiku. Aku terpental ke lumpur.",
+  "mulai": 109.233,
+  "selesai": 112.596,
+  "frasa": [
+   [
+    "Pukulan berikutnya menghantam perisaiku.",
+    109.233,
+    111.373
+   ],
+   [
+    "Aku terpental ke lumpur.",
+    111.373,
+    112.596
+   ]
+  ]
+ },
+ {
+  "no": 28,
+  "teks": "Tombakku terlepas. Pandanganku kabur.",
+  "mulai": 112.977,
+  "selesai": 115.264,
+  "frasa": [
+   [
+    "Tombakku terlepas.",
+    112.977,
+    114.12
+   ],
+   [
+    "Pandanganku kabur.",
+    114.12,
+    115.264
+   ]
+  ]
+ },
+ {
+  "no": 29,
+  "teks": "Di atasku, Raja Kala mengangkat gada untuk terakhir kalinya.",
+  "mulai": 115.984,
+  "selesai": 119.434,
+  "frasa": [
+   [
+    "Di atasku, Raja Kala mengangkat gada untuk terakhir kalinya.",
+    115.984,
+    119.434
+   ]
+  ]
+ },
+ {
+  "no": 30,
+  "teks": "Lalu aku ingat sesuatu. Setiap kali mengayun, dia selalu mengangkat lengan kanannya terlalu tinggi.",
+  "mulai": 120.304,
+  "selesai": 125.557,
+  "frasa": [
+   [
+    "Lalu aku ingat sesuatu.",
+    120.304,
+    121.361
+   ],
+   [
+    "Setiap kali mengayun, dia selalu mengangkat lengan kanannya terlalu tinggi.",
+    121.922,
+    125.557
+   ]
+  ]
+ },
+ {
+  "no": 31,
+  "teks": "Dan di bawah lengan zirahnya, ada celah selebar dua jari.",
+  "mulai": 126.327,
+  "selesai": 129.605,
+  "frasa": [
+   [
+    "Dan di bawah lengan zirahnya, ada celah selebar dua jari.",
+    126.327,
+    129.605
+   ]
+  ]
+ },
+ {
+  "no": 32,
+  "teks": "Gada itu turun. Aku berguling ke kiri, menyambar tombak dari lumpur.",
+  "mulai": 130.385,
+  "selesai": 134.043,
+  "frasa": [
+   [
+    "Gada itu turun.",
+    130.385,
+    131.085
+   ],
+   [
+    "Aku berguling ke kiri, menyambar tombak dari lumpur.",
+    131.524,
+    134.043
+   ]
+  ]
+ },
+ {
+  "no": 33,
+  "teks": "Seribu ayunan setiap malam, untuk satu tusukan ini.",
+  "mulai": 134.393,
+  "selesai": 137.852,
+  "frasa": [
+   [
+    "Seribu ayunan setiap malam, untuk satu tusukan ini.",
+    134.393,
+    137.852
+   ]
+  ]
+ },
+ {
+  "no": 34,
+  "teks": "Tepat ke celah itu. KRAK. Zirah hitamnya retak, dari lengan sampai ke dada.",
+  "mulai": 138.421,
+  "selesai": 145.47,
+  "frasa": [
+   [
+    "Tepat ke celah itu.",
+    138.421,
+    139.698
+   ],
+   [
+    "KRAK.",
+    139.698,
+    139.88
+   ],
+   [
+    "Zirah hitamnya retak, dari lengan sampai ke dada.",
+    140.715,
+    145.47
+   ]
+  ]
+ },
+ {
+  "no": 35,
+  "teks": "Raja Kala terhuyung. Gadanya jatuh dari tangannya.",
+  "mulai": 146.183,
+  "selesai": 149.859,
+  "frasa": [
+   [
+    "Raja Kala terhuyung.",
+    146.183,
+    147.349
+   ],
+   [
+    "Gadanya jatuh dari tangannya.",
+    147.972,
+    149.859
+   ]
+  ]
+ },
+ {
+  "no": 36,
+  "teks": "Retakan itu menjalar ke seluruh tubuhnya, dan batu hitamnya runtuh berkeping-keping.",
+  "mulai": 150.69,
+  "selesai": 156.449,
+  "frasa": [
+   [
+    "Retakan itu menjalar ke seluruh tubuhnya, dan batu hitamnya runtuh berkeping-keping.",
+    150.69,
+    156.449
+   ]
+  ]
+ },
+ {
+  "no": 37,
+  "teks": "Di seluruh lembah, Prajurit Batu Hitam berhenti bergerak, lalu runtuh seperti pasir.",
+  "mulai": 157.266,
+  "selesai": 163.367,
+  "frasa": [
+   [
+    "Di seluruh lembah, Prajurit Batu Hitam berhenti bergerak, lalu runtuh seperti pasir.",
+    157.266,
+    163.367
+   ]
+  ]
+ },
+ {
+  "no": 38,
+  "teks": "Lembah itu tiba-tiba sunyi.",
+  "mulai": 164.094,
+  "selesai": 165.732,
+  "frasa": [
+   [
+    "Lembah itu tiba-tiba sunyi.",
+    164.094,
+    165.732
+   ]
+  ]
+ },
+ {
+  "no": 39,
+  "teks": "Sepuluh ribu mata kini menatap ke arahku, anak pembawa tombak yang penuh lumpur.",
+  "mulai": 166.467,
+  "selesai": 172.706,
+  "frasa": [
+   [
+    "Sepuluh ribu mata kini menatap ke arahku, anak pembawa tombak yang penuh lumpur.",
+    166.467,
+    172.706
+   ]
+  ]
+ },
+ {
+  "no": 40,
+  "teks": "Panglima Wiratama berdiri dengan susah payah, dan memandangi tombaknya di tanganku.",
+  "mulai": 173.564,
+  "selesai": 179.185,
+  "frasa": [
+   [
+    "Panglima Wiratama berdiri dengan susah payah, dan memandangi tombaknya di tanganku.",
+    173.564,
+    179.185
+   ]
+  ]
+ },
+ {
+  "no": 41,
+  "teks": "Tapi dia tidak mengambilnya kembali.",
+  "mulai": 179.952,
+  "selesai": 181.527,
+  "frasa": [
+   [
+    "Tapi dia tidak mengambilnya kembali.",
+    179.952,
+    181.527
+   ]
+  ]
+ },
+ {
+  "no": 42,
+  "teks": "\"Mulai hari ini,\" katanya, \"tombak itu milikmu.\"",
+  "mulai": 182.393,
+  "selesai": 186.306,
+  "frasa": [
+   [
+    "\"Mulai hari ini,\" katanya, \"tombak itu milikmu.\"",
+    182.393,
+    186.306
+   ]
+  ]
+ },
+ {
+  "no": 43,
+  "teks": "Seluruh pasukan Argatoon mengangkat senjata ke langit, meneriakkan namaku.",
+  "mulai": 187.067,
+  "selesai": 191.907,
+  "frasa": [
+   [
+    "Seluruh pasukan Argatoon mengangkat senjata ke langit, meneriakkan namaku.",
+    187.067,
+    191.907
+   ]
+  ]
+ },
+ {
+  "no": 44,
+  "teks": "Anak yang dulu cuma membawa tombak, kini menjadi kesatria yang memegangnya.",
+  "mulai": 192.582,
+  "selesai": 198.17,
+  "frasa": [
+   [
+    "Anak yang dulu cuma membawa tombak, kini menjadi kesatria yang memegangnya.",
+    192.582,
+    198.17
+   ]
+  ]
+ }
+]

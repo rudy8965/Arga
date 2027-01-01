@@ -1,0 +1,49 @@
+# Storyboard: Aku Cuma Pembawa Tombak (47 shot, VO rekaman Xb 3:18)
+
+- s01 (5.1 dtk): Di Kerajaan Argatoon, hanya kesatria yang boleh memegang senjata.
+- s02 (2.0 dtk): Aku bukan kesatria.
+- s03 (3.5 dtk): Aku cuma pembawa tombak untuk Panglima Wiratama.
+- s04 (2.9 dtk): Setiap pagi, aku melihat mereka berlatih.
+- s05 (3.7 dtk): Setiap malam, aku berlatih sendiri dengan tongkat bambu.
+- s06 (4.4 dtk): Seribu ayunan. Setiap malam. Selama tiga tahun.
+- s07 (3.5 dtk): Tidak ada yang tahu. Dan tidak ada yang peduli.
+- s08 (3.6 dtk): Sampai terompet perang berbunyi di Lembah Sembilan Kabut.
+- s09 (4.9 dtk): Raja Kala Dursa datang bersama sepuluh ribu Prajurit Batu Hitam.
+- s10 (3.4 dtk): Dua pasukan bertemu di tengah lembah. DUARR.
+- s11 (4.3 dtk): Tombak beradu dengan tombak. Perisai menghantam perisai.
+- s12 (5.3 dtk): Panglima Wiratama menerjang paling depan, menjatuhkan tiga prajurit dalam satu putaran.
+- s13 (4.9 dtk): Aku berlari di belakangnya, mengantar tombak baru setiap kali tombaknya patah.
+- s14 (3.1 dtk): Lalu Raja Kala turun dari gajah batunya.
+- s15 (4.2 dtk): Dia mengangkat gada hitam sebesar batang pohon.
+- s16 (1.7 dtk): Satu pukulan. Perisai Panglima hancur.
+- s17 (3.8 dtk): Dua pukulan. Panglima terlempar dan tidak bisa bangun.
+- s18 (4.1 dtk): Satu per satu, kesatria terbaik kami jatuh.
+- s19 (5.0 dtk): Raja Kala berjalan ke arah Panglima, lalu mengangkat gadanya untuk pukulan terakhir.
+- s20 (4.5 dtk): Tidak ada kesatria yang tersisa di dekatnya. Cuma aku.
+- s21 (4.5 dtk): Aku mengambil tombak Panglima, tombak yang selama ini cuma boleh kubawa.
+- s22 (3.5 dtk): Dan aku melompat ke depan gada itu. TRANG!
+- s23 (3.7 dtk): Tanganku bergetar sampai ke bahu. Tapi tombaknya bertahan.
+- s24 (4.1 dtk): Raja Kala tertawa. "Pembawa tombak berani melawanku?"
+- s25 (4.5 dtk): Dia mengayun. Aku menunduk. Gadanya menghancurkan batu di belakangku.
+- s26 (3.8 dtk): Dia mengayun lagi. Aku berguling, lalu menusuk ke arah lututnya.
+- s27 (2.3 dtk): Tombakku cuma menggores zirahnya.
+- s28 (5.2 dtk): Tiga tahun berlatih dengan bambu, dan zirahnya terlalu keras.
+- s29 (3.8 dtk): Pukulan berikutnya menghantam perisaiku. Aku terpental ke lumpur.
+- s30 (3.0 dtk): Tombakku terlepas. Pandanganku kabur.
+- s31 (4.3 dtk): Di atasku, Raja Kala mengangkat gada untuk terakhir kalinya.
+- s32 (6.0 dtk): Lalu aku ingat sesuatu. Setiap kali mengayun, dia selalu mengangkat lengan kanannya terlalu tinggi.
+- s33 (4.1 dtk): Dan di bawah lengan zirahnya, ada celah selebar dua jari.
+- s34 (4.0 dtk): Gada itu turun. Aku berguling ke kiri, menyambar tombak dari lumpur.
+- s35 (4.0 dtk): Seribu ayunan setiap malam, untuk satu tusukan ini.
+- s36 (2.3 dtk): Tepat ke celah itu. KRAK.
+- s37 (5.5 dtk): Zirah hitamnya retak, dari lengan sampai ke dada.
+- s38 (4.5 dtk): Raja Kala terhuyung. Gadanya jatuh dari tangannya.
+- s39 (6.6 dtk): Retakan itu menjalar ke seluruh tubuhnya, dan batu hitamnya runtuh berkeping-keping.
+- s40 (6.8 dtk): Di seluruh lembah, Prajurit Batu Hitam berhenti bergerak, lalu runtuh seperti pasir.
+- s41 (2.4 dtk): Lembah itu tiba-tiba sunyi.
+- s42 (7.1 dtk): Sepuluh ribu mata kini menatap ke arahku, anak pembawa tombak yang penuh lumpur.
+- s43 (6.4 dtk): Panglima Wiratama berdiri dengan susah payah, dan memandangi tombaknya di tanganku.
+- s44 (2.4 dtk): Tapi dia tidak mengambilnya kembali.
+- s45 (4.7 dtk): "Mulai hari ini," katanya, "tombak itu milikmu."
+- s46 (5.5 dtk): Seluruh pasukan Argatoon mengangkat senjata ke langit, meneriakkan namaku.
+- s47 (7.3 dtk): Anak yang dulu cuma membawa tombak, kini menjadi kesatria yang memegangnya.
