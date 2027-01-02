@@ -1,5 +1,5 @@
 """Aku Cuma Pembawa Tombak (1 Jan 2027): 47 shot per frasa narasi, 30 fps.
-VO satu narator (rekaman Xb, vo/narator.wav, 3:18) mulai di detik OFFSET. shot.json: [kode, awal, akhir] dipakai juga
+VO satu narator (rekaman Xb naskah v2, vo/narator.wav, 3:03) mulai di detik OFFSET. shot.json: [kode, awal, akhir] dipakai juga
 oleh adegan_game.js. vo/kata.json: waktu tiap kata (dari jeda suara + suku kata per frasa) untuk subtitle."""
 import json
 from pathlib import Path
@@ -12,8 +12,8 @@ AKHIR = SHOT[-1][2]
 PENUTUP = 3.5          # detik kartu TAMAT
 KATA = json.loads((D / "vo" / "kata.json").read_text())
 VO = D / "vo" / "narator.wav"
-KHUSUS = {"s16": 0.55, "s22": 0.55, "s25": 0.7, "s29": 0.5, "s36": 0.8, "s39": 0.6, "s40": 0.6}
-STILL = {k: int(a + (b - a) * KHUSUS.get(k, 0.6)) for k, a, b in SHOT}
+KHUSUS = {}
+STILL = {s[0]: int(s[1] + (s[2] - s[1]) * KHUSUS.get(s[0], 0.6)) for s in SHOT}
 MAKS_HURUF = 17   # subtitle dipotong supaya tidak keluar tepi layar
 
 

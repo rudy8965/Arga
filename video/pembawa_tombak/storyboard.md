@@ -1,49 +1,57 @@
-# Storyboard: Aku Cuma Pembawa Tombak (47 shot, VO rekaman Xb 3:18)
+# Storyboard v2: Semua Anak Dipilih Senjata Pusaka, Aku Cuma Disuruh Membawakannya (naskah 2 Jan 2027)
 
-- s01 (5.1 dtk): Di Kerajaan Argatoon, hanya kesatria yang boleh memegang senjata.
-- s02 (2.0 dtk): Aku bukan kesatria.
-- s03 (3.5 dtk): Aku cuma pembawa tombak untuk Panglima Wiratama.
-- s04 (2.9 dtk): Setiap pagi, aku melihat mereka berlatih.
-- s05 (3.7 dtk): Setiap malam, aku berlatih sendiri dengan tongkat bambu.
-- s06 (4.4 dtk): Seribu ayunan. Setiap malam. Selama tiga tahun.
-- s07 (3.5 dtk): Tidak ada yang tahu. Dan tidak ada yang peduli.
-- s08 (3.6 dtk): Sampai terompet perang berbunyi di Lembah Sembilan Kabut.
-- s09 (4.9 dtk): Raja Kala Dursa datang bersama sepuluh ribu Prajurit Batu Hitam.
-- s10 (3.4 dtk): Dua pasukan bertemu di tengah lembah. DUARR.
-- s11 (4.3 dtk): Tombak beradu dengan tombak. Perisai menghantam perisai.
-- s12 (5.3 dtk): Panglima Wiratama menerjang paling depan, menjatuhkan tiga prajurit dalam satu putaran.
-- s13 (4.9 dtk): Aku berlari di belakangnya, mengantar tombak baru setiap kali tombaknya patah.
-- s14 (3.1 dtk): Lalu Raja Kala turun dari gajah batunya.
-- s15 (4.2 dtk): Dia mengangkat gada hitam sebesar batang pohon.
-- s16 (1.7 dtk): Satu pukulan. Perisai Panglima hancur.
-- s17 (3.8 dtk): Dua pukulan. Panglima terlempar dan tidak bisa bangun.
-- s18 (4.1 dtk): Satu per satu, kesatria terbaik kami jatuh.
-- s19 (5.0 dtk): Raja Kala berjalan ke arah Panglima, lalu mengangkat gadanya untuk pukulan terakhir.
-- s20 (4.5 dtk): Tidak ada kesatria yang tersisa di dekatnya. Cuma aku.
-- s21 (4.5 dtk): Aku mengambil tombak Panglima, tombak yang selama ini cuma boleh kubawa.
-- s22 (3.5 dtk): Dan aku melompat ke depan gada itu. TRANG!
-- s23 (3.7 dtk): Tanganku bergetar sampai ke bahu. Tapi tombaknya bertahan.
-- s24 (4.1 dtk): Raja Kala tertawa. "Pembawa tombak berani melawanku?"
-- s25 (4.5 dtk): Dia mengayun. Aku menunduk. Gadanya menghancurkan batu di belakangku.
-- s26 (3.8 dtk): Dia mengayun lagi. Aku berguling, lalu menusuk ke arah lututnya.
-- s27 (2.3 dtk): Tombakku cuma menggores zirahnya.
-- s28 (5.2 dtk): Tiga tahun berlatih dengan bambu, dan zirahnya terlalu keras.
-- s29 (3.8 dtk): Pukulan berikutnya menghantam perisaiku. Aku terpental ke lumpur.
-- s30 (3.0 dtk): Tombakku terlepas. Pandanganku kabur.
-- s31 (4.3 dtk): Di atasku, Raja Kala mengangkat gada untuk terakhir kalinya.
-- s32 (6.0 dtk): Lalu aku ingat sesuatu. Setiap kali mengayun, dia selalu mengangkat lengan kanannya terlalu tinggi.
-- s33 (4.1 dtk): Dan di bawah lengan zirahnya, ada celah selebar dua jari.
-- s34 (4.0 dtk): Gada itu turun. Aku berguling ke kiri, menyambar tombak dari lumpur.
-- s35 (4.0 dtk): Seribu ayunan setiap malam, untuk satu tusukan ini.
-- s36 (2.3 dtk): Tepat ke celah itu. KRAK.
-- s37 (5.5 dtk): Zirah hitamnya retak, dari lengan sampai ke dada.
-- s38 (4.5 dtk): Raja Kala terhuyung. Gadanya jatuh dari tangannya.
-- s39 (6.6 dtk): Retakan itu menjalar ke seluruh tubuhnya, dan batu hitamnya runtuh berkeping-keping.
-- s40 (6.8 dtk): Di seluruh lembah, Prajurit Batu Hitam berhenti bergerak, lalu runtuh seperti pasir.
-- s41 (2.4 dtk): Lembah itu tiba-tiba sunyi.
-- s42 (7.1 dtk): Sepuluh ribu mata kini menatap ke arahku, anak pembawa tombak yang penuh lumpur.
-- s43 (6.4 dtk): Panglima Wiratama berdiri dengan susah payah, dan memandangi tombaknya di tanganku.
-- s44 (2.4 dtk): Tapi dia tidak mengambilnya kembali.
-- s45 (4.7 dtk): "Mulai hari ini," katanya, "tombak itu milikmu."
-- s46 (5.5 dtk): Seluruh pasukan Argatoon mengangkat senjata ke langit, meneriakkan namaku.
-- s47 (7.3 dtk): Anak yang dulu cuma membawa tombak, kini menjadi kesatria yang memegangnya.
+Waktu dari VO rekaman Xb (3:03), dicocokkan lewat jeda suara dan suku kata. Kunci b.. = adegan baru, s.. = adegan versi pertama (dunia HD).
+
+- k01 [b01] baris 1, 4.5 dtk: Desa Argatoon dari atas: sawah berundak, sungai, joglo; tiap orang memegang alat yang bercahaya. Narasi: "Di dunia ini, setiap orang terikat pada satu senjata."
+- k02 [b02] baris 2, 3.2 dtk: Petani di sawah mengayun cangkul yang berdengung, tanah terbelah rapi. Narasi: "Petani membajak sawah dengan cangkul yang berdengung."
+- k03 [b03] baris 3, 3.8 dtk: Nelayan di perahu mengangkat tombak bercahaya, ikan melompat mendekat. Narasi: "Nelayan memanggil ikan dengan tombak yang bercahaya."
+- k04 [b04] baris 4, 4.1 dtk: Pandai besi menempa dengan palu bercahaya, percik emas, tungku menyala. Narasi: "Pandai besi menempa dengan palu yang tidak pernah panas."
+- k05 [b05] baris 5, 4.7 dtk: Barisan anak-anak berumur dua belas tahun di gerbang alun-alun. Narasi: "Dan setiap anak berumur dua belas tahun akan dipilih oleh senjatanya sendiri."
+- k06 [b06] baris 6, 7.0 dtk: Alun-alun upacara dari tinggi: ratusan senjata pusaka di atas tumpuan batu. Narasi: "Hari itu, di Alun-Alun Argatoon, seribu senjata pusaka dijajarkan di atas batu."
+- k07 [b07] baris 7, 4.5 dtk: Kamera menyusur deretan keris, tombak, pedang, busur, gada yang berpendar. Narasi: "Keris. Tombak. Pedang. Busur. Gada."
+- k08 [b08] baris 8, 4.2 dtk: Senjata-senjata terbang ke tangan anak-anak. Narasi: "Satu per satu, senjata itu terbang ke tangan pemiliknya."
+- k09 [b09] baris 9, 2.6 dtk: Anak pandai besi memegang pedang api. Narasi: "Anak pandai besi dipilih pedang api. Anak nelayan dipilih busur petir."
+- k10 [b10] baris 9, 2.7 dtk: Anak nelayan memegang busur petir. Narasi: "Anak nelayan dipilih busur petir."
+- k11 [b11] baris 10, 1.7 dtk: Arga melangkah maju ke tengah alun-alun. Narasi: "Lalu giliranku."
+- k12 [b12] baris 11, 3.1 dtk: Arga kecil dari belakang di depan lautan senjata. Narasi: "Aku berdiri di depan seribu senjata."
+- k13 [b13] baris 12, 3.4 dtk: Senjata di tumpuan diam, tidak bergetar sedikit pun. Narasi: "Dan tidak ada satu pun yang bergerak."
+- k14 [b14] baris 13, 1.6 dtk: Close-up wajah Arga, pucat. Narasi: "Tidak satu pun."
+- k15 [b15] baris 14, 3.0 dtk: Panglima Wiratama tertawa paling keras, kerumunan ikut tertawa. Narasi: "Panglima Wiratama tertawa paling keras."
+- k16 [b16] baris 15, 4.7 dtk: Panglima menunjuk ikatan tombak untuk Arga. Narasi: ""Anak tanpa senjata," katanya, "cukup jadi pembawa tombak.""
+- k17 [s03] baris 16, 3.9 dtk: Arga memikul ikatan tombak di belakang Panglima di barak. Narasi: "Sejak hari itu, aku memikul tombak milik orang lain."
+- k18 [b17] baris 17, 4.6 dtk: Kesatria menendang ikatan tombak, Arga jatuh ke lumpur. Narasi: "Mereka menendang ikatan tombak di punggungku, dan aku jatuh ke lumpur."
+- k19 [b18] baris 18, 4.5 dtk: Kesatria tertawa, Arga memungut tombak satu per satu. Narasi: "Mereka tertawa. Aku memungut tombak itu satu per satu."
+- k20 [s05] baris 19, 3.9 dtk: Malam di barak, Arga berlatih dengan bambu di bawah lampu minyak. Narasi: "Tapi setiap malam, aku berlatih sendiri dengan sebatang bambu."
+- k21 [s06] baris 20, 4.9 dtk: Close-up Arga menusuk, keringat, bulan. Narasi: "Seribu tusukan. Setiap malam. Selama tiga tahun."
+- k22 [s08] baris 21, 4.0 dtk: Peniup terompet di menara saat fajar, Lembah Sembilan Kabut. Narasi: "Sampai terompet perang berbunyi di Lembah Sembilan Kabut."
+- k23 [s09] baris 22, 4.7 dtk: Raja Kala Dursa di atas gajah batu muncul dari kabut. Narasi: "Raja Kala Dursa datang, raksasa batu setinggi tiga orang."
+- k24 [s10] baris 23, 3.7 dtk: Sepuluh ribu Prajurit Batu Hitam bertemu pasukan Argatoon. Narasi: "Di belakangnya, sepuluh ribu Prajurit Batu Hitam."
+- k25 [b19] baris 24, 4.2 dtk: Pedang api kesatria menghantam prajurit batu, apinya padam. Narasi: "Pedang api para kesatria menghantam mereka... dan padam."
+- k26 [b20] baris 25, 3.3 dtk: Panah petir menyambar prajurit batu lalu memantul. Narasi: "Panah petir menyambar... dan memantul."
+- k27 [s11] baris 26, 3.5 dtk: Bentrokan dekat: senjata pusaka beradu dengan batu hitam. Narasi: "Senjata pusaka tidak mempan melawan batu hitam."
+- k28 [s18] baris 27, 3.6 dtk: Kesatria jatuh satu per satu, raja di belakang. Narasi: "Satu per satu, kesatria terbaik kami jatuh."
+- k29 [s16] baris 28, 3.4 dtk: Gada menghancurkan perisai Panglima. Narasi: "Gada Raja Kala menghancurkan perisai Panglima Wiratama, dan melemparkannya ke tanah."
+- k30 [s17] baris 28, 2.2 dtk: Panglima terlempar ke tanah. Narasi: "dan melemparkannya ke tanah."
+- k31 [s19] baris 29, 3.3 dtk: Raja Kala mengangkat gada ke atas Panglima. Narasi: "Dia mengangkat gada untuk pukulan terakhir."
+- k32 [s20] baris 30, 3.3 dtk: Arga sendirian di tengah kesatria yang jatuh. Narasi: "Tidak ada yang tersisa di dekatnya. Cuma aku."
+- k33 [b21] baris 31, 1.7 dtk: Close-up Arga dari bawah, debu beterbangan. Narasi: "Si pembawa tombak."
+- k34 [s21] baris 32, 4.6 dtk: Arga memungut tombak Panglima. Narasi: "Aku mengambil tombak Panglima, dan melompat ke depan gada itu. TRANG!"
+- k35 [s22] baris 32, 0.9 dtk: Arga menahan gada dengan tombak, percik. Narasi: "TRANG!"
+- k36 [s24] baris 33, 4.6 dtk: Raja Kala tertawa dari dekat. Narasi: "Raja Kala tertawa. "Anak tanpa senjata berani melawanku?""
+- k37 [s25] baris 34, 4.6 dtk: Gada mengayun, Arga menunduk, batu di belakangnya hancur. Narasi: "Dia mengayun. Aku berguling. Batu di belakangku hancur."
+- k38 [s27] baris 35, 2.5 dtk: Ujung tombak menggores pelindung lutut raja. Narasi: "Tusukanku cuma menggores zirahnya, dan pukulan berikutnya melemparku ke lumpur."
+- k39 [s29] baris 35, 3.1 dtk: Arga terlempar ke lumpur. Narasi: "dan pukulan berikutnya melemparku ke lumpur."
+- k40 [s30] baris 36, 1.2 dtk: Arga telentang di lumpur. Narasi: "Lagi. Lumpur yang sama seperti tiga tahun lalu."
+- k41 [b22] baris 36, 3.2 dtk: Kilas balik: Arga kecil jatuh ke lumpur di barak. Narasi: "Lumpur yang sama seperti tiga tahun lalu."
+- k42 [s31] baris 37, 4.1 dtk: Dari tanah: raja mengangkat gada terakhir. Narasi: "Di atasku, Raja Kala mengangkat gadanya untuk terakhir kalinya."
+- k43 [s32] baris 38, 1.8 dtk: Lengan kanan raja terangkat tinggi. Narasi: "Lalu aku melihatnya. Celah selebar dua jari, di bawah lengannya."
+- k44 [s33] baris 38, 4.2 dtk: Celah menyala di bawah lengan zirah. Narasi: "Celah selebar dua jari, di bawah lengannya."
+- k45 [s35] baris 39, 4.5 dtk: Kilas balik latihan bambu malam. Narasi: "Seribu tusukan setiap malam, untuk satu tusukan ini."
+- k46 [s36] baris 40, 1.4 dtk: Tusukan tepat ke celah, kilatan. Narasi: "KRAK."
+- k47 [s37] baris 41, 3.1 dtk: Retakan menyala menjalar di dada raja. Narasi: "Retakan menyala menjalar ke seluruh tubuhnya, dan Raja Kala runtuh."
+- k48 [s39] baris 41, 1.9 dtk: Raja Kala runtuh jadi reruntuhan. Narasi: "dan Raja Kala runtuh."
+- k49 [s40] baris 42, 4.1 dtk: Prajurit batu di seluruh lembah runtuh jadi pasir. Narasi: "Sepuluh ribu Prajurit Batu Hitam ikut runtuh seperti pasir."
+- k50 [s43] baris 43, 3.0 dtk: Panglima menatap tombak di tangan Arga. Narasi: "Panglima Wiratama menatap tombaknya di tanganku. Lalu dia berlutut."
+- k51 [b23] baris 43, 1.8 dtk: Panglima berlutut di depan Arga. Narasi: "Lalu dia berlutut."
+- k52 [s42] baris 44, 5.1 dtk: Sepuluh ribu mata menatap Arga. Narasi: "Mereka bilang aku cuma pembawa tombak. Mereka benar."
+- k53 [s47] baris 45, 4.2 dtk: Arga mengangkat tombak di atas reruntuhan saat senja, pasukan bersorak. Narasi: "Tapi hari itu, tombak yang kubawa menyelamatkan Argatoon."

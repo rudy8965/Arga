@@ -44,7 +44,7 @@ jobs:
           per=$(( (AKHIR + JUMLAH - 1) / JUMLAH )); dari=$(( 1 + BAGIAN * per )); sampai=$(( dari + per - 1 ))
           if [ "$sampai" -gt "$AKHIR" ]; then sampai=$AKHIR; fi
           echo "bagian $BAGIAN: frame $dari sampai $sampai"
-          node mesin_game/render.mjs --video "$VIDEO" --dari "$dari" --sampai "$sampai" --keluar /tmp/frame --proses 2
+          node mesin_game/render.mjs --video "$VIDEO" --dari "$dari" --sampai "$sampai" --keluar /tmp/frame --proses 2 --w 1440 --h 2560
           mkdir -p /tmp/potongan
           ffmpeg -y -loglevel error -framerate "$FPS" -start_number "$dari" -i "/tmp/frame/%04d.jpg" \
             -c:v libx264 -pix_fmt yuv444p -crf 8 -preset medium "/tmp/potongan/$(printf 'bagian_%02d_%04d.mp4' "$BAGIAN" "$dari")"

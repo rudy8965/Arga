@@ -36,7 +36,7 @@ def buat(d, keluar):
         dr = ImageDraw.Draw(im); dr.text((W / 2, y), t, font=f, fill=warna, anchor="ma", stroke_width=5, stroke_fill=GELAP)
         y += int(uk * 1.08)
     fk = ImageFont.truetype(FONT, 50)
-    dr.text((W / 2, y + 14), "sampai aku melawan rajanya...", font=fk, fill=(255, 255, 255), anchor="ma", stroke_width=3, stroke_fill=GELAP)
+    dr.text((W / 2, y + 14), "sepuluh ribu batu lawan satu tombak", font=fk, fill=(255, 255, 255), anchor="ma", stroke_width=3, stroke_fill=GELAP)
     im.save(keluar, quality=92)
     print("sampul:", keluar)
 

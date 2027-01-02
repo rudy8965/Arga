@@ -17,7 +17,7 @@ from . import waktu as W                 # noqa: E402
 from . import subtitle as S              # noqa: E402
 
 UKURAN = (1080, 1920); SR = 48000
-F = {k: (a, b) for k, a, b in W.SHOT}
+F = {s[3]: (s[1], s[2]) for s in W.SHOT}
 FONT_SE = str(AKAR / "font" / "LuckiestGuy-Regular.ttf")
 rng = np.random.default_rng(101)
 
@@ -190,46 +190,53 @@ def suara_latar(detik):
     PELOG = (294, 311, 349, 415, 440, 523, 587)
     # latar nada: tenang di barak, tegang di medan perang, gelap saat Arga jatuh, terang di akhir
     TENANG = ((146.8, .025), (220, .02)); TEGANG = ((110, .03), (116.5, .02), (164.8, .02)); GELAP = ((98, .035), (103.8, .025)); TERANG = ((146.8, .03), (185, .025), (220, .025), (293.7, .02))
-    bagian = [(0, s("s08"), TENANG), (s("s08"), s("s29"), TEGANG), (s("s29"), s("s36"), GELAP), (s("s36"), s("s41"), TEGANG), (s("s41"), detik, TERANG)]
+    bagian = [(0, s("b17"), TENANG), (s("b17"), s("s05"), GELAP), (s("s05"), s("s08"), TENANG), (s("s08"), s("s29"), TEGANG), (s("s29"), s("s35"), GELAP), (s("s35"), s("s43"), TEGANG), (s("s43"), detik, TERANG)]
     for a, b, nd in bagian:
         i0, i1 = int(a * SR), int(b * SR); tt = t[i0:i1]; env = np.clip(np.minimum(1, (tt - a) / 1.0) * np.minimum(1, (b - tt) / 1.0 + 0.0001), 0, 1)
         for fr, amp in nd: x[i0:i1] += np.sin(2 * np.pi * fr * tt + np.sin(tt * 0.3) * 0.4) * amp * env
-    # gamelan pelan di barak dan di akhir
-    for a, b in ((0, s("s08")), (s("s42"), detik)):
+    # gamelan pelan di desa dan upacara, dan di akhir
+    for a, b in ((0, s("b12")), (s("s42"), detik)):
         for i, c in enumerate(np.arange(a + 0.4, b - 0.5, 0.75)): tempel(x, bonang(PELOG[(i * 3) % 7], 0.035), c)
+    # senjata desa: cangkul berdengung, air, palu berdenting
+    tempel(x, desis(s("b02", 1) - s("b02"), 0.025, 3), s("b02")); tempel(x, wus(0.5, 0.05), s("b03", 0.3))
+    for p in (0.2, 0.45, 0.7): tempel(x, dentang(2400, 0.5, 0.18), s("b04", p))
+    # seribu senjata, terbang ke tangan pemiliknya
+    tempel(x, gong(0.3), s("b06", 0.1))
+    for i, k in enumerate(("b07",) * 5): tempel(x, dentang(1800 + i * 250, 0.4, 0.12), s("b07", 0.1 + i * 0.18))
+    for p in np.arange(0.15, 0.9, 0.12): tempel(x, wus(0.4, 0.06), s("b08", p))
+    tempel(x, wus(0.6, 0.1), s("b09", 0.2)); tempel(x, desis(0.6, 0.05, 6), s("b09", 0.35))
+    tempel(x, desis(0.4, 0.07, 10), s("b10", 0.3)); tempel(x, pecah(0.12), s("b10", 0.35))
+    # hening saat tidak ada senjata bergerak, lalu tawa panglima
+    tempel(x, gong(0.2), s("b14", 0.2)); tempel(x, sorak(s("b16", 1) - s("b15"), 0.05), s("b15", 0.1))
+    # ditendang ke lumpur
+    tempel(x, wus(0.4, 0.1), s("b17", 0.2)); tempel(x, dentuman(0.35), s("b17", 0.6))
+    for p in (0.3, 0.55, 0.8): tempel(x, dentang(900, 0.3, 0.08), s("b18", p))
     for c in np.arange(s("s05"), s("s08"), 0.9): tempel(x, wus(0.35, 0.05), c)   # ayunan bambu
-    tempel(x, wus(0.35, 0.06), s("s35", 0.3)); tempel(x, wus(0.35, 0.06), s("s35", 0.6))
     # terompet perang dan pasukan batu
     tempel(x, terompet(2.6, 0.2), s("s08", 0.1))
-    for c in np.arange(s("s09"), s("s10"), 0.6): tempel(x, gemuruh(0.8, 0.12), c)
-    tempel(x, gong(0.35), s("s10", 0.15)); tempel(x, dentuman(0.7), s("s10", 0.15))
-    tempel(x, benturan(s("s14") - s("s10"), 0.06), s("s10", 0.2)); tempel(x, benturan(s("s19") - s("s14"), 0.03), s("s14"))
-    tempel(x, dentang(2200, 0.6, 0.3), s("s11", 0.3)); tempel(x, dentang(1700, 0.6, 0.25), s("s11", 0.7))
-    tempel(x, wus(0.8, 0.1), s("s12", 0.35)); tempel(x, pecah(0.18), s("s12", 0.6))
-    # raja turun, gada terangkat, perisai hancur, panglima terlempar
-    for p in (0.2, 0.6): tempel(x, dentuman(0.6), s("s14", p))
-    tempel(x, auman(2.2, 0.25, 55), s("s15", 0.2))
+    tempel(x, dentuman(0.8), s("s09", 0.3)); tempel(x, auman(2.0, 0.22, 55), s("s09", 0.5))
+    for c in np.arange(s("s10"), s("b19"), 0.6): tempel(x, gemuruh(0.8, 0.12), c)
+    tempel(x, gong(0.35), s("s10", 0.15)); tempel(x, benturan(s("s16") - s("b19"), 0.04), s("b19"))
+    tempel(x, wus(0.5, 0.1), s("b19", 0.2)); tempel(x, dentang(2200, 0.6, 0.3), s("b19", 0.35)); tempel(x, desis(1.2, 0.06, 2), s("b19", 0.45))
+    tempel(x, desis(0.5, 0.08, 10), s("b20", 0.1)); tempel(x, dentang(3200, 0.5, 0.3), s("b20", 0.45)); tempel(x, pecah(0.15), s("b20", 0.45))
+    for p in (0.2, 0.5, 0.8): tempel(x, dentuman(0.35), s("s18", p))
     tempel(x, dentuman(0.8), s("s16", 0.3)); tempel(x, pecah(0.35), s("s16", 0.35))
     tempel(x, dentuman(0.6), s("s17", 0.2)); tempel(x, wus(0.6, 0.08), s("s17", 0.1))
-    for p in (0.2, 0.5, 0.8): tempel(x, dentuman(0.35), s("s18", p))
-    for p in (0.25, 0.7): tempel(x, dentuman(0.55), s("s19", p))
+    tempel(x, wus(0.5, 0.08), s("s19", 0.3)); tempel(x, auman(1.2, 0.12, 60), s("s19", 0.5))
     # duel
-    tempel(x, wus(0.5, 0.1), s("s22", 0.3)); tempel(x, dentang(2600, 1.4, 0.55), s("s22", 0.55)); tempel(x, dentuman(0.5), s("s22", 0.55))
-    tempel(x, dentang(2600, 0.4, 0.08), s("s23", 0.2))
+    tempel(x, wus(0.5, 0.1), s("s21", 0.5)); tempel(x, dentang(2600, 1.4, 0.55), s("s22", 0.1)); tempel(x, dentuman(0.5), s("s22", 0.1))
     tempel(x, auman(1.6, 0.18, 80), s("s24", 0.2))
     tempel(x, wus(0.7, 0.12), s("s25", 0.3)); tempel(x, pecah(0.45), s("s25", 0.65))
-    tempel(x, wus(0.7, 0.12), s("s26", 0.2)); tempel(x, wus(0.3, 0.08), s("s26", 0.7))
-    tempel(x, dentang(3400, 0.5, 0.25), s("s27", 0.2)); tempel(x, desis(0.8, 0.06, 4), s("s27", 0.25))
-    tempel(x, dentuman(0.8), s("s29", 0.25)); tempel(x, gemuruh(1.2, 0.3), s("s29", 0.5))
+    tempel(x, dentang(3400, 0.5, 0.25), s("s27", 0.3)); tempel(x, desis(0.8, 0.06, 4), s("s27", 0.35))
+    tempel(x, dentuman(0.8), s("s29", 0.3)); tempel(x, gemuruh(1.2, 0.3), s("s29", 0.5))
     tempel(x, auman(2.0, 0.2, 50), s("s31", 0.3))
-    tempel(x, wus(0.8, 0.12), s("s34", 0.1)); tempel(x, dentuman(0.9), s("s34", 0.35)); tempel(x, gemuruh(1.0, 0.25), s("s34", 0.35))
-    tempel(x, wus(0.4, 0.12), s("s36", 0.2)); tempel(x, pecah(0.6), s("s36", 0.45))
-    tempel(x, desis(s("s38") - s("s37"), 0.05, 3), s("s37")); tempel(x, pecah(0.25), s("s37", 0.5))
-    tempel(x, auman(2.4, 0.22, 45), s("s38", 0.1)); tempel(x, dentuman(0.8), s("s38", 0.65))
-    tempel(x, gemuruh(s("s40") - s("s39"), 0.35), s("s39", 0.15)); tempel(x, pecah(0.4), s("s39", 0.3))
-    tempel(x, desis(s("s41") - s("s40"), 0.07, 8), s("s40", 0.1))
-    tempel(x, gong(0.3), s("s43", 0.1))
-    tempel(x, sorak(s("s47") - s("s46") + 1.5, 0.09), s("s46", 0.1)); tempel(x, sorak(s("s47", 1) - s("s47"), 0.07), s("s47"))
+    tempel(x, gong(0.15), s("s33", 0.2))
+    tempel(x, wus(0.4, 0.12), s("s35", 0.6)); tempel(x, pecah(0.6), s("s36", 0.1)); tempel(x, dentuman(0.9), s("s36", 0.1))
+    tempel(x, desis(s("s39") - s("s37"), 0.05, 3), s("s37")); tempel(x, pecah(0.25), s("s37", 0.5))
+    tempel(x, gemuruh(s("s43") - s("s39"), 0.35), s("s39", 0.15)); tempel(x, pecah(0.4), s("s39", 0.3))
+    tempel(x, desis(s("s43") - s("s40"), 0.07, 8), s("s40", 0.1))
+    tempel(x, gong(0.3), s("b23", 0.1))
+    tempel(x, sorak(s("s47") - s("s42") + 1.5, 0.08), s("s42", 0.1)); tempel(x, sorak(s("s47", 1) - s("s47"), 0.07), s("s47"))
     tempel(x, gong(0.25), det(W.AKHIR + 4))
     return x / max(1.0, np.abs(x).max() / 0.6)
 

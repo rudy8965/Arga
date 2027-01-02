@@ -5,22 +5,24 @@ from mesin_game.wajah_game import Jadwal
 
 D = Path(__file__).parent
 SHOT = json.loads((D / "shot.json").read_text())
-F = {k: (a, b) for k, a, b in SHOT}
+F = {s[3]: (s[1], s[2]) for s in SHOT}
 AKHIR = SHOT[-1][2]
 EKS = {
-    "arga": {"s01": "netral", "s02": "sedih", "s04": "netral", "s05": "marah", "s06": "marah", "s07": "netral", "s13": "kaget",
-             "s18": "kaget", "s20": "kaget", "s21": "marah", "s22": "marah", "s24": "kaget", "s25": "kaget", "s26": "marah", "s28": "sedih",
-             "s29": "kaget", "s30": "sedih", "s34": "marah", "s35": "marah", "s36": "marah", "s38": "kaget", "s40": "netral", "s42": "sedih",
-             "s43": "netral", "s44": "kaget", "s45": "senang", "s46": "senang", "s47": "senang"},
-    "wira": {"s03": "senang", "s12": "marah", "s13": "marah", "s16": "kaget", "s17": "sedih", "s43": "sedih", "s44": "senang", "s45": "senang", "s46": "senang"},
+    "arga": {"b05": "netral", "b11": "netral", "b12": "netral", "b14": "sedih", "b15": "sedih", "b16": "sedih", "s03": "sedih", "b17": "kaget", "b18": "sedih",
+             "s05": "marah", "s06": "marah", "s20": "kaget", "b21": "marah", "s21": "marah", "s22": "marah", "s24": "kaget", "s25": "kaget", "s29": "kaget", "s30": "sedih",
+             "s35": "marah", "s36": "marah", "b22": "sedih", "s43": "netral", "b23": "kaget", "s42": "sedih", "s47": "senang"},
+    "wira": {"b15": "senang", "b16": "senang", "s03": "netral", "s16": "kaget", "s17": "sedih", "s43": "sedih", "b23": "sedih"},
+    "petani": {"b01": "senang", "b02": "senang"}, "nelayan": {"b01": "senang", "b03": "senang"}, "pandai": {"b04": "marah"},
+    "anak1": {"b05": "netral", "b08": "kaget", "b09": "senang"}, "anak2": {"b05": "netral", "b08": "kaget", "b10": "senang"},
 }
-NAMA = {"arga": "arga", "wira": "pakrt"}
+NAMA = {"arga": "arga", "wira": "pakrt", "petani": "busri", "nelayan": "dodi", "pandai": "buwati", "anak1": "dodi", "anak2": "lala"}
 
 
 def jadwal():
     j = {}
     for i, (id_, nama) in enumerate(NAMA.items()):
         jd = Jadwal(1, AKHIR, "netral", 31 + i)
-        for k, e in EKS[id_].items(): jd.ekspresi(F[k][0], e)
+        for k, e in sorted(EKS[id_].items(), key=lambda x: F.get(x[0], (10**9,))[0]):
+            if k in F: jd.ekspresi(F[k][0], e)
         j[id_] = (nama, jd)
     return j
